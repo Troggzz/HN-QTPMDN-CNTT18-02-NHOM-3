@@ -4,7 +4,7 @@
         <field name="name">vb.dashboard.form</field>
         <field name="model">vb.dashboard</field>
         <field name="arch" type="xml">
-            <form string="Bảng điều khiển văn bản đến">
+            <form class="vb-glass" string="Bảng điều khiển văn bản đến">
                 <sheet>
                     <div class="oe_title">
                         <h1>Bảng điều khiển văn bản đến</h1>

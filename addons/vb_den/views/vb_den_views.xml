@@ -5,7 +5,7 @@
         <field name="name">vb.den.list</field>
         <field name="model">vb.den</field>
         <field name="arch" type="xml">
-            <list string="Sổ văn bản đến">
+            <list class="vb-glass" string="Sổ văn bản đến">
                 <field name="so_hieu"/>
                 <field name="co_quan"/>
                 <field name="nam"/>
@@ -19,13 +19,14 @@
         <field name="name">vb.den.form</field>
         <field name="model">vb.den</field>
         <field name="arch" type="xml">
-            <form string="Văn bản đến">
+            <form class="vb-glass" string="Văn bản đến">
                 <header>
                     <button name="action_tao_phien_ban_moi" type="object"
                             string="Tạo phiên bản bổ sung"
                             groups="vb_den.group_vb_van_thu"/>
                 </header>
                 <sheet>
+                    <div class="vb-hero"><h1>Sổ văn bản đến</h1><p>Văn thư đăng ký công văn, tạo phiên bản và trình duyệt.</p></div>
                     <group>
                         <group string="Thông tin sổ">
                             <field name="so_hieu"/>
@@ -40,7 +41,7 @@
                     <notebook>
                         <page string="Các phiên bản" name="versions">
                             <field name="version_ids" readonly="1">
-                                <list string="Phiên bản">
+                                <list class="vb-glass" string="Phiên bản">
                                     <field name="so_ban"/>
                                     <field name="state"/>
                                     <field name="viec"/>
@@ -78,7 +79,7 @@
         <field name="name">vb.den.version.list</field>
         <field name="model">vb.den.version</field>
         <field name="arch" type="xml">
-            <list string="Phiên bản văn bản">
+            <list class="vb-glass" string="Phiên bản văn bản" decoration-info="state == 'cho_duyet'" decoration-success="state == 'da_duyet'" decoration-danger="state == 'tra_lai'">
                 <field name="so_hieu"/>
                 <field name="so_ban"/>
                 <field name="co_quan"/>
@@ -98,7 +99,7 @@
         <field name="name">vb.den.version.form</field>
         <field name="model">vb.den.version</field>
         <field name="arch" type="xml">
-            <form string="Phiên bản văn bản">
+            <form class="vb-glass" string="Phiên bản văn bản">
                 <header>
                     <button name="action_doc_pdf" type="object" string="Đọc PDF"
                             groups="vb_den.group_vb_van_thu,vb_den.group_vb_nguoi_duyet"
@@ -134,9 +135,7 @@
                            options="{'clickable': False}"/>
                 </header>
                 <sheet>
-                    <div class="oe_title">
-                        <h1><field name="name" readonly="1"/></h1>
-                    </div>
+                    <div class="vb-hero"><h1><field name="name" readonly="1"/></h1><p>Đối chiếu công văn, kiểm tra AI, trả lại hoặc duyệt giao việc.</p></div>
                     <group>
                         <group string="Đối chiếu công văn">
                             <field name="van_ban_id" readonly="1"/>
@@ -201,7 +200,7 @@
                         </page>
                         <page string="Quyết định" name="decision">
                             <field name="quyet_dinh_ids" readonly="1">
-                                <list string="Quyết định">
+                                <list class="vb-glass" string="Quyết định">
                                     <field name="ma"/>
                                     <field name="state"/>
                                     <field name="nguoi_phu_trach_id"/>
@@ -214,7 +213,7 @@
                         </page>
                         <page string="Lịch sử" name="history">
                             <field name="lich_su_ids" readonly="1">
-                                <list string="Lịch sử xử lý">
+                                <list class="vb-glass" string="Lịch sử xử lý">
                                     <field name="thoi_diem"/>
                                     <field name="nguoi_id"/>
                                     <field name="hanh_dong"/>
@@ -262,7 +261,7 @@
         <field name="name">vb.quyet.dinh.list</field>
         <field name="model">vb.quyet.dinh</field>
         <field name="arch" type="xml">
-            <list string="Quyết định phê duyệt">
+            <list class="vb-glass" string="Quyết định phê duyệt">
                 <field name="ma"/>
                 <field name="so_hieu"/>
                 <field name="so_ban"/>
@@ -282,7 +281,7 @@
         <field name="name">vb.quyet.dinh.form</field>
         <field name="model">vb.quyet.dinh</field>
         <field name="arch" type="xml">
-            <form string="Quyết định phê duyệt">
+            <form class="vb-glass" string="Quyết định phê duyệt">
                 <header>
                     <button name="action_chuyen_lai" type="object" string="Chuyển lại / gửi lại"
                             class="btn-primary" groups="vb_den.group_vb_nguoi_duyet"/>
@@ -367,7 +366,7 @@
         <field name="name">vb.lich.su.list</field>
         <field name="model">vb.lich.su</field>
         <field name="arch" type="xml">
-            <list string="Lịch sử xử lý" create="0" edit="0" delete="0">
+            <list class="vb-glass" string="Lịch sử xử lý" create="0" edit="0" delete="0">
                 <field name="thoi_diem"/>
                 <field name="version_id"/>
                 <field name="nguoi_id"/>

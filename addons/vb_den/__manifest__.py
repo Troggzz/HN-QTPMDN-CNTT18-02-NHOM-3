@@ -13,6 +13,7 @@
         "views/vb_den_views.xml",
         "views/vb_dashboard_views.xml",
     ],
+    "assets": {"web.assets_backend": ["vb_den/static/src/css/vb_den.css"]},
     "application": True,
     "installable": True,
 }
