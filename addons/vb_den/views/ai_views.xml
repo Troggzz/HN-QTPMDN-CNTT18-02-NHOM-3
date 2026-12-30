@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Người C: thêm nút AI + trường ai_* vào list phiên bản nhúng trong form vb.den -->
+    <record id="view_vb_den_form_ai" model="ir.ui.view">
+        <field name="name">vb.den.form.ai</field>
+        <field name="model">vb.den</field>
+        <field name="inherit_id" ref="vb_den.view_vb_den_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='version_ids']/list/field[@name='state']" position="before">
+                <button name="action_chay_ai" type="object" string="Chạy AI"/>
+                <button name="action_xac_nhan_ai" type="object" string="Xác nhận AI"/>
+                <button name="action_bo_qua_ai" type="object" string="Bỏ qua AI"/>
+                <field name="ai_viec" optional="show"/>
+                <field name="ai_don_vi_id" optional="show"/>
+                <field name="ai_han" optional="show"/>
+                <field name="ai_cau_nguon" optional="hide"/>
+                <field name="ai_can_kiem_tra" optional="show"/>
+                <field name="ai_quyet_dinh" optional="hide"/>
+                <field name="ai_nguoi_xac_nhan_id" optional="hide"/>
+                <field name="ai_loi" optional="hide"/>
+                <field name="ai_ket_qua_goc" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
