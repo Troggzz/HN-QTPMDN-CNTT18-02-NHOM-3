@@ -84,8 +84,8 @@ Ký ngày 05/03/2026. Phòng Kế hoạch nộp báo cáo chậm nhất ngày 15
 4. Bấm **Chấp nhận AI** hoặc sửa tay ba trường đã xác nhận.
 5. Nhập lý do trả lại, bấm **Trả lại**. Kiểm tra chưa có task.
 6. Đăng nhập `vanthu`, tạo bản 2, tải bản bổ sung, trình duyệt lại.
-7. Đăng nhập `nguoiduyet`, xác nhận việc/đơn vị/hạn, nhập mã quyết định dự kiến `QD17A`, bấm **Duyệt và giao việc**.
-8. Kết quả đúng: đúng 1 task, mã công việc `CV17A`, hạn 15/03/2026, người nhận là trưởng Phòng Kế hoạch, task liên kết đúng bản 2. Từ quyết định bấm **Mở công văn đã duyệt** để mở lại đúng bản.
+7. Đăng nhập `nguoiduyet`, xác nhận việc/đơn vị/hạn, nhập mã quyết định dự kiến `QD17`, bấm **Duyệt và giao việc**.
+8. Kết quả đúng: đúng 1 task, mã công việc `CV17`, hạn 15/03/2026, người nhận là trưởng Phòng Kế hoạch, task liên kết đúng bản 2. Từ quyết định bấm **Mở công văn đã duyệt** để mở lại đúng bản.
 
 Ca không hạn: bỏ câu “chậm nhất ngày 15/03/2026”, giữ ngày ký và ngày họp. AI phải trả `han = null`; sau khi chấp nhận, ô hạn trống và hiện “chưa có hạn”.
 
@@ -142,7 +142,7 @@ Nếu phải xóa trong database demo bằng tài khoản quản trị, xóa the
 
 ## 9. Giới hạn còn lại
 
-- Chưa kiểm chứng trên Odoo 20 thật, chưa đo AI thật, chưa thử hai phiên đồng thời thật trong môi trường soạn gói.
+- Đã kiểm chứng cài đặt + 7/7 test trên Odoo 20 thật; chưa đo AI thật, chưa thử hai phiên đồng thời thật.
 - PDF scan ảnh không có lớp chữ sẽ báo lỗi và cần nhập tay; OCR chưa nằm trong phạm vi 3 tiết.
 - AI có thể trích sai; vì vậy bắt buộc có câu nguồn, kiểm tra ngày hạn nằm trong câu nguồn và người duyệt xác nhận cuối.
 - Module cho phép tạo bản 3 trở đi nếu bản 2 vẫn bị trả lại; phạm vi demo của đề là 2 bản mỗi ca, không khóa cứng ở 2 để tránh bế tắc nghiệp vụ.
