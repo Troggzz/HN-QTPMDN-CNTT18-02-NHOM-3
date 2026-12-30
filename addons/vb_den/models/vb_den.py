@@ -880,6 +880,7 @@ class VbQuyetDinh(models.Model):
     han_snapshot = fields.Date(string="Hạn tại thời điểm duyệt", readonly=True)
     han_hien_thi = fields.Char(string="Hạn", compute="_compute_han_hien_thi")
     nguoi_phu_trach_id = fields.Many2one("res.users", string="Người phụ trách", readonly=True, index=True)
+    qua_han = fields.Boolean(string="Quá hạn", compute="_compute_qua_han")
     nguoi_duyet_id = fields.Many2one("res.users", string="Người duyệt", readonly=True)
     ngay_duyet = fields.Datetime(string="Thời điểm duyệt", readonly=True, index=True)
     ngay_giao = fields.Datetime(string="Thời điểm giao việc", readonly=True)
@@ -908,6 +909,14 @@ class VbQuyetDinh(models.Model):
             record.han_hien_thi = (
                 record.han_snapshot.strftime("%d/%m/%Y") if record.han_snapshot else "chưa có hạn"
             )
+
+    @api.depends("han_snapshot", "task_id.state")
+    def _compute_qua_han(self):
+        today = fields.Date.context_today(self)
+        for record in self:
+            # sudo: văn thư xem quyết định nhưng không có quyền đọc project.task.
+            xong = record.sudo().task_id.state in ("1_done", "1_canceled")
+            record.qua_han = bool(record.han_snapshot and record.han_snapshot < today and not xong)
 
     def _la_quan_tri(self):
         return self.env.su or self.env.user.has_group("base.group_system")

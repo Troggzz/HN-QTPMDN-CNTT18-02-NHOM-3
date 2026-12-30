@@ -1,10 +1,10 @@
 {
     "name": "Phê duyệt văn bản đến (Đề tài 17)",
-    "version": "20.0.1.0.0",
+    "version": "20.0.1.1.0",
     "summary": "Đăng ký công văn, AI trích việc, phê duyệt và tạo đúng một nhiệm vụ",
     "author": "Nhóm 3 - FIT4017",
     "license": "LGPL-3",
-    "depends": ["base", "hr", "project"],
+    "depends": ["base", "web", "hr", "project"],
     "external_dependencies": {"python": ["pypdf"]},
     "data": [
         "security/vb_den_groups.xml",
@@ -14,7 +14,7 @@
         "views/vb_dashboard_views.xml",
         "views/login_template.xml",
     ],
-    "assets": {"web.assets_backend": ["vb_den/static/src/css/vb_den.css"], "web.assets_frontend": ["vb_den/static/src/css/vb_login.css", "vb_den/static/src/js/vb_login.js"]},
+    "assets": {"web.assets_backend": ["vb_den/static/src/css/vb_den.css", "vb_den/static/src/dashboard/*"], "web.assets_frontend": ["vb_den/static/src/css/vb_login.css", "vb_den/static/src/js/vb_login.js"]},
     "application": True,
     "installable": True,
 }

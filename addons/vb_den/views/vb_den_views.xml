@@ -5,7 +5,7 @@
         <field name="name">vb.den.list</field>
         <field name="model">vb.den</field>
         <field name="arch" type="xml">
-            <list class="vb-glass" string="Sổ văn bản đến">
+            <list string="Sổ văn bản đến">
                 <field name="so_hieu"/>
                 <field name="co_quan"/>
                 <field name="nam"/>
@@ -19,14 +19,14 @@
         <field name="name">vb.den.form</field>
         <field name="model">vb.den</field>
         <field name="arch" type="xml">
-            <form class="vb-glass" string="Văn bản đến">
+            <form string="Văn bản đến">
                 <header>
                     <button name="action_tao_phien_ban_moi" type="object"
                             string="Tạo phiên bản bổ sung"
                             groups="vb_den.group_vb_van_thu"/>
                 </header>
                 <sheet>
-                    <div class="vb-hero"><h1>Sổ văn bản đến</h1><p>Văn thư đăng ký công văn, tạo phiên bản và trình duyệt.</p></div>
+                    <div class="oe_title vb-title"><h1><field name="name" readonly="1"/></h1><p>Đăng ký công văn, tạo phiên bản rồi mở phiên bản để trình duyệt.</p></div>
                     <group>
                         <group string="Thông tin sổ">
                             <field name="so_hieu"/>
@@ -41,9 +41,9 @@
                     <notebook>
                         <page string="Các phiên bản" name="versions">
                             <field name="version_ids" readonly="1">
-                                <list class="vb-glass" string="Phiên bản">
+                                <list string="Phiên bản" decoration-success="state == 'da_duyet'" decoration-danger="state == 'tra_lai'">
                                     <field name="so_ban"/>
-                                    <field name="state"/>
+                                    <field name="state" widget="badge" decoration-info="state == 'cho_duyet'" decoration-success="state == 'da_duyet'" decoration-danger="state == 'tra_lai'"/>
                                     <field name="viec"/>
                                     <field name="don_vi_id"/>
                                     <field name="han_hien_thi"/>
@@ -79,19 +79,37 @@
         <field name="name">vb.den.version.list</field>
         <field name="model">vb.den.version</field>
         <field name="arch" type="xml">
-            <list class="vb-glass" string="Phiên bản văn bản" decoration-info="state == 'cho_duyet'" decoration-success="state == 'da_duyet'" decoration-danger="state == 'tra_lai'">
+            <list create="0" string="Phiên bản văn bản" decoration-info="state == 'cho_duyet'" decoration-success="state == 'da_duyet'" decoration-danger="state == 'tra_lai'">
                 <field name="so_hieu"/>
                 <field name="so_ban"/>
                 <field name="co_quan"/>
-                <field name="ngay_ky"/>
-                <field name="state" widget="badge"/>
+                <field name="ngay_ky" optional="hide"/>
+                <field name="state" widget="badge" decoration-info="state == 'cho_duyet'" decoration-success="state == 'da_duyet'" decoration-danger="state == 'tra_lai'"/>
                 <field name="viec"/>
                 <field name="don_vi_id"/>
                 <field name="han_hien_thi"/>
-                <field name="trang_thai_chuyen" widget="badge"/>
-                <field name="ma_quyet_dinh_da_gui"/>
-                <field name="ma_cong_viec"/>
+                <field name="trang_thai_chuyen" widget="badge" decoration-success="trang_thai_chuyen == 'da_giao'" decoration-warning="trang_thai_chuyen == 'cho_chuyen'"/>
+                <field name="ma_quyet_dinh_da_gui" optional="hide"/>
+                <field name="ma_cong_viec" optional="hide"/>
             </list>
+        </field>
+    </record>
+
+    <record id="view_vb_version_kanban" model="ir.ui.view">
+        <field name="name">vb.den.version.kanban</field>
+        <field name="model">vb.den.version</field>
+        <field name="arch" type="xml">
+            <kanban create="0" default_group_by="state" records_draggable="0" group_create="0" quick_create="0">
+                <templates>
+                    <t t-name="card">
+                        <field name="name" class="fw-bold"/>
+                        <field name="co_quan" class="text-muted"/>
+                        <div class="vb-kanban-job"><field name="viec"/></div>
+                        <field name="don_vi_id"/>
+                        <div class="text-muted">Hạn: <field name="han_hien_thi"/></div>
+                    </t>
+                </templates>
+            </kanban>
         </field>
     </record>
 
@@ -99,7 +117,7 @@
         <field name="name">vb.den.version.form</field>
         <field name="model">vb.den.version</field>
         <field name="arch" type="xml">
-            <form class="vb-glass" string="Phiên bản văn bản">
+            <form create="0" string="Phiên bản văn bản">
                 <header>
                     <button name="action_doc_pdf" type="object" string="Đọc PDF"
                             groups="vb_den.group_vb_van_thu,vb_den.group_vb_nguoi_duyet"
@@ -127,15 +145,23 @@
                     <button name="action_gui_lai_quyet_dinh" type="object" string="Gửi lại quyết định"
                             groups="vb_den.group_vb_nguoi_duyet"
                             invisible="state != 'da_duyet'"/>
-                    <button name="action_tra_cuu_ma" type="object" string="Tra mã quyết định"/>
-                    <button name="action_ap_quyet_dinh_cu" type="object" string="Áp mã đã nhập"
-                            groups="vb_den.group_vb_nguoi_duyet"/>
                     <field name="state" widget="statusbar"
                            statusbar_visible="nhap,cho_duyet,da_duyet,tra_lai"
                            options="{'clickable': False}"/>
                 </header>
                 <sheet>
-                    <div class="vb-hero"><h1><field name="name" readonly="1"/></h1><p>Đối chiếu công văn, kiểm tra AI, trả lại hoặc duyệt giao việc.</p></div>
+                    <div class="oe_title vb-title"><h1><field name="name" readonly="1"/></h1><p>Đối chiếu công văn, kiểm tra kết quả AI, rồi trả lại hoặc duyệt giao việc.</p></div>
+                    <div class="alert alert-info" role="status" invisible="state != 'cho_duyet' or ai_trang_thai != 'thanh_cong'">
+                        <strong>AI đã đề xuất.</strong> Việc: <field name="ai_viec" readonly="1" class="oe_inline"/>
+                        · Đơn vị: <field name="ai_don_vi_text" readonly="1" class="oe_inline"/>
+                        <div>Câu nguồn: <em><field name="ai_cau_nguon" readonly="1" class="oe_inline"/></em></div>
+                    </div>
+                    <div class="alert alert-warning" role="status" invisible="ai_trang_thai != 'loi' or state in ('da_duyet', 'tra_lai')">
+                        AI chạy lỗi. Hãy nhập việc, đơn vị và hạn bằng tay.
+                    </div>
+                    <div class="alert alert-danger" role="status" invisible="state != 'tra_lai'">
+                        <strong>Bản này đã bị trả lại.</strong> Lý do: <field name="ly_do_tra" readonly="1" class="oe_inline"/>
+                    </div>
                     <group>
                         <group string="Đối chiếu công văn">
                             <field name="van_ban_id" readonly="1"/>
@@ -145,35 +171,38 @@
                             <field name="ngay_ky" readonly="1"/>
                             <field name="ngay_nhan" readonly="1"/>
                         </group>
-                        <group string="Quyết định cuối của người duyệt">
-                            <field name="viec" readonly="state != 'cho_duyet'"/>
-                            <field name="don_vi_id" readonly="state != 'cho_duyet'"/>
+                        <group string="Quyết định của người duyệt">
+                            <field name="viec" readonly="state != 'cho_duyet'" placeholder="Ví dụ: nộp báo cáo"/>
+                            <field name="don_vi_id" readonly="state != 'cho_duyet'" options="{'no_create': True}"/>
                             <field name="nguoi_phu_trach_id" readonly="1"/>
                             <field name="han" readonly="state != 'cho_duyet'"/>
-                            <field name="han_hien_thi" readonly="1"/>
+                            <field name="ma_quyet_dinh_du_kien" invisible="state != 'cho_duyet'" placeholder="Để trống để tự sinh"/>
                             <field name="ly_do_cap_nhat" readonly="state not in ('nhap', 'cho_duyet')"/>
+                            <field name="ly_do_tra" invisible="state != 'cho_duyet'" placeholder="Bắt buộc nếu trả lại"/>
                         </group>
                     </group>
-                    <group>
-                        <group string="Tệp và nội dung">
-                            <field name="tep" filename="tep_ten" readonly="state != 'nhap'"
-                                   options="{'accepted_file_extensions': '.pdf'}"/>
-                            <field name="tep_ten" invisible="1"/>
-                            <field name="noi_dung" readonly="state != 'nhap'"/>
-                        </group>
-                        <group string="Trả lại / duyệt / tra mã">
-                            <field name="ly_do_tra" readonly="state != 'cho_duyet'"/>
-                            <field name="ma_quyet_dinh_du_kien" readonly="state != 'cho_duyet'"/>
+                    <group string="Nhiệm vụ đã giao" invisible="state != 'da_duyet'">
+                        <group>
                             <field name="ma_quyet_dinh_da_gui" readonly="1"/>
-                            <field name="ma_tra_cuu"/>
                             <field name="trang_thai_chuyen" readonly="1"/>
                             <field name="task_id" readonly="1"/>
                             <field name="ma_cong_viec" readonly="1"/>
+                        </group>
+                        <group>
                             <field name="nguoi_duyet_id" readonly="1"/>
                             <field name="ngay_duyet" readonly="1"/>
                         </group>
                     </group>
                     <notebook>
+                        <page string="Công văn" name="content">
+                            <group>
+                                <field name="tep" filename="tep_ten" readonly="state != 'nhap'"
+                                       options="{'accepted_file_extensions': '.pdf'}"/>
+                                <field name="tep_ten" invisible="1"/>
+                            </group>
+                            <field name="noi_dung" readonly="state != 'nhap'"
+                                   placeholder="Bấm Đọc PDF hoặc nhập nội dung công văn..."/>
+                        </page>
                         <page string="AI trích xuất" name="ai">
                             <group>
                                 <group string="Kết quả AI">
@@ -200,7 +229,7 @@
                         </page>
                         <page string="Quyết định" name="decision">
                             <field name="quyet_dinh_ids" readonly="1">
-                                <list class="vb-glass" string="Quyết định">
+                                <list string="Quyết định">
                                     <field name="ma"/>
                                     <field name="state"/>
                                     <field name="nguoi_phu_trach_id"/>
@@ -211,9 +240,17 @@
                                 </list>
                             </field>
                         </page>
+                        <page string="Tra cứu mã" name="lookup">
+                            <group>
+                                <field name="ma_tra_cuu" placeholder="Ví dụ: QD17A"/>
+                            </group>
+                            <button name="action_tra_cuu_ma" type="object" string="Tra mã quyết định" class="btn-secondary me-2"/>
+                            <button name="action_ap_quyet_dinh_cu" type="object" string="Áp mã đã nhập" class="btn-secondary"
+                                    groups="vb_den.group_vb_nguoi_duyet"/>
+                        </page>
                         <page string="Lịch sử" name="history">
                             <field name="lich_su_ids" readonly="1">
-                                <list class="vb-glass" string="Lịch sử xử lý">
+                                <list string="Lịch sử xử lý">
                                     <field name="thoi_diem"/>
                                     <field name="nguoi_id"/>
                                     <field name="hanh_dong"/>
@@ -261,7 +298,7 @@
         <field name="name">vb.quyet.dinh.list</field>
         <field name="model">vb.quyet.dinh</field>
         <field name="arch" type="xml">
-            <list class="vb-glass" string="Quyết định phê duyệt">
+            <list create="0" string="Quyết định phê duyệt" decoration-danger="qua_han">
                 <field name="ma"/>
                 <field name="so_hieu"/>
                 <field name="so_ban"/>
@@ -273,6 +310,7 @@
                 <field name="task_id"/>
                 <field name="ma_cong_viec"/>
                 <field name="ngay_duyet"/>
+                <field name="qua_han" optional="show" widget="boolean"/>
             </list>
         </field>
     </record>
@@ -281,7 +319,7 @@
         <field name="name">vb.quyet.dinh.form</field>
         <field name="model">vb.quyet.dinh</field>
         <field name="arch" type="xml">
-            <form class="vb-glass" string="Quyết định phê duyệt">
+            <form create="0" string="Quyết định phê duyệt">
                 <header>
                     <button name="action_chuyen_lai" type="object" string="Chuyển lại / gửi lại"
                             class="btn-primary" groups="vb_den.group_vb_nguoi_duyet"/>
@@ -292,6 +330,9 @@
                            options="{'clickable': False}"/>
                 </header>
                 <sheet>
+                    <widget name="web_ribbon" title="Quá hạn" bg_color="text-bg-danger" invisible="not qua_han"/>
+                    <field name="qua_han" invisible="1"/>
+                    <div class="oe_title vb-title"><h1><field name="ma" readonly="1"/></h1></div>
                     <group>
                         <group string="Quyết định">
                             <field name="ma" readonly="1"/>
@@ -305,12 +346,11 @@
                             <field name="viec_snapshot" readonly="1"/>
                             <field name="don_vi_id" readonly="1"/>
                             <field name="nguoi_phu_trach_id" readonly="1"/>
-                            <field name="han_snapshot" readonly="1"/>
-                            <field name="han_hien_thi" readonly="1"/>
+                                                        <field name="han_hien_thi" readonly="1"/>
                             <field name="task_id" readonly="1"/>
                             <field name="ma_cong_viec" readonly="1"/>
                             <field name="ngay_giao" readonly="1"/>
-                            <field name="loi_chuyen_cuoi" readonly="1"/>
+                            <field name="loi_chuyen_cuoi" readonly="1" invisible="not loi_chuyen_cuoi"/>
                         </group>
                     </group>
                 </sheet>
@@ -366,7 +406,7 @@
         <field name="name">vb.lich.su.list</field>
         <field name="model">vb.lich.su</field>
         <field name="arch" type="xml">
-            <list class="vb-glass" string="Lịch sử xử lý" create="0" edit="0" delete="0">
+            <list string="Lịch sử xử lý" create="0" edit="0" delete="0">
                 <field name="thoi_diem"/>
                 <field name="version_id"/>
                 <field name="nguoi_id"/>
@@ -399,20 +439,32 @@
         <field name="res_model">vb.den</field>
         <field name="view_mode">list,form</field>
         <field name="search_view_id" ref="view_vb_den_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Đăng ký công văn đầu tiên</p>
+            <p>Bấm Mới, nhập số văn bản và cơ quan gửi.</p>
+        </field>
     </record>
 
     <record id="action_vb_version" model="ir.actions.act_window">
-        <field name="name">Phiên bản / phê duyệt</field>
+        <field name="name">Hồ sơ phê duyệt</field>
         <field name="res_model">vb.den.version</field>
-        <field name="view_mode">list,form</field>
+        <field name="view_mode">list,kanban,form</field>
         <field name="search_view_id" ref="view_vb_version_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Chưa có hồ sơ</p>
+            <p>Văn thư tạo phiên bản từ Sổ văn bản rồi trình duyệt.</p>
+        </field>
     </record>
 
     <record id="action_vb_quyet_dinh" model="ir.actions.act_window">
-        <field name="name">Quyết định / chuyển việc</field>
+        <field name="name">Việc đã giao</field>
         <field name="res_model">vb.quyet.dinh</field>
         <field name="view_mode">list,form,pivot,graph</field>
         <field name="search_view_id" ref="view_vb_quyet_dinh_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Chưa có quyết định</p>
+            <p>Quyết định xuất hiện sau khi người duyệt bấm Duyệt và giao việc.</p>
+        </field>
     </record>
 
     <record id="action_vb_lich_su" model="ir.actions.act_window">
@@ -422,12 +474,13 @@
     </record>
 
     <menuitem id="menu_vb_den_root" name="Văn bản đến" sequence="35"
+              web_icon="vb_den,static/description/icon.png"
               groups="vb_den.group_vb_van_thu,vb_den.group_vb_nguoi_duyet,vb_den.group_vb_truong_don_vi"/>
-    <menuitem id="menu_vb_den_so" name="Văn thư: Sổ văn bản" parent="menu_vb_den_root"
+    <menuitem id="menu_vb_den_so" name="Sổ văn bản" parent="menu_vb_den_root"
               action="action_vb_den" sequence="10" groups="vb_den.group_vb_van_thu"/>
-    <menuitem id="menu_vb_version" name="Người duyệt: Hồ sơ chờ duyệt" parent="menu_vb_den_root"
-              action="action_vb_version" sequence="20" groups="vb_den.group_vb_nguoi_duyet"/>
-    <menuitem id="menu_vb_quyet_dinh" name="Quyết định / Việc đã giao" parent="menu_vb_den_root"
+    <menuitem id="menu_vb_version" name="Hồ sơ phê duyệt" parent="menu_vb_den_root"
+              action="action_vb_version" sequence="20" groups="vb_den.group_vb_van_thu,vb_den.group_vb_nguoi_duyet"/>
+    <menuitem id="menu_vb_quyet_dinh" name="Việc đã giao" parent="menu_vb_den_root"
               action="action_vb_quyet_dinh" sequence="30" groups="vb_den.group_vb_nguoi_duyet,vb_den.group_vb_truong_don_vi"/>
     <menuitem id="menu_vb_lich_su" name="Lịch sử" parent="menu_vb_den_root"
               action="action_vb_lich_su" sequence="40" groups="vb_den.group_vb_nguoi_duyet"/>

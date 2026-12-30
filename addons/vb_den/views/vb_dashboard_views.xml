@@ -1,46 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <record id="view_vb_dashboard_form" model="ir.ui.view">
-        <field name="name">vb.dashboard.form</field>
-        <field name="model">vb.dashboard</field>
-        <field name="arch" type="xml">
-            <form class="vb-glass" string="Bảng điều khiển văn bản đến">
-                <sheet>
-                    <div class="oe_title">
-                        <h1>Bảng điều khiển văn bản đến</h1>
-                    </div>
-                    <group string="Bộ lọc">
-                        <field name="tu_ngay"/>
-                        <field name="den_ngay"/>
-                        <field name="nguoi_phu_trach_id"/>
-                    </group>
-                    <group string="Số liệu">
-                        <field name="so_cho_chuyen" readonly="1"/>
-                        <field name="so_da_giao" readonly="1"/>
-                        <field name="so_tra_lai" readonly="1"/>
-                        <field name="thong_diep" readonly="1"/>
-                    </group>
-                    <footer>
-                        <button name="action_mo_cho_chuyen" type="object"
-                                string="Mở danh sách chờ chuyển" class="btn-primary"/>
-                        <button name="action_mo_da_giao" type="object"
-                                string="Mở danh sách đã giao"/>
-                        <button name="action_mo_tra_lai" type="object"
-                                string="Mở danh sách bị trả lại"/>
-                        <button string="Đóng" special="cancel"/>
-                    </footer>
-                </sheet>
-            </form>
-        </field>
+    <record id="action_vb_dashboard" model="ir.actions.client">
+        <field name="name">Tổng quan</field>
+        <field name="tag">vb_den.dashboard</field>
     </record>
 
-    <record id="action_vb_dashboard" model="ir.actions.act_window">
-        <field name="name">Bảng điều khiển</field>
-        <field name="res_model">vb.dashboard</field>
-        <field name="view_mode">form</field>
-        <field name="target">new</field>
-    </record>
-
-    <menuitem id="menu_vb_dashboard" name="Người duyệt: Bảng điều khiển" parent="menu_vb_den_root"
-              action="action_vb_dashboard" sequence="50" groups="vb_den.group_vb_nguoi_duyet"/>
+    <menuitem id="menu_vb_dashboard" name="Tổng quan" parent="menu_vb_den_root"
+              action="action_vb_dashboard" sequence="5"
+              groups="vb_den.group_vb_van_thu,vb_den.group_vb_nguoi_duyet,vb_den.group_vb_truong_don_vi"/>
 </odoo>

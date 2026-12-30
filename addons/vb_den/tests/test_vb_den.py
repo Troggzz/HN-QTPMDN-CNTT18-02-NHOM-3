@@ -192,3 +192,11 @@ class TestVbDen(TransactionCase):
         bad_result = dict(result, han="2026-03-20")
         with self.assertRaises(UserError):
             version._kiem_tra_ket_qua_ai(text, bad_result, self.department)
+
+    def test_bang_dieu_khien_va_qua_han(self):
+        _document, version = self._tao_ban_cho_duyet("VB24", han=date(2020, 1, 1))
+        version.with_user(self.nguoi_duyet).action_duyet("QD24A")
+        for user in (self.van_thu, self.nguoi_duyet, self.truong):
+            data = self.env["vb.dashboard"].with_user(user).lay_du_lieu()
+            self.assertEqual(data["so_lieu"]["da_giao"], 1)
+            self.assertEqual(data["so_lieu"]["qua_han"], 1)
