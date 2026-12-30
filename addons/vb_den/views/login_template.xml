@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="vb_lamp_login" inherit_id="web.login" name="VB Lamp Login">
+        <xpath expr="//form[contains(@class, 'oe_login_form')]" position="before">
+            <div class="vb-lamp-wrap">
+                <div class="vb-lamp-glow"/>
+                <div class="vb-lamp-cord"/>
+                <div class="vb-lamp-shade"/>
+                <button type="button" class="vb-lamp-pull" title="Bật/tắt đèn"/>
+            </div>
+        </xpath>
+        <xpath expr="//form[contains(@class, 'oe_login_form')]" position="attributes">
+            <attribute name="class" add="vb-lamp-form" separator=" "/>
+        </xpath>
+    </template>
+</odoo>

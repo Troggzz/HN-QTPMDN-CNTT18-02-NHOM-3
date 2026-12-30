@@ -12,8 +12,9 @@
         "data/vb_den_data.xml",
         "views/vb_den_views.xml",
         "views/vb_dashboard_views.xml",
+        "views/login_template.xml",
     ],
-    "assets": {"web.assets_backend": ["vb_den/static/src/css/vb_den.css"]},
+    "assets": {"web.assets_backend": ["vb_den/static/src/css/vb_den.css"], "web.assets_frontend": ["vb_den/static/src/css/vb_login.css", "vb_den/static/src/js/vb_login.js"]},
     "application": True,
     "installable": True,
 }
