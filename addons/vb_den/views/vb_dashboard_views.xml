@@ -41,6 +41,6 @@
         <field name="target">new</field>
     </record>
 
-    <menuitem id="menu_vb_dashboard" name="Bảng điều khiển" parent="menu_vb_den_root"
-              action="action_vb_dashboard" sequence="5"/>
+    <menuitem id="menu_vb_dashboard" name="Người duyệt: Bảng điều khiển" parent="menu_vb_den_root"
+              action="action_vb_dashboard" sequence="50" groups="vb_den.group_vb_nguoi_duyet"/>
 </odoo>

@@ -424,12 +424,12 @@
 
     <menuitem id="menu_vb_den_root" name="Văn bản đến" sequence="35"
               groups="vb_den.group_vb_van_thu,vb_den.group_vb_nguoi_duyet,vb_den.group_vb_truong_don_vi"/>
-    <menuitem id="menu_vb_den_so" name="Sổ văn bản" parent="menu_vb_den_root"
-              action="action_vb_den" sequence="10"/>
-    <menuitem id="menu_vb_version" name="Phiên bản / phê duyệt" parent="menu_vb_den_root"
-              action="action_vb_version" sequence="20"/>
-    <menuitem id="menu_vb_quyet_dinh" name="Quyết định / chuyển việc" parent="menu_vb_den_root"
-              action="action_vb_quyet_dinh" sequence="30"/>
+    <menuitem id="menu_vb_den_so" name="Văn thư: Sổ văn bản" parent="menu_vb_den_root"
+              action="action_vb_den" sequence="10" groups="vb_den.group_vb_van_thu"/>
+    <menuitem id="menu_vb_version" name="Người duyệt: Hồ sơ chờ duyệt" parent="menu_vb_den_root"
+              action="action_vb_version" sequence="20" groups="vb_den.group_vb_nguoi_duyet"/>
+    <menuitem id="menu_vb_quyet_dinh" name="Quyết định / Việc đã giao" parent="menu_vb_den_root"
+              action="action_vb_quyet_dinh" sequence="30" groups="vb_den.group_vb_nguoi_duyet,vb_den.group_vb_truong_don_vi"/>
     <menuitem id="menu_vb_lich_su" name="Lịch sử" parent="menu_vb_den_root"
-              action="action_vb_lich_su" sequence="40"/>
+              action="action_vb_lich_su" sequence="40" groups="vb_den.group_vb_nguoi_duyet"/>
 </odoo>
