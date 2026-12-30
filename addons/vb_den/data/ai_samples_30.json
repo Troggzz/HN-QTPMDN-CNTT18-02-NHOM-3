@@ -1,0 +1,302 @@
+[
+  {
+    "id": "AI01",
+    "text": "Ký ngày 05/03/2026. Phòng Kế hoạch nộp báo cáo chậm nhất ngày 15/03/2026. Họp ngày 20/03/2026.",
+    "expected": {
+      "viec": "nộp báo cáo",
+      "don_vi": "Phòng Kế hoạch",
+      "han": "2026-03-15",
+      "cau_nguon": "Phòng Kế hoạch nộp báo cáo chậm nhất ngày 15/03/2026."
+    }
+  },
+  {
+    "id": "AI02",
+    "text": "Ký ngày 01/04/2026. Phòng Kế hoạch chuẩn bị tài liệu họp. Cuộc họp diễn ra ngày 10/04/2026.",
+    "expected": {
+      "viec": "chuẩn bị tài liệu họp",
+      "don_vi": "Phòng Kế hoạch",
+      "han": null,
+      "cau_nguon": "Phòng Kế hoạch chuẩn bị tài liệu họp."
+    }
+  },
+  {
+    "id": "AI03",
+    "text": "Phòng Kế hoạch rà soát chỉ tiêu và hoàn thành trước ngày 12/04/2026. Hội nghị tổng kết ngày 18/04/2026.",
+    "expected": {
+      "viec": "rà soát chỉ tiêu",
+      "don_vi": "Phòng Kế hoạch",
+      "han": "2026-04-12",
+      "cau_nguon": "Phòng Kế hoạch rà soát chỉ tiêu và hoàn thành trước ngày 12/04/2026."
+    }
+  },
+  {
+    "id": "AI04",
+    "text": "Phòng Tài chính cung cấp số liệu. Phòng Kế hoạch tổng hợp kế hoạch ngân sách chậm nhất ngày 22/04/2026.",
+    "expected": {
+      "viec": "tổng hợp kế hoạch ngân sách",
+      "don_vi": "Phòng Kế hoạch",
+      "han": "2026-04-22",
+      "cau_nguon": "Phòng Kế hoạch tổng hợp kế hoạch ngân sách chậm nhất ngày 22/04/2026."
+    }
+  },
+  {
+    "id": "AI05",
+    "text": "Phòng Kế hoạch phối hợp theo dõi. Phòng Tài chính thanh toán hóa đơn trước ngày 25/04/2026.",
+    "expected": {
+      "viec": "thanh toán hóa đơn",
+      "don_vi": "Phòng Tài chính",
+      "han": "2026-04-25",
+      "cau_nguon": "Phòng Tài chính thanh toán hóa đơn trước ngày 25/04/2026."
+    }
+  },
+  {
+    "id": "AI06",
+    "text": "Ký ngày 02/05/2026. Phòng Kế hoạch cập nhật danh mục dự án. Họp giao ban ngày 09/05/2026.",
+    "expected": {
+      "viec": "cập nhật danh mục dự án",
+      "don_vi": "Phòng Kế hoạch",
+      "han": null,
+      "cau_nguon": "Phòng Kế hoạch cập nhật danh mục dự án."
+    }
+  },
+  {
+    "id": "AI07",
+    "text": "Phòng Kế hoạch nộp dự toán chậm nhất ngày 15 tháng 5 năm 2026.",
+    "expected": {
+      "viec": "nộp dự toán",
+      "don_vi": "Phòng Kế hoạch",
+      "han": "2026-05-15",
+      "cau_nguon": "Phòng Kế hoạch nộp dự toán chậm nhất ngày 15 tháng 5 năm 2026."
+    }
+  },
+  {
+    "id": "AI08",
+    "text": "Đề nghị Phòng Kế hoạch kiểm tra tiến độ trước ngày 20/05/2026.",
+    "expected": {
+      "viec": "kiểm tra tiến độ",
+      "don_vi": "Phòng Kế hoạch",
+      "han": "2026-05-20",
+      "cau_nguon": "Đề nghị Phòng Kế hoạch kiểm tra tiến độ trước ngày 20/05/2026."
+    }
+  },
+  {
+    "id": "AI09",
+    "text": "Phòng Kế hoạch hoàn thiện biểu mẫu và hoàn thành trước ngày 28/05/2026.",
+    "expected": {
+      "viec": "hoàn thiện biểu mẫu",
+      "don_vi": "Phòng Kế hoạch",
+      "han": "2026-05-28",
+      "cau_nguon": "Phòng Kế hoạch hoàn thiện biểu mẫu và hoàn thành trước ngày 28/05/2026."
+    }
+  },
+  {
+    "id": "AI10",
+    "text": "Phòng Kế hoạch gửi báo cáo tháng chậm nhất 03/06/2026.",
+    "expected": {
+      "viec": "gửi báo cáo tháng",
+      "don_vi": "Phòng Kế hoạch",
+      "han": "2026-06-03",
+      "cau_nguon": "Phòng Kế hoạch gửi báo cáo tháng chậm nhất 03/06/2026."
+    }
+  },
+  {
+    "id": "AI11",
+    "text": "Ký ngày 01/06/2026. Phòng Kế hoạch lập danh sách thiết bị chậm nhất ngày 10/06/2026.",
+    "expected": {
+      "viec": "lập danh sách thiết bị",
+      "don_vi": "Phòng Kế hoạch",
+      "han": "2026-06-10",
+      "cau_nguon": "Phòng Kế hoạch lập danh sách thiết bị chậm nhất ngày 10/06/2026."
+    }
+  },
+  {
+    "id": "AI12",
+    "text": "Ký ngày 05/03/2026. Phòng Kế hoạch nộp báo cáo chậm nhất 15/03. Họp ngày 20/03/2026.",
+    "expected": {
+      "viec": "nộp báo cáo",
+      "don_vi": "Phòng Kế hoạch",
+      "han": "2026-03-15",
+      "cau_nguon": "Phòng Kế hoạch nộp báo cáo chậm nhất 15/03."
+    }
+  },
+  {
+    "id": "AI13",
+    "text": "Họp khởi động ngày 02/07/2026. Phòng Kế hoạch xây dựng phương án chậm nhất ngày 15/07/2026.",
+    "expected": {
+      "viec": "xây dựng phương án",
+      "don_vi": "Phòng Kế hoạch",
+      "han": "2026-07-15",
+      "cau_nguon": "Phòng Kế hoạch xây dựng phương án chậm nhất ngày 15/07/2026."
+    }
+  },
+  {
+    "id": "AI14",
+    "text": "Ban hành ngày 01/08/2026. Phòng Kế hoạch đối chiếu số liệu trước ngày 12/08/2026. Lễ tổng kết ngày 20/08/2026.",
+    "expected": {
+      "viec": "đối chiếu số liệu",
+      "don_vi": "Phòng Kế hoạch",
+      "han": "2026-08-12",
+      "cau_nguon": "Phòng Kế hoạch đối chiếu số liệu trước ngày 12/08/2026."
+    }
+  },
+  {
+    "id": "AI15",
+    "text": "Phòng Kế hoạch nộp báo cáo quý I chậm nhất ngày 15/04/2026.",
+    "expected": {
+      "viec": "nộp báo cáo quý I",
+      "don_vi": "Phòng Kế hoạch",
+      "han": "2026-04-15",
+      "cau_nguon": "Phòng Kế hoạch nộp báo cáo quý I chậm nhất ngày 15/04/2026."
+    }
+  },
+  {
+    "id": "AI16",
+    "text": "Phòng Kế hoạch tổng hợp ý kiến các đơn vị về dự thảo quy chế chậm nhất ngày 30/08/2026.",
+    "expected": {
+      "viec": "tổng hợp ý kiến các đơn vị về dự thảo quy chế",
+      "don_vi": "Phòng Kế hoạch",
+      "han": "2026-08-30",
+      "cau_nguon": "Phòng Kế hoạch tổng hợp ý kiến các đơn vị về dự thảo quy chế chậm nhất ngày 30/08/2026."
+    }
+  },
+  {
+    "id": "AI17",
+    "text": "Phòng Nhân sự thông báo lịch đào tạo. Phòng Kế hoạch đăng ký nhu cầu đào tạo chậm nhất ngày 05/09/2026.",
+    "expected": {
+      "viec": "đăng ký nhu cầu đào tạo",
+      "don_vi": "Phòng Kế hoạch",
+      "han": "2026-09-05",
+      "cau_nguon": "Phòng Kế hoạch đăng ký nhu cầu đào tạo chậm nhất ngày 05/09/2026."
+    }
+  },
+  {
+    "id": "AI18",
+    "text": "Phòng Kế hoạch chuẩn bị hồ sơ kiểm tra trước ngày 18/09/2026. Đoàn kiểm tra làm việc ngày 25/09/2026.",
+    "expected": {
+      "viec": "chuẩn bị hồ sơ kiểm tra",
+      "don_vi": "Phòng Kế hoạch",
+      "han": "2026-09-18",
+      "cau_nguon": "Phòng Kế hoạch chuẩn bị hồ sơ kiểm tra trước ngày 18/09/2026."
+    }
+  },
+  {
+    "id": "AI19",
+    "text": "Phòng Kế hoạch báo cáo kết quả khi có yêu cầu của Ban Giám đốc. Họp ngày 02/10/2026.",
+    "expected": {
+      "viec": "báo cáo kết quả",
+      "don_vi": "Phòng Kế hoạch",
+      "han": null,
+      "cau_nguon": "Phòng Kế hoạch báo cáo kết quả khi có yêu cầu của Ban Giám đốc."
+    }
+  },
+  {
+    "id": "AI20",
+    "text": "Phòng Kế hoạch gửi file tổng hợp trước 17 giờ ngày 09/10/2026.",
+    "expected": {
+      "viec": "gửi file tổng hợp",
+      "don_vi": "Phòng Kế hoạch",
+      "han": "2026-10-09",
+      "cau_nguon": "Phòng Kế hoạch gửi file tổng hợp trước 17 giờ ngày 09/10/2026."
+    }
+  },
+  {
+    "id": "AI21",
+    "text": "Chương trình diễn ra từ ngày 20/10/2026 đến ngày 22/10/2026. Phòng Kế hoạch lập kế hoạch hậu cần chậm nhất ngày 15/10/2026.",
+    "expected": {
+      "viec": "lập kế hoạch hậu cần",
+      "don_vi": "Phòng Kế hoạch",
+      "han": "2026-10-15",
+      "cau_nguon": "Phòng Kế hoạch lập kế hoạch hậu cần chậm nhất ngày 15/10/2026."
+    }
+  },
+  {
+    "id": "AI22",
+    "text": "Ký ngày 01/11/2026. Phòng Kế hoạch rà soát hợp đồng chậm nhất ngày 08/11/2026.",
+    "expected": {
+      "viec": "rà soát hợp đồng",
+      "don_vi": "Phòng Kế hoạch",
+      "han": "2026-11-08",
+      "cau_nguon": "Phòng Kế hoạch rà soát hợp đồng chậm nhất ngày 08/11/2026."
+    }
+  },
+  {
+    "id": "AI23",
+    "text": "Ký ngày 20/12/2026. Phòng Kế hoạch nộp kế hoạch năm chậm nhất ngày 10/01/2027.",
+    "expected": {
+      "viec": "nộp kế hoạch năm",
+      "don_vi": "Phòng Kế hoạch",
+      "han": "2027-01-10",
+      "cau_nguon": "Phòng Kế hoạch nộp kế hoạch năm chậm nhất ngày 10/01/2027."
+    }
+  },
+  {
+    "id": "AI24",
+    "text": "Kế hoạch nộp bảng phân công chậm nhất ngày 14/11/2026.",
+    "expected": {
+      "viec": "nộp bảng phân công",
+      "don_vi": "Phòng Kế hoạch",
+      "han": "2026-11-14",
+      "cau_nguon": "Kế hoạch nộp bảng phân công chậm nhất ngày 14/11/2026."
+    }
+  },
+  {
+    "id": "AI25",
+    "text": "Ban Giám đốc yêu cầu Phòng Kế hoạch rà soát định mức chi phí chậm nhất ngày 21/11/2026.",
+    "expected": {
+      "viec": "rà soát định mức chi phí",
+      "don_vi": "Phòng Kế hoạch",
+      "han": "2026-11-21",
+      "cau_nguon": "Ban Giám đốc yêu cầu Phòng Kế hoạch rà soát định mức chi phí chậm nhất ngày 21/11/2026."
+    }
+  },
+  {
+    "id": "AI26",
+    "text": "Đề nghị Phòng Nhân sự cập nhật hồ sơ nhân viên. Họp ngày 28/11/2026.",
+    "expected": {
+      "viec": "cập nhật hồ sơ nhân viên",
+      "don_vi": "Phòng Nhân sự",
+      "han": null,
+      "cau_nguon": "Đề nghị Phòng Nhân sự cập nhật hồ sơ nhân viên."
+    }
+  },
+  {
+    "id": "AI27",
+    "text": "Phòng Kỹ thuật kiểm tra hệ thống mạng trước ngày 05/12/2026.",
+    "expected": {
+      "viec": "kiểm tra hệ thống mạng",
+      "don_vi": "Phòng Kỹ thuật",
+      "han": "2026-12-05",
+      "cau_nguon": "Phòng Kỹ thuật kiểm tra hệ thống mạng trước ngày 05/12/2026."
+    }
+  },
+  {
+    "id": "AI28",
+    "text": "Phòng Kế hoạch tổng hợp số liệu và gửi Ban Giám đốc chậm nhất ngày 12/12/2026.",
+    "expected": {
+      "viec": "tổng hợp số liệu và gửi Ban Giám đốc",
+      "don_vi": "Phòng Kế hoạch",
+      "han": "2026-12-12",
+      "cau_nguon": "Phòng Kế hoạch tổng hợp số liệu và gửi Ban Giám đốc chậm nhất ngày 12/12/2026."
+    }
+  },
+  {
+    "id": "AI29",
+    "text": "Phòng Kế hoạch chuẩn bị nội dung thuyết trình trong tuần này. Buổi thuyết trình diễn ra ngày 19/12/2026.",
+    "expected": {
+      "viec": "chuẩn bị nội dung thuyết trình",
+      "don_vi": "Phòng Kế hoạch",
+      "han": null,
+      "cau_nguon": "Phòng Kế hoạch chuẩn bị nội dung thuyết trình trong tuần này."
+    }
+  },
+  {
+    "id": "AI30",
+    "text": "Phòng Kế hoạch nộp bản kế hoạch cuối chậm nhất ngày 15/03/2026. Cuộc họp phê duyệt diễn ra ngày 15/03/2026.",
+    "expected": {
+      "viec": "nộp bản kế hoạch cuối",
+      "don_vi": "Phòng Kế hoạch",
+      "han": "2026-03-15",
+      "cau_nguon": "Phòng Kế hoạch nộp bản kế hoạch cuối chậm nhất ngày 15/03/2026."
+    }
+  }
+]
