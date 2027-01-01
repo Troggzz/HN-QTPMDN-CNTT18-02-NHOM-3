@@ -55,3 +55,7 @@ package.json
 /venv_15_01/
 /odoo-wsl.conf
 /.odoo-wsl.lock
+
+# Local acceptance recordings, deployment evidence and uploaded coursework archive
+/output/
+/erp-de-tai-17.zip

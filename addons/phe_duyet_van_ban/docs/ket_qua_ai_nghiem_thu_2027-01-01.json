@@ -1,0 +1,1178 @@
+{
+ "mo_hinh": "qwen2.5:3b-instruct",
+ "tep_mau": "phe_duyet_van_ban/data/mau_ai_nghiem_thu_30.json",
+ "sha256_mau": "0ac69e72bfc4332b0413588c0f38ae86e0aa418d74d6c06c782fb7f6f75a9b05",
+ "so_mau": 30,
+ "so_loi": 0,
+ "chi_tiet": [
+  {
+   "id": 1,
+   "dap_an": {
+    "cau_nguon": "Phòng Kế hoạch hoàn thiện dự toán ngân sách trước ngày 18/09/2028.",
+    "hanh_dong": "hoàn thiện",
+    "doi_tuong": "dự toán ngân sách",
+    "tu_khoa_doi_tuong": [
+     "dự toán ngân sách"
+    ],
+    "don_vi": "Phòng Kế hoạch",
+    "han": "2028-09-18"
+   },
+   "doi_chung": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai_goc": "{\n  \"hanh_dong\": \"hoàn thiện dự toán ngân sách\",\n  \"doi_tuong\": \"Phòng Kế hoạch\",\n  \"don_vi\": \"Phòng Kế hoạch\",\n  \"han\": \"2028-09-18\",\n  \"cau_nguon\": \"Phòng Kế hoạch hoàn thiện dự toán ngân sách trước ngày 18/09/2028.\"\n}",
+   "ket_qua_hien_thi": {
+    "hanh_dong": "hoàn thiện dự toán ngân sách",
+    "doi_tuong": "Phòng Kế hoạch",
+    "don_vi": "Phòng Kế hoạch",
+    "han": "2028-09-18",
+    "cau_nguon": "Phòng Kế hoạch hoàn thiện dự toán ngân sách trước ngày 18/09/2028."
+   },
+   "canh_bao": [],
+   "cau_nguon_dung": true,
+   "giay": 7.042
+  },
+  {
+   "id": 2,
+   "dap_an": {
+    "cau_nguon": "Phòng Hành chính nộp danh sách khách mời chậm nhất ngày 22/09/2028.",
+    "hanh_dong": "nộp",
+    "doi_tuong": "danh sách khách mời",
+    "tu_khoa_doi_tuong": [
+     "danh sách khách mời"
+    ],
+    "don_vi": "Phòng Hành chính",
+    "han": "2028-09-22"
+   },
+   "doi_chung": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai_goc": "{\n  \"hanh_dong\": \"nộp danh sách khách mời\",\n  \"doi_tuong\": \"Phòng Hành chính\",\n  \"don_vi\": \"Phòng Hành chính\",\n  \"han\": \"2028-09-22\",\n  \"cau_nguon\": \"Phòng Hành chính nộp danh sách khách mời chậm nhất ngày 22/09/2028.\"\n}",
+   "ket_qua_hien_thi": {
+    "hanh_dong": "nộp danh sách khách mời",
+    "doi_tuong": "Phòng Hành chính",
+    "don_vi": "Phòng Hành chính",
+    "han": "2028-09-22",
+    "cau_nguon": "Phòng Hành chính nộp danh sách khách mời chậm nhất ngày 22/09/2028."
+   },
+   "canh_bao": [],
+   "cau_nguon_dung": true,
+   "giay": 2.278
+  },
+  {
+   "id": 3,
+   "dap_an": {
+    "cau_nguon": "Phòng Kỹ thuật kiểm tra bộ lưu điện trước ngày 07/10/2028.",
+    "hanh_dong": "kiểm tra",
+    "doi_tuong": "bộ lưu điện",
+    "tu_khoa_doi_tuong": [
+     "bộ lưu điện"
+    ],
+    "don_vi": "Phòng Kỹ thuật",
+    "han": "2028-10-07"
+   },
+   "doi_chung": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai": {
+    "hanh_dong": false,
+    "doi_tuong": true,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai_goc": "{\n  \"hanh_dong\": \"kiểm tra bộ lưu điện\",\n  \"doi_tuong\": \"bộ lưu điện\",\n  \"don_vi\": \"Phòng Kỹ thuật\",\n  \"han\": \"2028-10-07\",\n  \"cau_nguon\": \"Phòng Kỹ thuật kiểm tra bộ lưu điện trước ngày 07/10/2028.\"\n}",
+   "ket_qua_hien_thi": {
+    "hanh_dong": "kiểm tra bộ lưu điện",
+    "doi_tuong": "bộ lưu điện",
+    "don_vi": "Phòng Kỹ thuật",
+    "han": "2028-10-07",
+    "cau_nguon": "Phòng Kỹ thuật kiểm tra bộ lưu điện trước ngày 07/10/2028."
+   },
+   "canh_bao": [],
+   "cau_nguon_dung": true,
+   "giay": 2.205
+  },
+  {
+   "id": 4,
+   "dap_an": {
+    "cau_nguon": "Phòng Tài chính gửi bảng quyết toán chậm nhất ngày 09/10/2028.",
+    "hanh_dong": "gửi",
+    "doi_tuong": "bảng quyết toán",
+    "tu_khoa_doi_tuong": [
+     "bảng quyết toán"
+    ],
+    "don_vi": "Phòng Tài chính",
+    "han": "2028-10-09"
+   },
+   "doi_chung": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai_goc": "{\n  \"hanh_dong\": \"gửi bảng quyết toán\",\n  \"doi_tuong\": \"Phòng Tài chính\",\n  \"don_vi\": \"Phòng Tài chính\",\n  \"han\": \"2028-10-09\",\n  \"cau_nguon\": \"Phòng Tài chính gửi bảng quyết toán chậm nhất ngày 09/10/2028.\"\n}",
+   "ket_qua_hien_thi": {
+    "hanh_dong": "gửi bảng quyết toán",
+    "doi_tuong": "Phòng Tài chính",
+    "don_vi": "Phòng Tài chính",
+    "han": "2028-10-09",
+    "cau_nguon": "Phòng Tài chính gửi bảng quyết toán chậm nhất ngày 09/10/2028."
+   },
+   "canh_bao": [],
+   "cau_nguon_dung": true,
+   "giay": 2.155
+  },
+  {
+   "id": 5,
+   "dap_an": {
+    "cau_nguon": "Phòng Nhân sự rà soát hồ sơ tuyển dụng trước ngày 16/10/2028.",
+    "hanh_dong": "rà soát",
+    "doi_tuong": "hồ sơ tuyển dụng",
+    "tu_khoa_doi_tuong": [
+     "hồ sơ tuyển dụng"
+    ],
+    "don_vi": "Phòng Nhân sự",
+    "han": "2028-10-16"
+   },
+   "doi_chung": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai": {
+    "hanh_dong": false,
+    "doi_tuong": true,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai_goc": "{\n  \"hanh_dong\": \"rà soát hồ sơ tuyển dụng\",\n  \"doi_tuong\": \"hồ sơ tuyển dụng\",\n  \"don_vi\": \"Phòng Nhân sự\",\n  \"han\": \"2028-10-16\",\n  \"cau_nguon\": \"Phòng Nhân sự rà soát hồ sơ tuyển dụng trước ngày 16/10/2028.\"\n}",
+   "ket_qua_hien_thi": {
+    "hanh_dong": "rà soát hồ sơ tuyển dụng",
+    "doi_tuong": "hồ sơ tuyển dụng",
+    "don_vi": "Phòng Nhân sự",
+    "han": "2028-10-16",
+    "cau_nguon": "Phòng Nhân sự rà soát hồ sơ tuyển dụng trước ngày 16/10/2028."
+   },
+   "canh_bao": [],
+   "cau_nguon_dung": true,
+   "giay": 2.252
+  },
+  {
+   "id": 6,
+   "dap_an": {
+    "cau_nguon": "Phòng Kế hoạch lập phương án vận chuyển chậm nhất ngày 24/10/2028.",
+    "hanh_dong": "lập",
+    "doi_tuong": "phương án vận chuyển",
+    "tu_khoa_doi_tuong": [
+     "phương án vận chuyển"
+    ],
+    "don_vi": "Phòng Kế hoạch",
+    "han": "2028-10-24"
+   },
+   "doi_chung": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai_goc": "{\n  \"hanh_dong\": \"Lập phương án vận chuyển\",\n  \"doi_tuong\": \"Phòng Kế hoạch\",\n  \"don_vi\": \"Phòng Kế hoạch\",\n  \"han\": \"2028-10-24\",\n  \"cau_nguon\": \"Phòng Kế hoạch lập phương án vận chuyển chậm nhất ngày 24/10/2028.\"\n}",
+   "ket_qua_hien_thi": {
+    "hanh_dong": "Lập phương án vận chuyển",
+    "doi_tuong": "Phòng Kế hoạch",
+    "don_vi": "Phòng Kế hoạch",
+    "han": "2028-10-24",
+    "cau_nguon": "Phòng Kế hoạch lập phương án vận chuyển chậm nhất ngày 24/10/2028."
+   },
+   "canh_bao": [],
+   "cau_nguon_dung": true,
+   "giay": 2.255
+  },
+  {
+   "id": 7,
+   "dap_an": {
+    "cau_nguon": "Phòng Hành chính cập nhật danh bạ nội bộ trước ngày 04/11/2028.",
+    "hanh_dong": "cập nhật",
+    "doi_tuong": "danh bạ nội bộ",
+    "tu_khoa_doi_tuong": [
+     "danh bạ nội bộ"
+    ],
+    "don_vi": "Phòng Hành chính",
+    "han": "2028-11-04"
+   },
+   "doi_chung": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai": {
+    "hanh_dong": false,
+    "doi_tuong": true,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai_goc": "{\n  \"hanh_dong\": \"cập nhật danh bạ nội bộ\",\n  \"doi_tuong\": \"danh bạ nội bộ\",\n  \"don_vi\": \"Phòng Hành chính\",\n  \"han\": \"2028-11-04\",\n  \"cau_nguon\": \"Phòng Hành chính cập nhật danh bạ nội bộ trước ngày 04/11/2028.\"\n}",
+   "ket_qua_hien_thi": {
+    "hanh_dong": "cập nhật danh bạ nội bộ",
+    "doi_tuong": "danh bạ nội bộ",
+    "don_vi": "Phòng Hành chính",
+    "han": "2028-11-04",
+    "cau_nguon": "Phòng Hành chính cập nhật danh bạ nội bộ trước ngày 04/11/2028."
+   },
+   "canh_bao": [],
+   "cau_nguon_dung": true,
+   "giay": 2.353
+  },
+  {
+   "id": 8,
+   "dap_an": {
+    "cau_nguon": "Phòng Kỹ thuật thay thế ổ cứng chậm nhất ngày 11/11/2028.",
+    "hanh_dong": "thay thế",
+    "doi_tuong": "ổ cứng",
+    "tu_khoa_doi_tuong": [
+     "ổ cứng"
+    ],
+    "don_vi": "Phòng Kỹ thuật",
+    "han": "2028-11-11"
+   },
+   "doi_chung": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai": {
+    "hanh_dong": false,
+    "doi_tuong": true,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai_goc": "{\n  \"hanh_dong\": \"thay thế ổ cứng\",\n  \"doi_tuong\": \"Ổ cứng\",\n  \"don_vi\": \"Phòng Kỹ thuật\",\n  \"han\": \"2028-11-11\",\n  \"cau_nguon\": \"Phòng Kỹ thuật thay thế ổ cứng chậm nhất ngày 11/11/2028.\"\n}",
+   "ket_qua_hien_thi": {
+    "hanh_dong": "thay thế ổ cứng",
+    "doi_tuong": "Ổ cứng",
+    "don_vi": "Phòng Kỹ thuật",
+    "han": "2028-11-11",
+    "cau_nguon": "Phòng Kỹ thuật thay thế ổ cứng chậm nhất ngày 11/11/2028."
+   },
+   "canh_bao": [],
+   "cau_nguon_dung": true,
+   "giay": 2.161
+  },
+  {
+   "id": 9,
+   "dap_an": {
+    "cau_nguon": "Phòng Tài chính đối chiếu số dư công nợ trước ngày 19/11/2028.",
+    "hanh_dong": "đối chiếu",
+    "doi_tuong": "số dư công nợ",
+    "tu_khoa_doi_tuong": [
+     "số dư công nợ"
+    ],
+    "don_vi": "Phòng Tài chính",
+    "han": "2028-11-19"
+   },
+   "doi_chung": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai": {
+    "hanh_dong": false,
+    "doi_tuong": true,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai_goc": "{\n  \"hanh_dong\": \"đối chiếu số dư công nợ\",\n  \"doi_tuong\": \"số dư công nợ\",\n  \"don_vi\": \"Phòng Tài chính\",\n  \"han\": \"2028-11-19\",\n  \"cau_nguon\": \"Phòng Tài chính đối chiếu số dư công nợ trước ngày 19/11/2028.\"\n}",
+   "ket_qua_hien_thi": {
+    "hanh_dong": "đối chiếu số dư công nợ",
+    "doi_tuong": "số dư công nợ",
+    "don_vi": "Phòng Tài chính",
+    "han": "2028-11-19",
+    "cau_nguon": "Phòng Tài chính đối chiếu số dư công nợ trước ngày 19/11/2028."
+   },
+   "canh_bao": [],
+   "cau_nguon_dung": true,
+   "giay": 2.243
+  },
+  {
+   "id": 10,
+   "dap_an": {
+    "cau_nguon": "Phòng Nhân sự tổng hợp nhu cầu đào tạo chậm nhất ngày 27/11/2028.",
+    "hanh_dong": "tổng hợp",
+    "doi_tuong": "nhu cầu đào tạo",
+    "tu_khoa_doi_tuong": [
+     "nhu cầu đào tạo"
+    ],
+    "don_vi": "Phòng Nhân sự",
+    "han": "2028-11-27"
+   },
+   "doi_chung": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai_goc": "{\n  \"hanh_dong\": \"tổng hợp nhu cầu đào tạo\",\n  \"doi_tuong\": \"Phòng Nhân sự\",\n  \"don_vi\": \"Phòng Nhân sự\",\n  \"han\": \"2028-11-27\",\n  \"cau_nguon\": \"Phòng Nhân sự tổng hợp nhu cầu đào tạo chậm nhất ngày 27/11/2028.\"\n}",
+   "ket_qua_hien_thi": {
+    "hanh_dong": "tổng hợp nhu cầu đào tạo",
+    "doi_tuong": "Phòng Nhân sự",
+    "don_vi": "Phòng Nhân sự",
+    "han": "2028-11-27",
+    "cau_nguon": "Phòng Nhân sự tổng hợp nhu cầu đào tạo chậm nhất ngày 27/11/2028."
+   },
+   "canh_bao": [],
+   "cau_nguon_dung": true,
+   "giay": 2.255
+  },
+  {
+   "id": 11,
+   "dap_an": {
+    "cau_nguon": "Phòng Kế hoạch chuẩn bị tài liệu cho cuộc họp ngày 14/09/2028.",
+    "hanh_dong": "chuẩn bị",
+    "doi_tuong": "tài liệu",
+    "tu_khoa_doi_tuong": [
+     "tài liệu"
+    ],
+    "don_vi": "Phòng Kế hoạch",
+    "han": null
+   },
+   "doi_chung": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai_goc": "{\n  \"hanh_dong\": \"chủ trì chuẩn bị tài liệu cho cuộc họp\",\n  \"doi_tuong\": \"cuộc họp\",\n  \"don_vi\": \"Phòng Kế hoạch\",\n  \"han\": \"2028-09-14\",\n  \"cau_nguon\": \"Ký ngày 01/09/2028. Nhận ngày 03/09/2028. Phòng Kế hoạch chuẩn bị tài liệu cho cuộc họp ngày 14/09/2028. Cuộc họp tổng kết ngày 30/12/2028.\"\n}",
+   "ket_qua_hien_thi": {
+    "hanh_dong": "chủ trì chuẩn bị tài liệu cho cuộc họp",
+    "doi_tuong": "cuộc họp",
+    "don_vi": "Phòng Kế hoạch",
+    "han": null,
+    "cau_nguon": "Ký ngày 01/09/2028. Nhận ngày 03/09/2028. Phòng Kế hoạch chuẩn bị tài liệu cho cuộc họp ngày 14/09/2028. Cuộc họp tổng kết ngày 30/12/2028."
+   },
+   "canh_bao": [
+    "Cần đối chiếu đúng một câu giao việc, không dùng cả đoạn làm căn cứ hạn.",
+    "Hạn thiếu căn cứ hoàn thành hợp lệ trong câu nguồn nên đã để trống."
+   ],
+   "cau_nguon_dung": false,
+   "giay": 3.391
+  },
+  {
+   "id": 12,
+   "dap_an": {
+    "cau_nguon": "Phòng Hành chính kiểm kê tài sản.",
+    "hanh_dong": "kiểm kê",
+    "doi_tuong": "tài sản",
+    "tu_khoa_doi_tuong": [
+     "tài sản"
+    ],
+    "don_vi": "Phòng Hành chính",
+    "han": null
+   },
+   "doi_chung": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai": {
+    "hanh_dong": false,
+    "doi_tuong": true,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai_goc": "{\n  \"hanh_dong\": \"kiểm kê tài sản\",\n  \"doi_tuong\": \"tài sản\",\n  \"don_vi\": \"Phòng Hành chính\",\n  \"han\": \"2028-12-30\",\n  \"cau_nguon\": \"Ký ngày 01/09/2028. Nhận ngày 03/09/2028. Phòng Hành chính kiểm kê tài sản. Cuộc họp tổng kết ngày 30/12/2028.\"\n}",
+   "ket_qua_hien_thi": {
+    "hanh_dong": "kiểm kê tài sản",
+    "doi_tuong": "tài sản",
+    "don_vi": "Phòng Hành chính",
+    "han": null,
+    "cau_nguon": "Ký ngày 01/09/2028. Nhận ngày 03/09/2028. Phòng Hành chính kiểm kê tài sản. Cuộc họp tổng kết ngày 30/12/2028."
+   },
+   "canh_bao": [
+    "Cần đối chiếu đúng một câu giao việc, không dùng cả đoạn làm căn cứ hạn.",
+    "Hạn thiếu căn cứ hoàn thành hợp lệ trong câu nguồn nên đã để trống."
+   ],
+   "cau_nguon_dung": false,
+   "giay": 2.903
+  },
+  {
+   "id": 13,
+   "dap_an": {
+    "cau_nguon": "Phòng Kỹ thuật sao lưu cơ sở dữ liệu.",
+    "hanh_dong": "sao lưu",
+    "doi_tuong": "cơ sở dữ liệu",
+    "tu_khoa_doi_tuong": [
+     "cơ sở dữ liệu"
+    ],
+    "don_vi": "Phòng Kỹ thuật",
+    "han": null
+   },
+   "doi_chung": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai": {
+    "hanh_dong": false,
+    "doi_tuong": true,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai_goc": "{\n  \"hanh_dong\": \"sao lưu cơ sở dữ liệu\",\n  \"doi_tuong\": \"cơ sở dữ liệu\",\n  \"don_vi\": \"Phòng Kỹ thuật\",\n  \"han\": \"2028-09-01\",\n  \"cau_nguon\": \"Phòng Kỹ thuật sao lưu cơ sở dữ liệu.\"\n}",
+   "ket_qua_hien_thi": {
+    "hanh_dong": "sao lưu cơ sở dữ liệu",
+    "doi_tuong": "cơ sở dữ liệu",
+    "don_vi": "Phòng Kỹ thuật",
+    "han": null,
+    "cau_nguon": "Phòng Kỹ thuật sao lưu cơ sở dữ liệu."
+   },
+   "canh_bao": [
+    "Hạn thiếu căn cứ hoàn thành hợp lệ trong câu nguồn nên đã để trống."
+   ],
+   "cau_nguon_dung": true,
+   "giay": 1.997
+  },
+  {
+   "id": 14,
+   "dap_an": {
+    "cau_nguon": "Phòng Tài chính rà soát hóa đơn đầu vào.",
+    "hanh_dong": "rà soát",
+    "doi_tuong": "hóa đơn đầu vào",
+    "tu_khoa_doi_tuong": [
+     "hóa đơn đầu vào"
+    ],
+    "don_vi": "Phòng Tài chính",
+    "han": null
+   },
+   "doi_chung": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai": {
+    "hanh_dong": false,
+    "doi_tuong": true,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai_goc": "{\n  \"hanh_dong\": \"rà soát hóa đơn đầu vào\",\n  \"doi_tuong\": \"hóa đơn đầu vào\",\n  \"don_vi\": \"Phòng Tài chính\",\n  \"han\": \"2028-12-30\",\n  \"cau_nguon\": \"Phòng Tài chính rà soát hóa đơn đầu vào. Cuộc họp tổng kết ngày 30/12/2028.\"\n}",
+   "ket_qua_hien_thi": {
+    "hanh_dong": "rà soát hóa đơn đầu vào",
+    "doi_tuong": "hóa đơn đầu vào",
+    "don_vi": "Phòng Tài chính",
+    "han": null,
+    "cau_nguon": "Phòng Tài chính rà soát hóa đơn đầu vào. Cuộc họp tổng kết ngày 30/12/2028."
+   },
+   "canh_bao": [
+    "Cần đối chiếu đúng một câu giao việc, không dùng cả đoạn làm căn cứ hạn.",
+    "Hạn thiếu căn cứ hoàn thành hợp lệ trong câu nguồn nên đã để trống."
+   ],
+   "cau_nguon_dung": false,
+   "giay": 2.386
+  },
+  {
+   "id": 15,
+   "dap_an": {
+    "cau_nguon": "Phòng Nhân sự cập nhật hồ sơ nhân viên.",
+    "hanh_dong": "cập nhật",
+    "doi_tuong": "hồ sơ nhân viên",
+    "tu_khoa_doi_tuong": [
+     "hồ sơ nhân viên"
+    ],
+    "don_vi": "Phòng Nhân sự",
+    "han": null
+   },
+   "doi_chung": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai_goc": "{\n  \"hanh_dong\": \"cập nhật hồ sơ nhân viên\",\n  \"doi_tuong\": \"nhân viên\",\n  \"don_vi\": \"Phòng Nhân sự\",\n  \"han\": \"2028-12-30\",\n  \"cau_nguon\": \"Phòng Nhân sự cập nhật hồ sơ nhân viên. Cuộc họp tổng kết ngày 30/12/2028.\"\n}",
+   "ket_qua_hien_thi": {
+    "hanh_dong": "cập nhật hồ sơ nhân viên",
+    "doi_tuong": "nhân viên",
+    "don_vi": "Phòng Nhân sự",
+    "han": null,
+    "cau_nguon": "Phòng Nhân sự cập nhật hồ sơ nhân viên. Cuộc họp tổng kết ngày 30/12/2028."
+   },
+   "canh_bao": [
+    "Cần đối chiếu đúng một câu giao việc, không dùng cả đoạn làm căn cứ hạn.",
+    "Hạn thiếu căn cứ hoàn thành hợp lệ trong câu nguồn nên đã để trống."
+   ],
+   "cau_nguon_dung": false,
+   "giay": 2.287
+  },
+  {
+   "id": 16,
+   "dap_an": {
+    "cau_nguon": "Phòng Kế hoạch xây dựng kế hoạch đầu tư để trình tại cuộc họp ngày 21/10/2028.",
+    "hanh_dong": "xây dựng",
+    "doi_tuong": "kế hoạch đầu tư",
+    "tu_khoa_doi_tuong": [
+     "kế hoạch đầu tư"
+    ],
+    "don_vi": "Phòng Kế hoạch",
+    "han": null
+   },
+   "doi_chung": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai_goc": "{\n  \"hanh_dong\": \"xây dựng kế hoạch đầu tư\",\n  \"doi_tuong\": \"cuộc họp ngày 21/10/2028\",\n  \"don_vi\": \"Phòng Kế hoạch\",\n  \"han\": \"2028-10-21\",\n  \"cau_nguon\": \"Phòng Kế hoạch xây dựng kế hoạch đầu tư để trình tại cuộc họp ngày 21/10/2028.\"\n}",
+   "ket_qua_hien_thi": {
+    "hanh_dong": "xây dựng kế hoạch đầu tư",
+    "doi_tuong": "cuộc họp ngày 21/10/2028",
+    "don_vi": "Phòng Kế hoạch",
+    "han": null,
+    "cau_nguon": "Phòng Kế hoạch xây dựng kế hoạch đầu tư để trình tại cuộc họp ngày 21/10/2028."
+   },
+   "canh_bao": [
+    "Hạn thiếu căn cứ hoàn thành hợp lệ trong câu nguồn nên đã để trống."
+   ],
+   "cau_nguon_dung": true,
+   "giay": 2.63
+  },
+  {
+   "id": 17,
+   "dap_an": {
+    "cau_nguon": "Phòng Hành chính sắp xếp phòng họp cho sự kiện ngày 13/11/2028.",
+    "hanh_dong": "sắp xếp",
+    "doi_tuong": "phòng họp",
+    "tu_khoa_doi_tuong": [
+     "phòng họp"
+    ],
+    "don_vi": "Phòng Hành chính",
+    "han": null
+   },
+   "doi_chung": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai_goc": "{\n  \"hanh_dong\": \"sắp xếp phòng họp cho sự kiện\",\n  \"doi_tuong\": \"sự kiện ngày 13/11/2028\",\n  \"don_vi\": \"Phòng Hành chính\",\n  \"han\": \"2028-11-13\",\n  \"cau_nguon\": \"Phòng Hành chính sắp xếp phòng họp cho sự kiện ngày 13/11/2028.\"\n}",
+   "ket_qua_hien_thi": {
+    "hanh_dong": "sắp xếp phòng họp cho sự kiện",
+    "doi_tuong": "sự kiện ngày 13/11/2028",
+    "don_vi": "Phòng Hành chính",
+    "han": null,
+    "cau_nguon": "Phòng Hành chính sắp xếp phòng họp cho sự kiện ngày 13/11/2028."
+   },
+   "canh_bao": [
+    "Hạn thiếu căn cứ hoàn thành hợp lệ trong câu nguồn nên đã để trống."
+   ],
+   "cau_nguon_dung": true,
+   "giay": 2.553
+  },
+  {
+   "id": 18,
+   "dap_an": {
+    "cau_nguon": "Phòng Kỹ thuật kiểm tra đường truyền.",
+    "hanh_dong": "kiểm tra",
+    "doi_tuong": "đường truyền",
+    "tu_khoa_doi_tuong": [
+     "đường truyền"
+    ],
+    "don_vi": "Phòng Kỹ thuật",
+    "han": null
+   },
+   "doi_chung": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai": {
+    "hanh_dong": false,
+    "doi_tuong": true,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai_goc": "{\n  \"hanh_dong\": \"kiểm tra đường truyền\",\n  \"doi_tuong\": \"đường truyền\",\n  \"don_vi\": \"Phòng Kỹ thuật\",\n  \"han\": \"2028-12-30\",\n  \"cau_nguon\": \"Cuộc họp tổng kết ngày 30/12/2028.\"\n}",
+   "ket_qua_hien_thi": {
+    "hanh_dong": "kiểm tra đường truyền",
+    "doi_tuong": "đường truyền",
+    "don_vi": "Phòng Kỹ thuật",
+    "han": null,
+    "cau_nguon": "Cuộc họp tổng kết ngày 30/12/2028."
+   },
+   "canh_bao": [
+    "Hạn thiếu căn cứ hoàn thành hợp lệ trong câu nguồn nên đã để trống."
+   ],
+   "cau_nguon_dung": false,
+   "giay": 2.024
+  },
+  {
+   "id": 19,
+   "dap_an": {
+    "cau_nguon": "Phòng Tài chính lưu trữ chứng từ.",
+    "hanh_dong": "lưu trữ",
+    "doi_tuong": "chứng từ",
+    "tu_khoa_doi_tuong": [
+     "chứng từ"
+    ],
+    "don_vi": "Phòng Tài chính",
+    "han": null
+   },
+   "doi_chung": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai": {
+    "hanh_dong": false,
+    "doi_tuong": true,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai_goc": "{\n  \"hanh_dong\": \"lưu trữ chứng từ\",\n  \"doi_tuong\": \"chứng từ\",\n  \"don_vi\": \"Phòng Tài chính\",\n  \"han\": \"2028-12-30\",\n  \"cau_nguon\": \"Ký ngày 01/09/2028. Nhận ngày 03/09/2028. Phòng Tài chính lưu trữ chứng từ. Cuộc họp tổng kết ngày 30/12/2028.\"\n}",
+   "ket_qua_hien_thi": {
+    "hanh_dong": "lưu trữ chứng từ",
+    "doi_tuong": "chứng từ",
+    "don_vi": "Phòng Tài chính",
+    "han": null,
+    "cau_nguon": "Ký ngày 01/09/2028. Nhận ngày 03/09/2028. Phòng Tài chính lưu trữ chứng từ. Cuộc họp tổng kết ngày 30/12/2028."
+   },
+   "canh_bao": [
+    "Cần đối chiếu đúng một câu giao việc, không dùng cả đoạn làm căn cứ hạn.",
+    "Hạn thiếu căn cứ hoàn thành hợp lệ trong câu nguồn nên đã để trống."
+   ],
+   "cau_nguon_dung": false,
+   "giay": 2.869
+  },
+  {
+   "id": 20,
+   "dap_an": {
+    "cau_nguon": "Phòng Nhân sự chuẩn bị danh sách đại biểu cho cuộc họp ngày 29/11/2028.",
+    "hanh_dong": "chuẩn bị",
+    "doi_tuong": "danh sách đại biểu",
+    "tu_khoa_doi_tuong": [
+     "danh sách đại biểu"
+    ],
+    "don_vi": "Phòng Nhân sự",
+    "han": null
+   },
+   "doi_chung": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai_goc": "{\n  \"hanh_dong\": \"chuẩn bị danh sách đại biểu cho cuộc họp\",\n  \"doi_tuong\": \"cuộc họp\",\n  \"don_vi\": \"Phòng Nhân sự\",\n  \"han\": \"2028-12-30\",\n  \"cau_nguon\": \"Phòng Nhân sự chuẩn bị danh sách đại biểu cho cuộc họp ngày 29/11/2028. Cuộc họp tổng kết ngày 30/12/2028.\"\n}",
+   "ket_qua_hien_thi": {
+    "hanh_dong": "chuẩn bị danh sách đại biểu cho cuộc họp",
+    "doi_tuong": "cuộc họp",
+    "don_vi": "Phòng Nhân sự",
+    "han": null,
+    "cau_nguon": "Phòng Nhân sự chuẩn bị danh sách đại biểu cho cuộc họp ngày 29/11/2028. Cuộc họp tổng kết ngày 30/12/2028."
+   },
+   "canh_bao": [
+    "Cần đối chiếu đúng một câu giao việc, không dùng cả đoạn làm căn cứ hạn.",
+    "Hạn thiếu căn cứ hoàn thành hợp lệ trong câu nguồn nên đã để trống."
+   ],
+   "cau_nguon_dung": false,
+   "giay": 2.726
+  },
+  {
+   "id": 21,
+   "dap_an": {
+    "cau_nguon": "Phòng Kế hoạch nộp phương án mua sắm chậm nhất ngày 06/12/2028.",
+    "hanh_dong": "nộp",
+    "doi_tuong": "phương án mua sắm",
+    "tu_khoa_doi_tuong": [
+     "phương án mua sắm"
+    ],
+    "don_vi": "Phòng Kế hoạch",
+    "han": "2028-12-06"
+   },
+   "doi_chung": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai_goc": "{\n  \"hanh_dong\": \"nộp phương án mua sắm\",\n  \"doi_tuong\": \"Phòng Kế hoạch\",\n  \"don_vi\": \"Phòng Kế hoạch\",\n  \"han\": \"2028-12-06\",\n  \"cau_nguon\": \"Phòng Kế hoạch nộp phương án mua sắm chậm nhất ngày 06/12/2028.\"\n}",
+   "ket_qua_hien_thi": {
+    "hanh_dong": "nộp phương án mua sắm",
+    "doi_tuong": "Phòng Kế hoạch",
+    "don_vi": "Phòng Kế hoạch",
+    "han": "2028-12-06",
+    "cau_nguon": "Phòng Kế hoạch nộp phương án mua sắm chậm nhất ngày 06/12/2028."
+   },
+   "canh_bao": [],
+   "cau_nguon_dung": true,
+   "giay": 2.389
+  },
+  {
+   "id": 22,
+   "dap_an": {
+    "cau_nguon": "Phòng Hành chính gửi lịch trực trước ngày 08/12/2028.",
+    "hanh_dong": "gửi",
+    "doi_tuong": "lịch trực",
+    "tu_khoa_doi_tuong": [
+     "lịch trực"
+    ],
+    "don_vi": "Phòng Hành chính",
+    "han": "2028-12-08"
+   },
+   "doi_chung": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai_goc": "{\n  \"hanh_dong\": \"gửi lịch trực\",\n  \"doi_tuong\": \"Phòng Hành chính\",\n  \"don_vi\": \"Phòng Hành chính\",\n  \"han\": \"2028-12-08\",\n  \"cau_nguon\": \"Phòng Hành chính gửi lịch trực trước ngày 08/12/2028.\"\n}",
+   "ket_qua_hien_thi": {
+    "hanh_dong": "gửi lịch trực",
+    "doi_tuong": "Phòng Hành chính",
+    "don_vi": "Phòng Hành chính",
+    "han": "2028-12-08",
+    "cau_nguon": "Phòng Hành chính gửi lịch trực trước ngày 08/12/2028."
+   },
+   "canh_bao": [],
+   "cau_nguon_dung": true,
+   "giay": 2.182
+  },
+  {
+   "id": 23,
+   "dap_an": {
+    "cau_nguon": "Phòng Kỹ thuật hoàn thiện tài liệu vận hành chậm nhất ngày 12 tháng 12 năm 2028.",
+    "hanh_dong": "hoàn thiện",
+    "doi_tuong": "tài liệu vận hành",
+    "tu_khoa_doi_tuong": [
+     "tài liệu vận hành"
+    ],
+    "don_vi": "Phòng Kỹ thuật",
+    "han": "2028-12-12"
+   },
+   "doi_chung": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai": {
+    "hanh_dong": false,
+    "doi_tuong": true,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai_goc": "{\n  \"hanh_dong\": \"hoàn thiện tài liệu vận hành\",\n  \"doi_tuong\": \"tài liệu vận hành\",\n  \"don_vi\": \"Phòng Kỹ thuật\",\n  \"han\": \"2028-12-12\",\n  \"cau_nguon\": \"Phòng Kỹ thuật hoàn thiện tài liệu vận hành chậm nhất ngày 12 tháng 12 năm 2028.\"\n}",
+   "ket_qua_hien_thi": {
+    "hanh_dong": "hoàn thiện tài liệu vận hành",
+    "doi_tuong": "tài liệu vận hành",
+    "don_vi": "Phòng Kỹ thuật",
+    "han": "2028-12-12",
+    "cau_nguon": "Phòng Kỹ thuật hoàn thiện tài liệu vận hành chậm nhất ngày 12 tháng 12 năm 2028."
+   },
+   "canh_bao": [],
+   "cau_nguon_dung": true,
+   "giay": 2.369
+  },
+  {
+   "id": 24,
+   "dap_an": {
+    "cau_nguon": "Phòng Tài chính nộp báo cáo thuế trước ngày 17 tháng 12 năm 2028.",
+    "hanh_dong": "nộp",
+    "doi_tuong": "báo cáo thuế",
+    "tu_khoa_doi_tuong": [
+     "báo cáo thuế"
+    ],
+    "don_vi": "Phòng Tài chính",
+    "han": "2028-12-17"
+   },
+   "doi_chung": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai_goc": "{\n  \"hanh_dong\": \"nộp báo cáo thuế\",\n  \"doi_tuong\": \"Phòng Tài chính\",\n  \"don_vi\": \"Phòng Tài chính\",\n  \"han\": \"2028-12-17\",\n  \"cau_nguon\": \"Phòng Tài chính nộp báo cáo thuế trước ngày 17 tháng 12 năm 2028.\"\n}",
+   "ket_qua_hien_thi": {
+    "hanh_dong": "nộp báo cáo thuế",
+    "doi_tuong": "Phòng Tài chính",
+    "don_vi": "Phòng Tài chính",
+    "han": "2028-12-17",
+    "cau_nguon": "Phòng Tài chính nộp báo cáo thuế trước ngày 17 tháng 12 năm 2028."
+   },
+   "canh_bao": [],
+   "cau_nguon_dung": true,
+   "giay": 2.214
+  },
+  {
+   "id": 25,
+   "dap_an": {
+    "cau_nguon": "Phòng Nhân sự gửi kế hoạch tuyển dụng chậm nhất ngày 20/12.",
+    "hanh_dong": "gửi",
+    "doi_tuong": "kế hoạch tuyển dụng",
+    "tu_khoa_doi_tuong": [
+     "kế hoạch tuyển dụng"
+    ],
+    "don_vi": "Phòng Nhân sự",
+    "han": "2028-12-20"
+   },
+   "doi_chung": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai_goc": "{\n  \"hanh_dong\": \"gửi kế hoạch tuyển dụng\",\n  \"doi_tuong\": \"Phòng Nhân sự\",\n  \"don_vi\": \"Phòng Nhân sự\",\n  \"han\": \"2028-12-20\",\n  \"cau_nguon\": \"Phòng Nhân sự gửi kế hoạch tuyển dụng chậm nhất ngày 20/12.\"\n}",
+   "ket_qua_hien_thi": {
+    "hanh_dong": "gửi kế hoạch tuyển dụng",
+    "doi_tuong": "Phòng Nhân sự",
+    "don_vi": "Phòng Nhân sự",
+    "han": "2028-12-20",
+    "cau_nguon": "Phòng Nhân sự gửi kế hoạch tuyển dụng chậm nhất ngày 20/12."
+   },
+   "canh_bao": [],
+   "cau_nguon_dung": true,
+   "giay": 2.102
+  },
+  {
+   "id": 26,
+   "dap_an": {
+    "cau_nguon": "Hạn nộp bảng tiến độ được gia hạn đến ngày 15/12/2028.",
+    "hanh_dong": "nộp",
+    "doi_tuong": "bảng tiến độ",
+    "tu_khoa_doi_tuong": [
+     "bảng tiến độ"
+    ],
+    "don_vi": "Phòng Kế hoạch",
+    "han": "2028-12-15"
+   },
+   "doi_chung": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai": {
+    "hanh_dong": false,
+    "doi_tuong": true,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai_goc": "{\n  \"hanh_dong\": \"nộp bảng tiến độ\",\n  \"doi_tuong\": \"bảng tiến độ\",\n  \"don_vi\": \"Phòng Kế hoạch\",\n  \"han\": \"2028-12-15\",\n  \"cau_nguon\": \"Hạn nộp bảng tiến độ được gia hạn đến ngày 15/12/2028.\"\n}",
+   "ket_qua_hien_thi": {
+    "hanh_dong": "nộp bảng tiến độ",
+    "doi_tuong": "bảng tiến độ",
+    "don_vi": "Phòng Kế hoạch",
+    "han": "2028-12-15",
+    "cau_nguon": "Hạn nộp bảng tiến độ được gia hạn đến ngày 15/12/2028."
+   },
+   "canh_bao": [],
+   "cau_nguon_dung": true,
+   "giay": 2.204
+  },
+  {
+   "id": 27,
+   "dap_an": {
+    "cau_nguon": "Đính chính: hạn gửi danh sách cấp thẻ là ngày 18/12/2028.",
+    "hanh_dong": "gửi",
+    "doi_tuong": "danh sách cấp thẻ",
+    "tu_khoa_doi_tuong": [
+     "danh sách cấp thẻ"
+    ],
+    "don_vi": "Phòng Hành chính",
+    "han": "2028-12-18"
+   },
+   "doi_chung": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai_goc": "{\n  \"hanh_dong\": \"gửi danh sách cấp thẻ\",\n  \"doi_tuong\": \"Phòng Hành chính\",\n  \"don_vi\": \"Phòng Hành chính\",\n  \"han\": \"2028-12-18\",\n  \"cau_nguon\": \"Đính chính: hạn gửi danh sách cấp thẻ là ngày 18/12/2028.\"\n}",
+   "ket_qua_hien_thi": {
+    "hanh_dong": "gửi danh sách cấp thẻ",
+    "doi_tuong": "Phòng Hành chính",
+    "don_vi": "Phòng Hành chính",
+    "han": "2028-12-18",
+    "cau_nguon": "Đính chính: hạn gửi danh sách cấp thẻ là ngày 18/12/2028."
+   },
+   "canh_bao": [],
+   "cau_nguon_dung": true,
+   "giay": 2.282
+  },
+  {
+   "id": 28,
+   "dap_an": {
+    "cau_nguon": "Hạn kiểm tra thiết bị mạng được chuyển đến ngày 22/12/2028.",
+    "hanh_dong": "kiểm tra",
+    "doi_tuong": "thiết bị mạng",
+    "tu_khoa_doi_tuong": [
+     "thiết bị mạng"
+    ],
+    "don_vi": "Phòng Kỹ thuật",
+    "han": "2028-12-22"
+   },
+   "doi_chung": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai": {
+    "hanh_dong": false,
+    "doi_tuong": true,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai_goc": "{\n  \"hanh_dong\": \"kiểm tra thiết bị mạng\",\n  \"doi_tuong\": \"thiết bị mạng\",\n  \"don_vi\": \"Phòng Kỹ thuật\",\n  \"han\": \"2028-12-22\",\n  \"cau_nguon\": \"Hạn kiểm tra thiết bị mạng được chuyển đến ngày 22/12/2028.\"\n}",
+   "ket_qua_hien_thi": {
+    "hanh_dong": "kiểm tra thiết bị mạng",
+    "doi_tuong": "thiết bị mạng",
+    "don_vi": "Phòng Kỹ thuật",
+    "han": "2028-12-22",
+    "cau_nguon": "Hạn kiểm tra thiết bị mạng được chuyển đến ngày 22/12/2028."
+   },
+   "canh_bao": [],
+   "cau_nguon_dung": true,
+   "giay": 2.21
+  },
+  {
+   "id": 29,
+   "dap_an": {
+    "cau_nguon": "Gia hạn nộp bảng kê thanh toán đến ngày 23/12/2028.",
+    "hanh_dong": "nộp",
+    "doi_tuong": "bảng kê thanh toán",
+    "tu_khoa_doi_tuong": [
+     "bảng kê thanh toán"
+    ],
+    "don_vi": "Phòng Tài chính",
+    "han": "2028-12-23"
+   },
+   "doi_chung": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai": {
+    "hanh_dong": false,
+    "doi_tuong": true,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai_goc": "{\n  \"hanh_dong\": \"nộp bảng kê thanh toán\",\n  \"doi_tuong\": \"bảng kê thanh toán\",\n  \"don_vi\": \"Phòng Tài chính\",\n  \"han\": \"2028-12-23\",\n  \"cau_nguon\": \"Phòng Tài chính nộp bảng kê thanh toán chậm nhất ngày 10/12/2028. Gia hạn nộp bảng kê thanh toán đến ngày 23/12/2028.\"\n}",
+   "ket_qua_hien_thi": {
+    "hanh_dong": "nộp bảng kê thanh toán",
+    "doi_tuong": "bảng kê thanh toán",
+    "don_vi": "Phòng Tài chính",
+    "han": null,
+    "cau_nguon": "Phòng Tài chính nộp bảng kê thanh toán chậm nhất ngày 10/12/2028. Gia hạn nộp bảng kê thanh toán đến ngày 23/12/2028."
+   },
+   "canh_bao": [
+    "Cần đối chiếu đúng một câu giao việc, không dùng cả đoạn làm căn cứ hạn.",
+    "Hạn thiếu căn cứ hoàn thành hợp lệ trong câu nguồn nên đã để trống."
+   ],
+   "cau_nguon_dung": false,
+   "giay": 2.888
+  },
+  {
+   "id": 30,
+   "dap_an": {
+    "cau_nguon": "Hạn gửi danh sách khen thưởng được sửa thành ngày 26/12/2028.",
+    "hanh_dong": "gửi",
+    "doi_tuong": "danh sách khen thưởng",
+    "tu_khoa_doi_tuong": [
+     "danh sách khen thưởng"
+    ],
+    "don_vi": "Phòng Nhân sự",
+    "han": "2028-12-26"
+   },
+   "doi_chung": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai_goc": "{\n  \"hanh_dong\": \"gửi danh sách khen thưởng\",\n  \"doi_tuong\": \"Phòng Nhân sự\",\n  \"don_vi\": \"Phòng Nhân sự\",\n  \"han\": \"2028-12-26\",\n  \"cau_nguon\": \"Hạn gửi danh sách khen thưởng được sửa thành ngày 26/12/2028.\"\n}",
+   "ket_qua_hien_thi": {
+    "hanh_dong": "gửi danh sách khen thưởng",
+    "doi_tuong": "Phòng Nhân sự",
+    "don_vi": "Phòng Nhân sự",
+    "han": "2028-12-26",
+    "cau_nguon": "Hạn gửi danh sách khen thưởng được sửa thành ngày 26/12/2028."
+   },
+   "canh_bao": [],
+   "cau_nguon_dung": true,
+   "giay": 2.259
+  }
+ ]
+}

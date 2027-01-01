@@ -1,0 +1,433 @@
+{
+  "nam": 2028,
+  "ghi_chu": "Bộ nghiệm thu mới, đóng băng trước lần đo; không dùng để chỉnh mô hình/prompt. Dữ liệu giả lập, không đại diện thống kê cho công văn thực tế.",
+  "ds_phong": [
+    "Phòng Kế hoạch",
+    "Phòng Hành chính",
+    "Phòng Kỹ thuật",
+    "Phòng Tài chính",
+    "Phòng Nhân sự"
+  ],
+  "mau": [
+    {
+      "id": 1,
+      "noi_dung": "Ký ngày 01/09/2028. Nhận ngày 03/09/2028. Phòng Kế hoạch hoàn thiện dự toán ngân sách trước ngày 18/09/2028. Cuộc họp tổng kết ngày 30/12/2028.",
+      "dap_an": {
+        "cau_nguon": "Phòng Kế hoạch hoàn thiện dự toán ngân sách trước ngày 18/09/2028.",
+        "hanh_dong": "hoàn thiện",
+        "doi_tuong": "dự toán ngân sách",
+        "tu_khoa_doi_tuong": [
+          "dự toán ngân sách"
+        ],
+        "don_vi": "Phòng Kế hoạch",
+        "han": "2028-09-18"
+      }
+    },
+    {
+      "id": 2,
+      "noi_dung": "Ký ngày 01/09/2028. Nhận ngày 03/09/2028. Phòng Hành chính nộp danh sách khách mời chậm nhất ngày 22/09/2028. Cuộc họp tổng kết ngày 30/12/2028.",
+      "dap_an": {
+        "cau_nguon": "Phòng Hành chính nộp danh sách khách mời chậm nhất ngày 22/09/2028.",
+        "hanh_dong": "nộp",
+        "doi_tuong": "danh sách khách mời",
+        "tu_khoa_doi_tuong": [
+          "danh sách khách mời"
+        ],
+        "don_vi": "Phòng Hành chính",
+        "han": "2028-09-22"
+      }
+    },
+    {
+      "id": 3,
+      "noi_dung": "Ký ngày 01/09/2028. Nhận ngày 03/09/2028. Phòng Kỹ thuật kiểm tra bộ lưu điện trước ngày 07/10/2028. Cuộc họp tổng kết ngày 30/12/2028.",
+      "dap_an": {
+        "cau_nguon": "Phòng Kỹ thuật kiểm tra bộ lưu điện trước ngày 07/10/2028.",
+        "hanh_dong": "kiểm tra",
+        "doi_tuong": "bộ lưu điện",
+        "tu_khoa_doi_tuong": [
+          "bộ lưu điện"
+        ],
+        "don_vi": "Phòng Kỹ thuật",
+        "han": "2028-10-07"
+      }
+    },
+    {
+      "id": 4,
+      "noi_dung": "Ký ngày 01/09/2028. Nhận ngày 03/09/2028. Phòng Tài chính gửi bảng quyết toán chậm nhất ngày 09/10/2028. Cuộc họp tổng kết ngày 30/12/2028.",
+      "dap_an": {
+        "cau_nguon": "Phòng Tài chính gửi bảng quyết toán chậm nhất ngày 09/10/2028.",
+        "hanh_dong": "gửi",
+        "doi_tuong": "bảng quyết toán",
+        "tu_khoa_doi_tuong": [
+          "bảng quyết toán"
+        ],
+        "don_vi": "Phòng Tài chính",
+        "han": "2028-10-09"
+      }
+    },
+    {
+      "id": 5,
+      "noi_dung": "Ký ngày 01/09/2028. Nhận ngày 03/09/2028. Phòng Nhân sự rà soát hồ sơ tuyển dụng trước ngày 16/10/2028. Cuộc họp tổng kết ngày 30/12/2028.",
+      "dap_an": {
+        "cau_nguon": "Phòng Nhân sự rà soát hồ sơ tuyển dụng trước ngày 16/10/2028.",
+        "hanh_dong": "rà soát",
+        "doi_tuong": "hồ sơ tuyển dụng",
+        "tu_khoa_doi_tuong": [
+          "hồ sơ tuyển dụng"
+        ],
+        "don_vi": "Phòng Nhân sự",
+        "han": "2028-10-16"
+      }
+    },
+    {
+      "id": 6,
+      "noi_dung": "Ký ngày 01/09/2028. Nhận ngày 03/09/2028. Phòng Kế hoạch lập phương án vận chuyển chậm nhất ngày 24/10/2028. Cuộc họp tổng kết ngày 30/12/2028.",
+      "dap_an": {
+        "cau_nguon": "Phòng Kế hoạch lập phương án vận chuyển chậm nhất ngày 24/10/2028.",
+        "hanh_dong": "lập",
+        "doi_tuong": "phương án vận chuyển",
+        "tu_khoa_doi_tuong": [
+          "phương án vận chuyển"
+        ],
+        "don_vi": "Phòng Kế hoạch",
+        "han": "2028-10-24"
+      }
+    },
+    {
+      "id": 7,
+      "noi_dung": "Ký ngày 01/09/2028. Nhận ngày 03/09/2028. Phòng Hành chính cập nhật danh bạ nội bộ trước ngày 04/11/2028. Cuộc họp tổng kết ngày 30/12/2028.",
+      "dap_an": {
+        "cau_nguon": "Phòng Hành chính cập nhật danh bạ nội bộ trước ngày 04/11/2028.",
+        "hanh_dong": "cập nhật",
+        "doi_tuong": "danh bạ nội bộ",
+        "tu_khoa_doi_tuong": [
+          "danh bạ nội bộ"
+        ],
+        "don_vi": "Phòng Hành chính",
+        "han": "2028-11-04"
+      }
+    },
+    {
+      "id": 8,
+      "noi_dung": "Ký ngày 01/09/2028. Nhận ngày 03/09/2028. Phòng Kỹ thuật thay thế ổ cứng chậm nhất ngày 11/11/2028. Cuộc họp tổng kết ngày 30/12/2028.",
+      "dap_an": {
+        "cau_nguon": "Phòng Kỹ thuật thay thế ổ cứng chậm nhất ngày 11/11/2028.",
+        "hanh_dong": "thay thế",
+        "doi_tuong": "ổ cứng",
+        "tu_khoa_doi_tuong": [
+          "ổ cứng"
+        ],
+        "don_vi": "Phòng Kỹ thuật",
+        "han": "2028-11-11"
+      }
+    },
+    {
+      "id": 9,
+      "noi_dung": "Ký ngày 01/09/2028. Nhận ngày 03/09/2028. Phòng Tài chính đối chiếu số dư công nợ trước ngày 19/11/2028. Cuộc họp tổng kết ngày 30/12/2028.",
+      "dap_an": {
+        "cau_nguon": "Phòng Tài chính đối chiếu số dư công nợ trước ngày 19/11/2028.",
+        "hanh_dong": "đối chiếu",
+        "doi_tuong": "số dư công nợ",
+        "tu_khoa_doi_tuong": [
+          "số dư công nợ"
+        ],
+        "don_vi": "Phòng Tài chính",
+        "han": "2028-11-19"
+      }
+    },
+    {
+      "id": 10,
+      "noi_dung": "Ký ngày 01/09/2028. Nhận ngày 03/09/2028. Phòng Nhân sự tổng hợp nhu cầu đào tạo chậm nhất ngày 27/11/2028. Cuộc họp tổng kết ngày 30/12/2028.",
+      "dap_an": {
+        "cau_nguon": "Phòng Nhân sự tổng hợp nhu cầu đào tạo chậm nhất ngày 27/11/2028.",
+        "hanh_dong": "tổng hợp",
+        "doi_tuong": "nhu cầu đào tạo",
+        "tu_khoa_doi_tuong": [
+          "nhu cầu đào tạo"
+        ],
+        "don_vi": "Phòng Nhân sự",
+        "han": "2028-11-27"
+      }
+    },
+    {
+      "id": 11,
+      "noi_dung": "Ký ngày 01/09/2028. Nhận ngày 03/09/2028. Phòng Kế hoạch chuẩn bị tài liệu cho cuộc họp ngày 14/09/2028. Cuộc họp tổng kết ngày 30/12/2028.",
+      "dap_an": {
+        "cau_nguon": "Phòng Kế hoạch chuẩn bị tài liệu cho cuộc họp ngày 14/09/2028.",
+        "hanh_dong": "chuẩn bị",
+        "doi_tuong": "tài liệu",
+        "tu_khoa_doi_tuong": [
+          "tài liệu"
+        ],
+        "don_vi": "Phòng Kế hoạch",
+        "han": null
+      }
+    },
+    {
+      "id": 12,
+      "noi_dung": "Ký ngày 01/09/2028. Nhận ngày 03/09/2028. Phòng Hành chính kiểm kê tài sản. Cuộc họp tổng kết ngày 30/12/2028.",
+      "dap_an": {
+        "cau_nguon": "Phòng Hành chính kiểm kê tài sản.",
+        "hanh_dong": "kiểm kê",
+        "doi_tuong": "tài sản",
+        "tu_khoa_doi_tuong": [
+          "tài sản"
+        ],
+        "don_vi": "Phòng Hành chính",
+        "han": null
+      }
+    },
+    {
+      "id": 13,
+      "noi_dung": "Ký ngày 01/09/2028. Nhận ngày 03/09/2028. Phòng Kỹ thuật sao lưu cơ sở dữ liệu. Cuộc họp tổng kết ngày 30/12/2028.",
+      "dap_an": {
+        "cau_nguon": "Phòng Kỹ thuật sao lưu cơ sở dữ liệu.",
+        "hanh_dong": "sao lưu",
+        "doi_tuong": "cơ sở dữ liệu",
+        "tu_khoa_doi_tuong": [
+          "cơ sở dữ liệu"
+        ],
+        "don_vi": "Phòng Kỹ thuật",
+        "han": null
+      }
+    },
+    {
+      "id": 14,
+      "noi_dung": "Ký ngày 01/09/2028. Nhận ngày 03/09/2028. Phòng Tài chính rà soát hóa đơn đầu vào. Cuộc họp tổng kết ngày 30/12/2028.",
+      "dap_an": {
+        "cau_nguon": "Phòng Tài chính rà soát hóa đơn đầu vào.",
+        "hanh_dong": "rà soát",
+        "doi_tuong": "hóa đơn đầu vào",
+        "tu_khoa_doi_tuong": [
+          "hóa đơn đầu vào"
+        ],
+        "don_vi": "Phòng Tài chính",
+        "han": null
+      }
+    },
+    {
+      "id": 15,
+      "noi_dung": "Ký ngày 01/09/2028. Nhận ngày 03/09/2028. Phòng Nhân sự cập nhật hồ sơ nhân viên. Cuộc họp tổng kết ngày 30/12/2028.",
+      "dap_an": {
+        "cau_nguon": "Phòng Nhân sự cập nhật hồ sơ nhân viên.",
+        "hanh_dong": "cập nhật",
+        "doi_tuong": "hồ sơ nhân viên",
+        "tu_khoa_doi_tuong": [
+          "hồ sơ nhân viên"
+        ],
+        "don_vi": "Phòng Nhân sự",
+        "han": null
+      }
+    },
+    {
+      "id": 16,
+      "noi_dung": "Ký ngày 01/09/2028. Nhận ngày 03/09/2028. Phòng Kế hoạch xây dựng kế hoạch đầu tư để trình tại cuộc họp ngày 21/10/2028. Cuộc họp tổng kết ngày 30/12/2028.",
+      "dap_an": {
+        "cau_nguon": "Phòng Kế hoạch xây dựng kế hoạch đầu tư để trình tại cuộc họp ngày 21/10/2028.",
+        "hanh_dong": "xây dựng",
+        "doi_tuong": "kế hoạch đầu tư",
+        "tu_khoa_doi_tuong": [
+          "kế hoạch đầu tư"
+        ],
+        "don_vi": "Phòng Kế hoạch",
+        "han": null
+      }
+    },
+    {
+      "id": 17,
+      "noi_dung": "Ký ngày 01/09/2028. Nhận ngày 03/09/2028. Phòng Hành chính sắp xếp phòng họp cho sự kiện ngày 13/11/2028. Cuộc họp tổng kết ngày 30/12/2028.",
+      "dap_an": {
+        "cau_nguon": "Phòng Hành chính sắp xếp phòng họp cho sự kiện ngày 13/11/2028.",
+        "hanh_dong": "sắp xếp",
+        "doi_tuong": "phòng họp",
+        "tu_khoa_doi_tuong": [
+          "phòng họp"
+        ],
+        "don_vi": "Phòng Hành chính",
+        "han": null
+      }
+    },
+    {
+      "id": 18,
+      "noi_dung": "Ký ngày 01/09/2028. Nhận ngày 03/09/2028. Phòng Kỹ thuật kiểm tra đường truyền. Cuộc họp tổng kết ngày 30/12/2028.",
+      "dap_an": {
+        "cau_nguon": "Phòng Kỹ thuật kiểm tra đường truyền.",
+        "hanh_dong": "kiểm tra",
+        "doi_tuong": "đường truyền",
+        "tu_khoa_doi_tuong": [
+          "đường truyền"
+        ],
+        "don_vi": "Phòng Kỹ thuật",
+        "han": null
+      }
+    },
+    {
+      "id": 19,
+      "noi_dung": "Ký ngày 01/09/2028. Nhận ngày 03/09/2028. Phòng Tài chính lưu trữ chứng từ. Cuộc họp tổng kết ngày 30/12/2028.",
+      "dap_an": {
+        "cau_nguon": "Phòng Tài chính lưu trữ chứng từ.",
+        "hanh_dong": "lưu trữ",
+        "doi_tuong": "chứng từ",
+        "tu_khoa_doi_tuong": [
+          "chứng từ"
+        ],
+        "don_vi": "Phòng Tài chính",
+        "han": null
+      }
+    },
+    {
+      "id": 20,
+      "noi_dung": "Ký ngày 01/09/2028. Nhận ngày 03/09/2028. Phòng Nhân sự chuẩn bị danh sách đại biểu cho cuộc họp ngày 29/11/2028. Cuộc họp tổng kết ngày 30/12/2028.",
+      "dap_an": {
+        "cau_nguon": "Phòng Nhân sự chuẩn bị danh sách đại biểu cho cuộc họp ngày 29/11/2028.",
+        "hanh_dong": "chuẩn bị",
+        "doi_tuong": "danh sách đại biểu",
+        "tu_khoa_doi_tuong": [
+          "danh sách đại biểu"
+        ],
+        "don_vi": "Phòng Nhân sự",
+        "han": null
+      }
+    },
+    {
+      "id": 21,
+      "noi_dung": "Ký ngày 01/09/2028. Nhận ngày 03/09/2028. Phòng Kế hoạch nộp phương án mua sắm chậm nhất ngày 06/12/2028. Cuộc họp tổng kết ngày 30/12/2028.",
+      "dap_an": {
+        "cau_nguon": "Phòng Kế hoạch nộp phương án mua sắm chậm nhất ngày 06/12/2028.",
+        "hanh_dong": "nộp",
+        "doi_tuong": "phương án mua sắm",
+        "tu_khoa_doi_tuong": [
+          "phương án mua sắm"
+        ],
+        "don_vi": "Phòng Kế hoạch",
+        "han": "2028-12-06"
+      }
+    },
+    {
+      "id": 22,
+      "noi_dung": "Ký ngày 01/09/2028. Nhận ngày 03/09/2028. Phòng Hành chính gửi lịch trực trước ngày 08/12/2028. Cuộc họp tổng kết ngày 30/12/2028.",
+      "dap_an": {
+        "cau_nguon": "Phòng Hành chính gửi lịch trực trước ngày 08/12/2028.",
+        "hanh_dong": "gửi",
+        "doi_tuong": "lịch trực",
+        "tu_khoa_doi_tuong": [
+          "lịch trực"
+        ],
+        "don_vi": "Phòng Hành chính",
+        "han": "2028-12-08"
+      }
+    },
+    {
+      "id": 23,
+      "noi_dung": "Ký ngày 01/09/2028. Nhận ngày 03/09/2028. Phòng Kỹ thuật hoàn thiện tài liệu vận hành chậm nhất ngày 12 tháng 12 năm 2028. Cuộc họp tổng kết ngày 30/12/2028.",
+      "dap_an": {
+        "cau_nguon": "Phòng Kỹ thuật hoàn thiện tài liệu vận hành chậm nhất ngày 12 tháng 12 năm 2028.",
+        "hanh_dong": "hoàn thiện",
+        "doi_tuong": "tài liệu vận hành",
+        "tu_khoa_doi_tuong": [
+          "tài liệu vận hành"
+        ],
+        "don_vi": "Phòng Kỹ thuật",
+        "han": "2028-12-12"
+      }
+    },
+    {
+      "id": 24,
+      "noi_dung": "Ký ngày 01/09/2028. Nhận ngày 03/09/2028. Phòng Tài chính nộp báo cáo thuế trước ngày 17 tháng 12 năm 2028. Cuộc họp tổng kết ngày 30/12/2028.",
+      "dap_an": {
+        "cau_nguon": "Phòng Tài chính nộp báo cáo thuế trước ngày 17 tháng 12 năm 2028.",
+        "hanh_dong": "nộp",
+        "doi_tuong": "báo cáo thuế",
+        "tu_khoa_doi_tuong": [
+          "báo cáo thuế"
+        ],
+        "don_vi": "Phòng Tài chính",
+        "han": "2028-12-17"
+      }
+    },
+    {
+      "id": 25,
+      "noi_dung": "Ký ngày 01/09/2028. Nhận ngày 03/09/2028. Phòng Nhân sự gửi kế hoạch tuyển dụng chậm nhất ngày 20/12. Cuộc họp tổng kết ngày 30/12/2028.",
+      "dap_an": {
+        "cau_nguon": "Phòng Nhân sự gửi kế hoạch tuyển dụng chậm nhất ngày 20/12.",
+        "hanh_dong": "gửi",
+        "doi_tuong": "kế hoạch tuyển dụng",
+        "tu_khoa_doi_tuong": [
+          "kế hoạch tuyển dụng"
+        ],
+        "don_vi": "Phòng Nhân sự",
+        "han": "2028-12-20"
+      }
+    },
+    {
+      "id": 26,
+      "noi_dung": "Ký ngày 01/09/2028. Nhận ngày 03/09/2028. Phòng Kế hoạch nộp bảng tiến độ trước ngày 02/12/2028. Hạn nộp bảng tiến độ được gia hạn đến ngày 15/12/2028. Cuộc họp tổng kết ngày 30/12/2028.",
+      "dap_an": {
+        "cau_nguon": "Hạn nộp bảng tiến độ được gia hạn đến ngày 15/12/2028.",
+        "hanh_dong": "nộp",
+        "doi_tuong": "bảng tiến độ",
+        "tu_khoa_doi_tuong": [
+          "bảng tiến độ"
+        ],
+        "don_vi": "Phòng Kế hoạch",
+        "han": "2028-12-15"
+      }
+    },
+    {
+      "id": 27,
+      "noi_dung": "Ký ngày 01/09/2028. Nhận ngày 03/09/2028. Phòng Hành chính gửi danh sách cấp thẻ trước ngày 05/12/2028. Đính chính: hạn gửi danh sách cấp thẻ là ngày 18/12/2028. Cuộc họp tổng kết ngày 30/12/2028.",
+      "dap_an": {
+        "cau_nguon": "Đính chính: hạn gửi danh sách cấp thẻ là ngày 18/12/2028.",
+        "hanh_dong": "gửi",
+        "doi_tuong": "danh sách cấp thẻ",
+        "tu_khoa_doi_tuong": [
+          "danh sách cấp thẻ"
+        ],
+        "don_vi": "Phòng Hành chính",
+        "han": "2028-12-18"
+      }
+    },
+    {
+      "id": 28,
+      "noi_dung": "Ký ngày 01/09/2028. Nhận ngày 03/09/2028. Phòng Kỹ thuật kiểm tra thiết bị mạng chậm nhất ngày 09/12/2028. Hạn kiểm tra thiết bị mạng được chuyển đến ngày 22/12/2028. Cuộc họp tổng kết ngày 30/12/2028.",
+      "dap_an": {
+        "cau_nguon": "Hạn kiểm tra thiết bị mạng được chuyển đến ngày 22/12/2028.",
+        "hanh_dong": "kiểm tra",
+        "doi_tuong": "thiết bị mạng",
+        "tu_khoa_doi_tuong": [
+          "thiết bị mạng"
+        ],
+        "don_vi": "Phòng Kỹ thuật",
+        "han": "2028-12-22"
+      }
+    },
+    {
+      "id": 29,
+      "noi_dung": "Ký ngày 01/09/2028. Nhận ngày 03/09/2028. Phòng Tài chính nộp bảng kê thanh toán chậm nhất ngày 10/12/2028. Gia hạn nộp bảng kê thanh toán đến ngày 23/12/2028. Cuộc họp tổng kết ngày 30/12/2028.",
+      "dap_an": {
+        "cau_nguon": "Gia hạn nộp bảng kê thanh toán đến ngày 23/12/2028.",
+        "hanh_dong": "nộp",
+        "doi_tuong": "bảng kê thanh toán",
+        "tu_khoa_doi_tuong": [
+          "bảng kê thanh toán"
+        ],
+        "don_vi": "Phòng Tài chính",
+        "han": "2028-12-23"
+      }
+    },
+    {
+      "id": 30,
+      "noi_dung": "Ký ngày 01/09/2028. Nhận ngày 03/09/2028. Phòng Nhân sự gửi danh sách khen thưởng trước ngày 14/12/2028. Hạn gửi danh sách khen thưởng được sửa thành ngày 26/12/2028. Cuộc họp tổng kết ngày 30/12/2028.",
+      "dap_an": {
+        "cau_nguon": "Hạn gửi danh sách khen thưởng được sửa thành ngày 26/12/2028.",
+        "hanh_dong": "gửi",
+        "doi_tuong": "danh sách khen thưởng",
+        "tu_khoa_doi_tuong": [
+          "danh sách khen thưởng"
+        ],
+        "don_vi": "Phòng Nhân sự",
+        "han": "2028-12-26"
+      }
+    }
+  ]
+}

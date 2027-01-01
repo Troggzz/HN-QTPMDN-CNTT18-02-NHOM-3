@@ -1,0 +1,33 @@
+id,name,model_id,group_id/id,operation,domain
+a_vbd_vt,a_vbd_vt,van_ban_den,phe_duyet_van_ban.group_van_thu,cru,
+a_vbd_system,a_vbd_system,van_ban_den,base.group_system,crud,
+a_dv_hr,a_dv_hr,don_vi,phe_duyet_van_ban.group_quan_ly_nhan_su,cru,
+a_nv_hr,a_nv_hr,nhan_vien,phe_duyet_van_ban.group_quan_ly_nhan_su,cru,
+a_dv_system,a_dv_system,don_vi,base.group_system,crud,
+a_nv_system,a_nv_system,nhan_vien,base.group_system,crud,
+a_pb_vt,a_pb_vt,phe_duyet.phien_ban,phe_duyet_van_ban.group_van_thu,cru,
+a_pb_nd,a_pb_nd,phe_duyet.phien_ban,phe_duyet_van_ban.group_nguoi_duyet,ru,
+a_pb_tr,a_pb_tr,phe_duyet.phien_ban,phe_duyet_van_ban.group_truong_don_vi,r,"[('trang_thai', '=', 'da_duyet'), ('quyet_dinh_ids.nguoi_nhan_id', '=', user.id)]"
+a_qd_vt,a_qd_vt,phe_duyet.quyet_dinh,phe_duyet_van_ban.group_van_thu,r,
+a_qd_nd,a_qd_nd,phe_duyet.quyet_dinh,phe_duyet_van_ban.group_nguoi_duyet,r,
+a_qd_tr,a_qd_tr,phe_duyet.quyet_dinh,phe_duyet_van_ban.group_truong_don_vi,r,"[('nguoi_nhan_id', '=', user.id)]"
+a_ls_vt,a_ls_vt,phe_duyet.lich_su,phe_duyet_van_ban.group_van_thu,r,
+a_ls_nd,a_ls_nd,phe_duyet.lich_su,phe_duyet_van_ban.group_nguoi_duyet,r,
+a_ai_vt,a_ai_vt,phe_duyet.ai_log,phe_duyet_van_ban.group_van_thu,r,
+a_ai_nd,a_ai_nd,phe_duyet.ai_log,phe_duyet_van_ban.group_nguoi_duyet,r,
+a_dv_vt_read,a_dv_vt_read,don_vi,phe_duyet_van_ban.group_van_thu,r,
+a_dv_nd_read,a_dv_nd_read,don_vi,phe_duyet_van_ban.group_nguoi_duyet,r,
+a_dv_tr_read,a_dv_tr_read,don_vi,phe_duyet_van_ban.group_truong_don_vi,r,
+a_vbd_nd_read,a_vbd_nd_read,van_ban_den,phe_duyet_van_ban.group_nguoi_duyet,r,
+a_vbd_tr_read,a_vbd_tr_read,van_ban_den,phe_duyet_van_ban.group_truong_don_vi,r,"[('phien_ban_ids.quyet_dinh_ids.nguoi_nhan_id', '=', user.id)]"
+a_chuc_vu_system,a_chuc_vu_system,chuc_vu,base.group_system,crud,
+a_lsct_system,a_lsct_system,lich_su_cong_tac,base.group_system,crud,
+a_cc_system,a_cc_system,chung_chi_bang_cap,base.group_system,crud,
+a_dscc_system,a_dscc_system,danh_sach_chung_chi_bang_cap,base.group_system,crud,
+a_vbdi_system,a_vbdi_system,van_ban_di,base.group_system,crud,
+a_loai_system,a_loai_system,loai_van_ban,base.group_system,crud,
+a_pb_system,a_pb_system,phe_duyet.phien_ban,base.group_system,cru,
+a_qd_system,a_qd_system,phe_duyet.quyet_dinh,base.group_system,r,
+a_ls_system,a_ls_system,phe_duyet.lich_su,base.group_system,r,
+a_ai_system,a_ai_system,phe_duyet.ai_log,base.group_system,r,
+a_task_dt17_scope,a_task_dt17_scope,project.task,,crud,"[(1, '=', 1)] if user.has_group('base.group_system') or user.has_group('phe_duyet_van_ban.group_van_thu') or user.has_group('phe_duyet_van_ban.group_nguoi_duyet') else ['|', ('quyet_dinh_id', '=', False), ('quyet_dinh_id.nguoi_nhan_id', '=', user.id)]"

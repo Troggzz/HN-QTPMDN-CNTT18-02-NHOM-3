@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_bang_dieu_khien" model="ir.actions.client">
+        <field name="name">Bảng điều khiển</field>
+        <field name="tag">phe_duyet_van_ban.bang_dieu_khien</field>
+    </record>
+    <record id="action_trang_chu" model="ir.actions.client">
+        <field name="name">Trang chủ</field>
+        <field name="tag">phe_duyet_van_ban.trang_chu</field>
+    </record>
+    <record id="action_cho_duyet" model="ir.actions.act_window">
+        <field name="name">Hồ sơ chờ duyệt</field>
+        <field name="res_model">phe_duyet.phien_ban</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="search_view_id" ref="phien_ban_search"/>
+        <field name="context">{'search_default_cho_duyet': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Không có hồ sơ chờ duyệt</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_goc" name="Phê duyệt văn bản" sequence="1"
+              web_icon="phe_duyet_van_ban,static/description/icon.png"
+              groups="group_van_thu,group_nguoi_duyet,group_truong_don_vi,group_quan_ly_nhan_su,base.group_system"/>
+
+    <menuitem id="menu_trang_chu" name="Trang chủ" parent="menu_goc" sequence="1" action="action_trang_chu"/>
+
+    <!-- Văn thư -->
+    <menuitem id="menu_so" name="Sổ văn bản đến" parent="menu_goc" sequence="10"
+              action="quan_ly_van_ban.action_van_ban_den" groups="group_van_thu"/>
+    <menuitem id="menu_ho_so" name="Hồ sơ trình duyệt" parent="menu_goc" sequence="15"
+              action="action_ho_so" groups="group_van_thu,-group_nguoi_duyet"/>
+
+    <!-- Người duyệt -->
+    <menuitem id="menu_cho_duyet" name="Hồ sơ chờ duyệt" parent="menu_goc" sequence="20"
+              action="action_cho_duyet" groups="group_nguoi_duyet"/>
+    <menuitem id="menu_quyet_dinh" name="Theo dõi chuyển việc" parent="menu_goc" sequence="25"
+              action="action_quyet_dinh" groups="group_nguoi_duyet"/>
+    <menuitem id="menu_tong_quan" name="Bảng điều khiển" parent="menu_goc" sequence="30"
+              action="action_bang_dieu_khien" groups="group_nguoi_duyet"/>
+    <menuitem id="menu_ai_log" name="Nhật ký AI" parent="menu_goc" sequence="50"
+              action="action_ai_log" groups="group_nguoi_duyet"/>
+    <menuitem id="menu_lich_su" name="Lịch sử" parent="menu_goc" sequence="60"
+              action="action_lich_su" groups="group_nguoi_duyet"/>
+
+    <!-- Trưởng đơn vị -->
+    <menuitem id="menu_nhiem_vu" name="Nhiệm vụ được giao" parent="menu_goc" sequence="35"
+              action="action_nhiem_vu" groups="group_truong_don_vi"/>
+
+    <!-- Quản lý nhân sự -->
+    <menuitem id="menu_don_vi" name="Thẩm quyền tiếp nhận" parent="menu_goc" sequence="40"
+              action="nhan_su.action_don_vi" groups="group_quan_ly_nhan_su,base.group_system,-group_nguoi_duyet"/>
+    <menuitem id="menu_nhan_vien" name="Người duyệt và tài khoản" parent="menu_goc" sequence="41"
+              action="nhan_su.action_nhan_vien" groups="group_quan_ly_nhan_su,base.group_system,-group_nguoi_duyet"/>
+</odoo>

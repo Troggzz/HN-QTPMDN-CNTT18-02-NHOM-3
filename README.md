@@ -6,6 +6,8 @@
 
 Dự án của Khoa Công nghệ thông tin, Trường Đại học Đại Nam, xây dựng trên **Odoo 20 Community**. Sinh viên có thể chạy hệ thống trên máy cá nhân, thực hành các quy trình nghiệp vụ và phát triển module Odoo.
 
+Phân hệ của nhóm: [**Đề tài 17 – Phê duyệt văn bản đến**](addons/phe_duyet_van_ban/README.md), tích hợp Văn bản, Nhân sự và Công việc; phân quyền theo vai trò và không tự đăng ký thông báo đẩy trình duyệt.
+
 [Khoa Công nghệ thông tin](https://dainam.edu.vn/vi/khoa/khoa-cong-nghe-thong-tin) · [Trường Đại học Đại Nam](https://dainam.edu.vn) · [AIoTLab](https://www.facebook.com/DNUAIoTLab)
 
 ## Bắt đầu trên Ubuntu WSL 2

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Thu hồi grant rộng bằng cách đổi nhóm của grant gốc.
+         Thêm grant hẹp hoặc ẩn menu không đủ vì quyền Odoo cộng dồn. -->
+    <record id="quan_ly_van_ban.access_van_ban_den" model="ir.access">
+        <field name="group_id" ref="group_van_thu"/>
+        <field name="operation">cru</field>
+    </record>
+    <record id="nhan_su.access_don_vi" model="ir.access">
+        <field name="group_id" ref="group_quan_ly_nhan_su"/>
+        <field name="operation">cru</field>
+    </record>
+    <record id="nhan_su.access_nhan_vien" model="ir.access">
+        <field name="group_id" ref="group_quan_ly_nhan_su"/>
+        <field name="operation">cru</field>
+    </record>
+    <record id="nhan_su.access_chuc_vu" model="ir.access">
+        <field name="group_id" ref="group_quan_ly_nhan_su"/>
+        <field name="operation">cru</field>
+    </record>
+    <record id="nhan_su.access_lich_su_cong_tac" model="ir.access">
+        <field name="group_id" ref="group_quan_ly_nhan_su"/>
+        <field name="operation">cru</field>
+    </record>
+    <record id="nhan_su.access_chung_chi_bang_cap" model="ir.access">
+        <field name="group_id" ref="group_quan_ly_nhan_su"/>
+        <field name="operation">cru</field>
+    </record>
+    <record id="nhan_su.access_danh_sach_chung_chi_bang_cap" model="ir.access">
+        <field name="group_id" ref="group_quan_ly_nhan_su"/>
+        <field name="operation">cru</field>
+    </record>
+    <record id="quan_ly_van_ban.access_van_ban_di" model="ir.access">
+        <field name="group_id" ref="base.group_system"/>
+        <field name="operation">crud</field>
+    </record>
+    <record id="quan_ly_van_ban.access_loai_van_ban" model="ir.access">
+        <field name="group_id" ref="base.group_system"/>
+        <field name="operation">crud</field>
+    </record>
+
+    <!-- Nhóm ở cả menu cha lẫn menu con. Quyền dữ liệu vẫn do ACL bảo vệ. -->
+    <record id="nhan_su.menu_root" model="ir.ui.menu">
+        <field name="sequence">30</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_quan_ly_nhan_su'), ref('base.group_system')])]"/>
+    </record>
+    <record id="nhan_su.menu_nhan_vien" model="ir.ui.menu">
+        <field name="group_ids" eval="[(6, 0, [ref('group_quan_ly_nhan_su'), ref('base.group_system')])]"/>
+    </record>
+    <record id="nhan_su.menu_danh_muc_chung" model="ir.ui.menu">
+        <field name="group_ids" eval="[(6, 0, [ref('group_quan_ly_nhan_su'), ref('base.group_system')])]"/>
+    </record>
+    <record id="nhan_su.menu_don_vi" model="ir.ui.menu">
+        <field name="group_ids" eval="[(6, 0, [ref('group_quan_ly_nhan_su'), ref('base.group_system')])]"/>
+    </record>
+    <record id="nhan_su.menu_chuc_vu" model="ir.ui.menu">
+        <field name="group_ids" eval="[(6, 0, [ref('group_quan_ly_nhan_su'), ref('base.group_system')])]"/>
+    </record>
+    <record id="nhan_su.menu_chung_chi_bang_cap" model="ir.ui.menu">
+        <field name="group_ids" eval="[(6, 0, [ref('group_quan_ly_nhan_su'), ref('base.group_system')])]"/>
+    </record>
+    <record id="nhan_su.menu_lich_su_cong_tac" model="ir.ui.menu">
+        <field name="group_ids" eval="[(6, 0, [ref('group_quan_ly_nhan_su'), ref('base.group_system')])]"/>
+    </record>
+    <record id="nhan_su.menu_danh_sach_chung_chi_bang_cap" model="ir.ui.menu">
+        <field name="group_ids" eval="[(6, 0, [ref('group_quan_ly_nhan_su'), ref('base.group_system')])]"/>
+    </record>
+    <record id="quan_ly_van_ban.menu_root" model="ir.ui.menu">
+        <field name="sequence">20</field>
+        <field name="group_ids" eval="[(6, 0, [ref('group_van_thu'), ref('base.group_system')])]"/>
+    </record>
+    <record id="quan_ly_van_ban.menu_van_ban_den" model="ir.ui.menu">
+        <field name="group_ids" eval="[(6, 0, [ref('group_van_thu'), ref('base.group_system')])]"/>
+    </record>
+    <record id="quan_ly_van_ban.menu_van_ban_di" model="ir.ui.menu">
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_system')])]"/>
+    </record>
+    <record id="quan_ly_van_ban.menu_loai_van_ban" model="ir.ui.menu">
+        <field name="group_ids" eval="[(6, 0, [ref('base.group_system')])]"/>
+    </record>
+</odoo>
