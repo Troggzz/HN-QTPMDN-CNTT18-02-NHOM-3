@@ -6,7 +6,7 @@ body:has(.oe_login_form) .card,body:has(.oe_login_form) .card-body{background:tr
 .vb-lamp-wrap{position:relative;z-index:0;height:156px;display:flex;justify-content:center;pointer-events:none}
 .vb-lamp-cord{width:3px;height:66px;background:#d6b25e}
 .vb-lamp-shade{position:absolute;top:60px;width:110px;height:58px;background:linear-gradient(#3a3a3a,#151515);clip-path:polygon(28% 0,72% 0,100% 100%,0 100%);border-bottom:4px solid #f5c542}
-.vb-lamp-glow{position:absolute;top:-55px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(255,196,64,.45),rgba(255,196,64,.1) 45%,transparent 70%);opacity:0;transition:opacity .6s;z-index:-1}
+.vb-lamp-glow{position:absolute;top:-55px;width:min(340px,calc(100vw - 32px));aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,196,64,.45),rgba(255,196,64,.1) 45%,transparent 70%);opacity:0;transition:opacity .6s;z-index:-1}
 body.vb-lamp-on .vb-lamp-glow{opacity:1}
 .vb-lamp-pull{position:absolute;top:110px;left:calc(50% + 58px);width:18px;height:40px;padding:0;border:0;background:linear-gradient(#f5c542,#f5c542) center top/2px 30px no-repeat;pointer-events:auto;cursor:pointer;z-index:2}
 .vb-lamp-pull:after{content:"";position:absolute;bottom:2px;left:4px;width:10px;height:10px;border-radius:50%;background:#f5c542}
@@ -27,18 +27,25 @@ body:has(.oe_login_form) a{color:#f5c542!important}
 .oe_login_form.o_user_switch{margin-top:0!important}
 .oe_login_form .btn-link{color:#f5c542!important}
 .oe_login_form .btn-link:hover{color:#ffe08a!important}
-body:has(.oe_login_form) .oe_login_form .o_login_auth em.text-muted{color:#bbb!important;opacity:1!important}
+body:has(.vb-brand) .o_database_list .card-body .oe_login_form .o_login_auth em.text-muted{color:#bbb!important;opacity:1!important}
 
-/* Màn hình rộng: giới thiệu bên trái, đèn và biểu mẫu bên phải. */
+/* Giữ khung đăng nhập đủ rộng ở cả form thường và danh sách tài khoản.
+   Không dùng lề theo vw bên trong .container có max-width của Bootstrap. */
+body:has(.vb-brand) .o_database_list{width:420px;max-width:100%!important}
+body:has(.vb-brand) .oe_login_form{width:100%;min-width:0;box-sizing:border-box}
+.oe_login_form .list-group-item > span{min-width:0;overflow-wrap:anywhere}
+.oe_login_form .o_user_avatar{flex-shrink:0}
+
+/* Màn hình rộng: hai cột nằm trong cùng vùng bố cục, không ép nhỏ biểu mẫu. */
 .vb-brand{display:none}
 @media (min-width:1100px){
-  .vb-brand{display:block;position:fixed;left:8vw;top:50%;transform:translateY(-50%);max-width:540px;color:#fff}
+  .vb-brand{display:block;position:fixed;left:8vw;top:50%;transform:translateY(-50%);max-width:min(39vw,540px);color:#fff}
   .vb-brand h2{font-size:2.6rem;font-weight:800;line-height:1.15;color:#fff}
   .vb-brand h2 span{color:#f5c542}
   .vb-brand p{color:#c9c2ad}
   .vb-brand ul{list-style:none;padding:0;margin-top:22px}
   .vb-brand li{display:flex;gap:12px;align-items:center;margin-bottom:12px;color:#f3ead0}
   .vb-brand li b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#f5c542;color:#171717}
-  body:has(.vb-brand) .o_database_list, body:has(.vb-brand) main .card{margin-left:58vw!important;margin-right:auto!important}
+  body:has(.vb-brand) .container:has(> .o_database_list){max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:6vw;padding-inline:8vw}
+  body:has(.vb-brand) .o_database_list{grid-column:2;margin-inline:auto!important}
 }
-body:has(.oe_login_form) .o_login_auth em.text-muted{color:#bbb!important}

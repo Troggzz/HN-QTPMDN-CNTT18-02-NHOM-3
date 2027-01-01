@@ -113,3 +113,18 @@ venv/bin/python odoo-bin.py shell -c odoo-wsl.conf < addons/phe_duyet_van_ban/sc
 | 3 | `models/ai.py`, `bang_dieu_khien.py`, `static/src/dashboard/`, `data/mau_ai_30.json`, `scripts/danh_gia_ai.py` |
 
 30 mẫu công văn lấy từ phần AI của Phan Văn Thành Vinh (nhánh `c/phan-cong-chia-viec`).
+
+## Kiểm tra giao diện đăng nhập
+
+Đã sửa lỗi khung đăng nhập co thành cột chữ trên màn hình rộng, đồng thời giữ
+form thường và danh sách tài khoản đã lưu vừa màn hình điện thoại.
+Kiểm tra bằng trình duyệt thật: 18 bố cục (9 kích thước × 2 trạng thái), chọn
+tài khoản/quay lại danh sách và bật/tắt đèn.
+
+```bash
+python addons/phe_duyet_van_ban/scripts/kiem_tra_giao_dien.py --url http://127.0.0.1:8069/web/login
+```
+
+Cần có `agent-browser` và trình duyệt cài sẵn. Script không đăng nhập, không đổi
+dữ liệu trong cơ sở dữ liệu. [Nguyên nhân, kết quả và cách chạy lại](docs/sua_loi_dang_nhap_2027-01-01.md).
+Sau khi cập nhật CSS, khởi động lại Odoo; nếu tab cũ còn giao diện lỗi, nhấn **Ctrl+F5**.
