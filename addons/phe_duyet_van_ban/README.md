@@ -2,10 +2,10 @@
 
 Odoo 20.0 Community · Nhóm 3 · CNTT18-02
 
-> **Bản ứng viên 20.0.2.5.0: phân tách AI và đồng bộ giao diện với quyền từng vai trò.**
-> Kiểm thử mới ngày 01/01/2027 trên DB sạch: **49/49** (47 phương thức test module + 2 test nền tảng), HTTP **14/14**, JavaScript push **5/5**. Đã demo trình duyệt đủ 4 tài khoản, bao gồm trả bản 1 → bổ sung bản 2 → duyệt QD17/CV17 → trưởng đơn vị hoàn thành việc. Không coi các số này là nghiệm thu chất lượng AI.
+> **Bản ứng viên 20.0.2.5.1: thêm trợ lý tiếng Việt chỉ đọc và tắt tour emoji OdooBot theo vai trò.**
+> Kiểm chứng sau sửa ngôn ngữ và giao diện ngày 01/01/2027: Odoo trên DB trống **72/72** (47 test cũ + 23 test trợ lý + 2 test nền tảng), HTTP **14/14**, JavaScript push **5/5**, JavaScript trợ lý **6/6**. Chromium đã thử bốn vai trò, trạng thái chờ/lỗi/dự phòng và ba loại chat; không còn lỗi Owl trong các ca đã thử. Đã sửa màu nút Hỏi trợ lý bị trong suốt. Bốn câu hỏi thật đều có phản hồi AI tiếng Việt, nhưng **không phải điểm chất lượng đúng 4/4**, chưa nghiệm thu chất lượng AI.
 > AI mới sau kiểm tra căn cứ: hành động **16/30**, đối tượng **20/30**, đơn vị **30/30**, hạn **14/30**, cả 4 trường **7/30**, câu nguồn **13/30**; **0 lỗi gọi**. Hạn và câu nguồn giảm so với lần auth trước; **AI chưa đạt nghiệm thu**. Đây là bộ đo đã sử dụng trước, không phải held-out độc lập.
-> Bản ứng viên chỉ chạy trên DB test/demo cổng 8083. Ứng dụng chính 8069 vẫn **20.0.2.4.1**, chưa nâng cấp AI này. Xem [đối chiếu từng vai trò, lỗi đã sửa và khoảng trống](docs/doi_chieu_vai_tro_va_ai_2027-01-01.md).
+> Không thay đổi ứng dụng chính **8069** hoặc demo cũ **8085**. Bản trợ lý mới kiểm chứng trên DB thử riêng/cổng **8086**. Hạn chế ngôn ngữ và nội dung vẫn còn; xem [bằng chứng kiểm thử và bàn giao trợ lý](docs/tro_ly_tieng_viet_2027-01-01.md) và [đối chiếu từng vai trò](docs/doi_chieu_vai_tro_va_ai_2027-01-01.md). Lưu ý: hồi quy phải chạy trên DB trống riêng; test bảng điều khiển cũ đếm tổng nên bị ảnh hưởng bởi dữ liệu HTTP/demo đã seed.
 > Bản này không tự đăng ký thông báo đẩy ra trình duyệt/hệ điều hành, tránh hai cảnh báo đăng ký push trên Brave. Thông báo trong Odoo và mail bus không bị thay thế. Không tự xóa subscription đã được đăng ký trước đó. Chi tiết: [Phân quyền và browser push](docs/phan_quyen_va_push_2027-01-01.md).
 
 Văn thư đăng ký công văn → trình duyệt → AI đề xuất việc, đơn vị, hạn, câu nguồn → người duyệt chấp nhận/sửa/bỏ qua → trả lại hoặc duyệt → tạo đúng một nhiệm vụ cho trưởng đơn vị.

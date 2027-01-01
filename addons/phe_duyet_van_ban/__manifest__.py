@@ -1,10 +1,10 @@
 {
     "name": "Phê duyệt văn bản đến",
-    "version": "20.0.2.5.0",
+    "version": "20.0.2.5.1",
     "summary": "Đề tài 17: AI trích việc, phê duyệt và giao đúng một nhiệm vụ",
     "author": "Nhóm 3 - CNTT18-02",
     "license": "LGPL-3",
-    "depends": ["web", "nhan_su", "quan_ly_van_ban", "project", "mail"],
+    "depends": ["web", "nhan_su", "quan_ly_van_ban", "project", "mail", "mail_bot"],
     "external_dependencies": {"python": ["pypdf"]},
     "data": [
         "security/nhom_quyen.xml",

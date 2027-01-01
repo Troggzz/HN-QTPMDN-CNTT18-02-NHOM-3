@@ -16,6 +16,35 @@
                     Tài khoản này chưa được gắn vai trò phê duyệt.
                 </div>
 
+                <section t-if="this.state.data.vai_tro.length" class="vb-panel vb-assistant" aria-labelledby="vb-assistant-title">
+                    <h2 id="vb-assistant-title">Trợ lý tiếng Việt</h2>
+                    <p>Hỏi về chức năng, việc cần làm và cách sử dụng. Trợ lý chỉ đọc theo quyền của bạn, không tự duyệt hay giao việc.</p>
+                    <form t-on-submit="this.hoiTroLy" class="vb-assistant-form">
+                        <label for="vb-assistant-question">Câu hỏi của bạn</label>
+                        <textarea id="vb-assistant-question" t-att-value="this.state.cauHoi"
+                            t-on-input="(ev) => this.state.cauHoi = ev.target.value" maxlength="1500" rows="2"
+                            placeholder="Ví dụ: Tôi có chức năng gì?" t-att-disabled="this.state.dangGui" required="required"/>
+                        <button type="submit" class="vb-cta" t-att-disabled="this.state.dangGui || !this.state.cauHoi.trim()">
+                            <t t-if="this.state.dangGui">Đang trả lời…</t><t t-else="">Hỏi trợ lý</t>
+                        </button>
+                    </form>
+                    <div aria-live="polite" aria-atomic="true">
+                        <p t-if="this.state.loi" role="alert" class="text-danger" t-out="this.state.loi"/>
+                        <t t-if="this.state.traLoi">
+                            <p class="vb-assistant-mode">
+                                <t t-if="this.state.traLoi.che_do === 'ai_cuc_bo'">Gợi ý từ AI cục bộ — cần đối chiếu trước khi sử dụng</t>
+                                <t t-elif="this.state.traLoi.che_do === 'du_phong'">Chế độ dự phòng — hướng dẫn cố định, không phải AI</t>
+                                <t t-else="">Hướng dẫn chức năng đã được cấu hình</t>
+                            </p>
+                            <div class="vb-assistant-answer" t-out="this.state.traLoi.tra_loi"/>
+                            <details class="vb-assistant-facts"><summary>Xem số liệu và việc gần đây trong quyền của tôi</summary>
+                                <div class="vb-assistant-answer" t-out="this.state.traLoi.du_lieu"/>
+                            </details>
+                        </t>
+                    </div>
+                    <small>Không nhập mật khẩu hoặc thông tin bí mật vào câu hỏi. Bạn cũng có thể hỏi trong cuộc chat riêng với OdooBot; lịch sử chat cũ được giữ nguyên.</small>
+                </section>
+
                 <t t-foreach="this.state.data.vai_tro" t-as="v" t-key="v.ma">
                     <section t-attf-class="vb-role vb-role-{{ v.ma }}">
                         <div class="vb-role-head">

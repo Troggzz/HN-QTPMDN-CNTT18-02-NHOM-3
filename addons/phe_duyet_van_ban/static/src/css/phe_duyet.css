@@ -66,3 +66,12 @@
 @media (prefers-reduced-motion:no-preference){.vb-card,.vb-todo{animation:vb-vao .45s ease both}.vb-card:nth-child(2){animation-delay:.06s}.vb-card:nth-child(3){animation-delay:.12s}.vb-card:nth-child(4){animation-delay:.18s}}
 @keyframes vb-vao{from{opacity:0;transform:translateY(12px)}}
 .o_form_view .pd-title h1{font-size:1.7rem;color:#1f2a5c}
+.vb-assistant { --vb-r: #4338ca; margin-bottom: 24px; }
+.vb-assistant h2 { font-size: 1.2rem; margin-bottom: 8px; }
+.vb-assistant-form { display: flex; flex-direction: column; gap: 8px; margin: 16px 0; }
+.vb-assistant-form textarea { width: 100%; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; resize: vertical; }
+.vb-assistant-form button { align-self: flex-start; }
+.vb-assistant-form button:disabled { opacity: .55; cursor: wait; }
+.vb-assistant-answer { white-space: pre-wrap; overflow-wrap: anywhere; padding: 12px 0; }
+.vb-assistant-mode { color: #475569; font-weight: 600; }
+.vb-assistant-facts { margin: 8px 0 16px; }

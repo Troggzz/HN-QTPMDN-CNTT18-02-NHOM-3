@@ -11,3 +11,5 @@ from . import project_task
 from . import ai
 from . import bang_dieu_khien
 from . import trang_chu
+from . import tro_ly
+from . import tro_ly_mail
