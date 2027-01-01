@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="phe_duyet_van_ban.TrangChu">
+        <div class="vb-dash o_action">
+            <div class="vb-dash-inner">
+                <header class="vb-hero">
+                    <div>
+                        <small t-out="this.ngay"/>
+                        <h1><t t-out="this.chao"/>, <t t-out="this.state.data.ten"/></h1>
+                        <p>Phê duyệt văn bản đến · mỗi vai trò thấy đúng việc của mình</p>
+                    </div>
+                    <img src="/phe_duyet_van_ban/static/description/icon.png" alt=""/>
+                </header>
+
+                <div t-if="!this.state.data.vai_tro.length" class="vb-panel vb-empty">
+                    Tài khoản này chưa được gắn vai trò phê duyệt.
+                </div>
+
+                <t t-foreach="this.state.data.vai_tro" t-as="v" t-key="v.ma">
+                    <section t-attf-class="vb-role vb-role-{{ v.ma }}">
+                        <div class="vb-role-head">
+                            <div>
+                                <h2><span class="vb-role-badge" t-out="v.ten"/></h2>
+                                <p t-out="v.mo_ta"/>
+                            </div>
+                            <button t-if="v.nut" type="button" class="vb-cta" t-on-click="() => this.moBanGhi(v.nut.model)" t-out="v.nut.ten"/>
+                        </div>
+                        <ol class="vb-flow">
+                            <t t-foreach="v.buoc" t-as="b" t-key="b_index">
+                                <li><i t-out="b_index + 1"/><span t-out="b"/></li>
+                            </t>
+                        </ol>
+                        <div class="vb-cards vb-cards-4">
+                            <t t-foreach="v.the" t-as="the" t-key="the.ten">
+                                <button type="button" t-attf-class="vb-card vb-{{ the.mau }}" t-on-click="() => this.mo(the.model, the.ten, the.domain)">
+                                    <span class="vb-card-icon"><i class="oi" t-att-data-icon="the.icon" aria-hidden="true"/></span>
+                                    <span class="vb-card-num" t-out="the.so"/>
+                                    <span class="vb-card-name" t-out="the.ten"/>
+                                </button>
+                            </t>
+                        </div>
+                        <div class="vb-panel vb-todo">
+                            <h3>Việc cần làm</h3>
+                            <p t-if="!v.viec.length" class="vb-empty">Không còn việc nào đang chờ bạn.</p>
+                            <t t-foreach="v.viec" t-as="q" t-key="q.model + q.id">
+                                <button type="button" class="vb-recent" t-on-click="() => this.moBanGhi(q.model, q.id)">
+                                    <span class="vb-recent-main"><b t-out="q.tieu_de"/><small t-out="q.phu"/></span>
+                                    <span t-attf-class="vb-chip vb-chip-{{ q.mau }}" t-out="q.nhan"/>
+                                </button>
+                            </t>
+                        </div>
+                    </section>
+                </t>
+            </div>
+        </div>
+    </t>
+</templates>

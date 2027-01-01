@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="task_form" model="ir.ui.view">
+        <field name="name">project.task.form.phe_duyet</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='user_ids']" position="after">
+                <field name="ma_viec" invisible="not ma_viec"/>
+                <field name="quyet_dinh_id" invisible="not quyet_dinh_id"/>
+                <field name="phien_ban_id" invisible="not quyet_dinh_id"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="task_list" model="ir.ui.view">
+        <field name="name">project.task.list.phe_duyet</field>
+        <field name="model">project.task</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <list create="0" decoration-danger="date_deadline and date_deadline &lt; current_date and state not in ('1_done', '1_canceled')">
+                <field name="ma_viec"/><field name="name"/><field name="date_deadline" widget="date"/>
+                <field name="quyet_dinh_id"/><field name="phien_ban_id"/><field name="state"/>
+                <button name="action_mo_cong_van" type="object" string="Mở công văn" class="btn-link"/>
+            </list>
+        </field>
+    </record>
+    <record id="task_search" model="ir.ui.view">
+        <field name="name">project.task.search.phe_duyet</field>
+        <field name="model">project.task</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="ma_viec"/><field name="name"/><field name="quyet_dinh_id"/>
+                <filter name="qua_han" string="Quá hạn" domain="[('date_deadline', '&lt;', 'today'), ('state', 'not in', ['1_done', '1_canceled'])]"/>
+                <filter name="chua_co_han" string="Chưa có hạn" domain="[('date_deadline', '=', False)]"/>
+                <separator/>
+                <filter name="loc_han" string="Hạn" date="date_deadline"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_nhiem_vu" model="ir.actions.act_window">
+        <field name="name">Nhiệm vụ được giao</field>
+        <field name="res_model">project.task</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('quyet_dinh_id', '!=', False), ('user_ids', 'in', uid)]</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('task_list')})]"/>
+        <field name="search_view_id" ref="task_search"/>
+    </record>
+</odoo>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="lamp_login" inherit_id="web.login" name="Đèn đăng nhập">
+        <xpath expr="//owl-component[@name='web.user_switch']" position="before">
+            <div class="vb-brand">
+                <h2>Phê duyệt <span>văn bản đến</span></h2>
+                <p>Từ công văn đến đúng một nhiệm vụ, đúng người, đúng hạn.</p>
+                <ul>
+                    <li><b>1</b>Văn thư đăng ký và trình duyệt</li>
+                    <li><b>2</b>AI gợi ý, người duyệt quyết định</li>
+                    <li><b>3</b>Trưởng đơn vị nhận việc có mã</li>
+                </ul>
+            </div>
+            <div class="vb-lamp-wrap">
+                <div class="vb-lamp-glow"/>
+                <div class="vb-lamp-cord"/>
+                <div class="vb-lamp-shade"/>
+                <button type="button" class="vb-lamp-pull" title="Bật/tắt đèn"/>
+            </div>
+        </xpath>
+    </template>
+</odoo>

@@ -1,0 +1,113 @@
+# Đề tài 17 – Phê duyệt văn bản đến (`phe_duyet_van_ban`)
+
+Odoo 20.0 Community · Nhóm 3 · CNTT18-02
+
+Văn thư đăng ký công văn → trình duyệt → AI đề xuất việc, đơn vị, hạn, câu nguồn → người duyệt chấp nhận/sửa/bỏ qua → trả lại hoặc duyệt → tạo đúng một nhiệm vụ cho trưởng đơn vị.
+
+## 1. Phần dùng lại và phần tự viết
+
+| Phân hệ | Dùng lại | Tự viết thêm |
+|---|---|---|
+| Văn bản (`quan_ly_van_ban`) | model, form, danh sách `van_ban_den` | ngày ký, ngày nhận, năm, chống trùng, phiên bản |
+| Nhân sự (`nhan_su`) | `nhan_vien`, `don_vi` | trưởng đơn vị, tài khoản, tình trạng tiếp nhận |
+| Công việc (`project`) | `project.task` | quyết định nguồn, mã công việc, màn hình nhiệm vụ được giao |
+| Phê duyệt | — | phiên bản, quyết định, nhật ký AI, lịch sử, bảng điều khiển |
+
+Không sửa mã của hai phân hệ gốc. Theo kế hoạch nhóm, quyền của người dùng thường trên `van_ban_den`, `don_vi`, `nhan_vien` được hạ từ `crud` xuống `r` (`security/quyen_phan_he_goc.xml`). **Cần hỏi giảng viên có được phép không**; nếu không, bỏ dòng đó trong `__manifest__.py`.
+
+## 2. Cài đặt (Ubuntu/WSL, tại thư mục gốc của repo)
+
+Nếu cơ sở dữ liệu đang cài `vb_den`: gỡ trong **Apps** trước (dữ liệu thử của `vb_den` sẽ mất).
+
+```bash
+./start.sh                      # lần đầu, để tạo venv và cơ sở dữ liệu; Ctrl+C sau khi chạy xong
+uv pip install --python venv/bin/python pypdf    # hoặc: ~/.local/bin/uv pip install ...
+venv/bin/python odoo-bin.py -c odoo-wsl.conf -i phe_duyet_van_ban --stop-after-init
+./start.sh
+```
+
+Kiểm thử (dùng cơ sở dữ liệu riêng):
+
+```bash
+venv/bin/python odoo-bin.py -c odoo-wsl.conf -d test_pd -i phe_duyet_van_ban --without-demo --test-enable --test-tags=/phe_duyet_van_ban --stop-after-init
+```
+
+## 3. Dữ liệu mẫu và đặt lại
+
+```bash
+MAT_KHAU='mật-khẩu-demo' venv/bin/python odoo-bin.py shell -c odoo-wsl.conf < addons/phe_duyet_van_ban/scripts/du_lieu_mau.py
+```
+
+Tạo (hoặc cập nhật) `vanthu`, `nguoiduyet`, `truongkehoach`, `nhansu`; gắn trưởng Phòng Kế hoạch; tạo "Phòng Chưa Có Trưởng"; xóa mọi dữ liệu của VB17 rồi nạp lại bản 1 ở trạng thái chờ duyệt. **Chạy lại trước mỗi ca.** `MAT_KHAU` đặt lại mật khẩu bốn tài khoản; bỏ trống nếu muốn giữ mật khẩu đang có.
+
+| Mã liên kết | Ca trả sửa | Ca mất phản hồi |
+|---|---|---|
+| Văn bản | VB17 | VB17 |
+| Quyết định → mã việc | QD17 → CV17 (bản 2) | QD17A → CV17A (bản 1) |
+
+## 4. Kịch bản demo
+
+**Ca A – trả lại rồi duyệt bản 2**
+
+1. `nguoiduyet`: Hồ sơ chờ duyệt → VB17 bản 1 → Chạy AI → xem câu nguồn → nhập lý do → **Trả lại**. Chưa có nhiệm vụ.
+2. `vanthu`: Sổ văn bản đến → VB17 → **Nộp phiên bản** → nhập nội dung hoặc tải PDF → **Trình duyệt**.
+3. `nguoiduyet`: bản 2 → Chạy AI → Chấp nhận → mã `QD17` → **Duyệt và giao việc**.
+4. `truongkehoach`: Nhiệm vụ được giao → thấy `CV17`, hạn 15/03 → **Mở công văn**.
+
+**Ca B – mất phản hồi (đặt lại dữ liệu trước)**
+
+1. Bật cờ: Settings → Technical → System Parameters → `phe_duyet.mo_phong_mat_phan_hoi` = `True` (tự tắt sau một lần).
+2. `nguoiduyet`: duyệt bản 1 với mã `QD17A`. Màn hình báo mất phản hồi, không hiện mã việc.
+3. Tab **Tra cứu mã** → nhập `QD17A` → **Tra mã quyết định** → **Gửi lại quyết định**: vẫn là `CV17A`.
+4. `vanthu` nộp bản 2; `nguoiduyet` mở bản 2, nhập `QD17A`, **Áp mã đã nhập** → bị chặn.
+
+**Ca khác:** `phe_duyet.mo_phong_loi_tao_viec` = `True` → duyệt → "Chờ chuyển" → **Chuyển lại**. Chọn "Phòng Chưa Có Trưởng" → bị chặn duyệt.
+
+**Hai phiên cùng gửi** (đặt lại dữ liệu, Odoo đang chạy):
+
+```bash
+MAT_KHAU='mật-khẩu-demo' python3 addons/phe_duyet_van_ban/scripts/thu_dong_thoi.py --db ttdn_odoo20
+```
+
+Log có thể hiện một dòng `could not serialize access`: đó là phiên thứ hai bị chặn rồi Odoo tự chạy lại.
+
+### Màn hình theo vai trò (mục 6 của đề)
+
+| Tài khoản | Vai trò | Menu trong "Phê duyệt văn bản" |
+|---|---|---|
+| `vanthu` | Văn thư | Trang chủ, Sổ văn bản đến, Hồ sơ trình duyệt |
+| `nguoiduyet` | Người duyệt | Trang chủ, Hồ sơ chờ duyệt, Theo dõi chuyển việc, Bảng điều khiển, Nhật ký AI, Lịch sử |
+| `truongkehoach` | Trưởng đơn vị | Trang chủ, Nhiệm vụ được giao |
+| `nhansu` | Quản lý nhân sự | Trang chủ, Thẩm quyền tiếp nhận, Người duyệt và tài khoản |
+
+## 5. AI
+
+- Mô hình mặc định `qwen2.5:3b-instruct` qua Ollama cục bộ (`ollama pull qwen2.5:3b-instruct`). Đổi bằng tham số `phe_duyet.ai_url`, `phe_duyet.ai_model`, `phe_duyet.ai_timeout`.
+- Dữ liệu gửi đi: tối đa 12.000 ký tự nội dung công văn, năm ký, danh sách tên đơn vị. Chỉ dùng dữ liệu giả lập.
+- Máy chủ kiểm tra câu nguồn có trong công văn và hạn có trong câu nguồn; không đạt thì đánh dấu **Cần kiểm tra**.
+- Tắt mô hình: mất bước đề xuất việc/đơn vị/hạn/câu nguồn; người duyệt nhập tay, các bước khác giữ nguyên.
+- Đo trên 30 mẫu (`data/mau_ai_30.json`, cách diễn đạt tương đương ở `data/dien_dat_tuong_duong.json`). Không dùng các mẫu này để chỉnh prompt.
+
+```bash
+venv/bin/python odoo-bin.py shell -c odoo-wsl.conf < addons/phe_duyet_van_ban/scripts/danh_gia_ai.py
+```
+
+| | Hành động | Đối tượng | Đơn vị | Hạn | Đúng cả 4 |
+|---|---|---|---|---|---|
+| Đối chứng (dò tên phòng + ngày cuối) | 0/30 | 0/30 | 30/30 | 15/30 | 0/30 |
+| AI | *chưa đo* | | | | |
+
+## 6. Bảng điều khiển
+
+Đơn vị đếm: hồ sơ (phiên bản) hoặc quyết định. Kỳ lọc mặc định 30 ngày.
+**Chờ chuyển** = số quyết định có trạng thái chờ chuyển (đã duyệt, chưa có mã việc), lọc theo ngày duyệt và người nhận. **Chờ duyệt** là tồn đọng hiện tại, không lọc theo ngày. Không có quyết định trong kỳ thì hiện "Chưa đủ dữ liệu".
+
+## 7. Phân công (khớp kế hoạch)
+
+| Người | File chính |
+|---|---|
+| 1 | `models/nhan_su.py`, `van_ban_den.py`, `phien_ban.py`, `lich_su.py`, `security/`, `scripts/du_lieu_mau.py` |
+| 2 | `models/quyet_dinh.py`, `project_task.py`, `views/quyet_dinh.xml`, `nhiem_vu.xml`, `scripts/thu_dong_thoi.py` |
+| 3 | `models/ai.py`, `bang_dieu_khien.py`, `static/src/dashboard/`, `data/mau_ai_30.json`, `scripts/danh_gia_ai.py` |
+
+30 mẫu công văn lấy từ phần AI của Phan Văn Thành Vinh (nhánh `c/phan-cong-chia-viec`).

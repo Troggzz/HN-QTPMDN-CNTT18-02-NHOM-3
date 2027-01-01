@@ -1,0 +1,443 @@
+{
+ "ds_phong": [
+  "Phòng Kế hoạch",
+  "Phòng Tài chính",
+  "Phòng Nhân sự",
+  "Phòng Kỹ thuật",
+  "Phòng Hành chính",
+  "Phòng Đào tạo",
+  "Phòng Kinh doanh",
+  "Phòng Pháp chế"
+ ],
+ "mau": [
+  {
+   "dap_an": {
+    "cau_nguon": "Đề nghị Phòng Kế hoạch nộp báo cáo chậm nhất ngày 15/03/2026.",
+    "don_vi": "Phòng Kế hoạch",
+    "han": "2026-03-15",
+    "hanh_dong": "nộp",
+    "doi_tuong": "báo cáo",
+    "tu_khoa_doi_tuong": [
+     "báo cáo"
+    ]
+   },
+   "id": 1,
+   "noi_dung": "Công văn VB17 ký ngày 05/03/2026. Đề nghị Phòng Kế hoạch nộp báo cáo chậm nhất ngày 15/03/2026. Họp ngày 20/03/2026."
+  },
+  {
+   "dap_an": {
+    "cau_nguon": "Phòng Tài chính rà soát chứng từ quý I và gửi kết quả trước ngày 10/04/2026.",
+    "don_vi": "Phòng Tài chính",
+    "han": "2026-04-10",
+    "hanh_dong": "rà soát",
+    "doi_tuong": "chứng từ",
+    "tu_khoa_doi_tuong": [
+     "chứng từ"
+    ]
+   },
+   "id": 2,
+   "noi_dung": "Ký ngày 01/04/2026. Phòng Tài chính rà soát chứng từ quý I và gửi kết quả trước ngày 10/04/2026."
+  },
+  {
+   "dap_an": {
+    "cau_nguon": "Phòng Nhân sự lập danh sách đào tạo năm 2026, gửi về Ban giám đốc hạn cuối 22/04/2026.",
+    "don_vi": "Phòng Nhân sự",
+    "han": "2026-04-22",
+    "hanh_dong": "lập",
+    "doi_tuong": "danh sách đào tạo",
+    "tu_khoa_doi_tuong": [
+     "danh sách",
+     "đào tạo"
+    ]
+   },
+   "id": 3,
+   "noi_dung": "Phòng Nhân sự lập danh sách đào tạo năm 2026, gửi về Ban giám đốc hạn cuối 22/04/2026. Cuộc họp xét duyệt diễn ra ngày 25/04/2026."
+  },
+  {
+   "dap_an": {
+    "cau_nguon": "Phòng Kỹ thuật kiểm tra hệ thống máy chủ và báo cáo kết quả chậm nhất 08/05/2026.",
+    "don_vi": "Phòng Kỹ thuật",
+    "han": "2026-05-08",
+    "hanh_dong": "kiểm tra",
+    "doi_tuong": "hệ thống máy chủ",
+    "tu_khoa_doi_tuong": [
+     "máy chủ"
+    ]
+   },
+   "id": 4,
+   "noi_dung": "Nhận văn bản ngày 02/05/2026. Phòng Kỹ thuật kiểm tra hệ thống máy chủ và báo cáo kết quả chậm nhất 08/05/2026."
+  },
+  {
+   "dap_an": {
+    "cau_nguon": "Phòng Hành chính chuẩn bị tài liệu cho cuộc họp giao ban ngày 12/05/2026.",
+    "don_vi": "Phòng Hành chính",
+    "han": null,
+    "hanh_dong": "chuẩn bị",
+    "doi_tuong": "tài liệu họp",
+    "tu_khoa_doi_tuong": [
+     "tài liệu"
+    ]
+   },
+   "id": 5,
+   "noi_dung": "Phòng Hành chính chuẩn bị tài liệu cho cuộc họp giao ban ngày 12/05/2026."
+  },
+  {
+   "dap_an": {
+    "cau_nguon": "Nay gia hạn thời gian nộp đến ngày 18/05/2026.",
+    "don_vi": "Phòng Đào tạo",
+    "han": "2026-05-18",
+    "hanh_dong": "gửi",
+    "doi_tuong": "kế hoạch bồi dưỡng",
+    "tu_khoa_doi_tuong": [
+     "kế hoạch",
+     "bồi dưỡng"
+    ]
+   },
+   "id": 6,
+   "noi_dung": "Phòng Đào tạo gửi kế hoạch bồi dưỡng chậm nhất ngày 15/05/2026. Nay gia hạn thời gian nộp đến ngày 18/05/2026."
+  },
+  {
+   "dap_an": {
+    "cau_nguon": "Phòng Kinh doanh tổng hợp doanh số tháng 5, nộp trước ngày 30/05/2026.",
+    "don_vi": "Phòng Kinh doanh",
+    "han": "2026-05-30",
+    "hanh_dong": "tổng hợp",
+    "doi_tuong": "doanh số",
+    "tu_khoa_doi_tuong": [
+     "doanh số"
+    ]
+   },
+   "id": 7,
+   "noi_dung": "Ký ngày 20/05/2026. Phòng Kinh doanh tổng hợp doanh số tháng 5, nộp trước ngày 30/05/2026. Họp tổng kết ngày 02/06/2026."
+  },
+  {
+   "dap_an": {
+    "cau_nguon": "Đề nghị Phòng Pháp chế rà soát hợp đồng thuê mặt bằng và phản hồi chậm nhất ngày 05/06/2026.",
+    "don_vi": "Phòng Pháp chế",
+    "han": "2026-06-05",
+    "hanh_dong": "rà soát",
+    "doi_tuong": "hợp đồng",
+    "tu_khoa_doi_tuong": [
+     "hợp đồng"
+    ]
+   },
+   "id": 8,
+   "noi_dung": "Đề nghị Phòng Pháp chế rà soát hợp đồng thuê mặt bằng và phản hồi chậm nhất ngày 05/06/2026."
+  },
+  {
+   "dap_an": {
+    "cau_nguon": "Phòng Kế hoạch xây dựng chỉ tiêu quý III để trình tại cuộc họp ngày 10/06/2026.",
+    "don_vi": "Phòng Kế hoạch",
+    "han": null,
+    "hanh_dong": "xây dựng",
+    "doi_tuong": "chỉ tiêu quý III",
+    "tu_khoa_doi_tuong": [
+     "chỉ tiêu"
+    ]
+   },
+   "id": 9,
+   "noi_dung": "Phòng Kế hoạch xây dựng chỉ tiêu quý III để trình tại cuộc họp ngày 10/06/2026."
+  },
+  {
+   "dap_an": {
+    "cau_nguon": "Hạn cũ không còn hiệu lực, chuyển sang nộp chậm nhất ngày 12/06/2026.",
+    "don_vi": "Phòng Tài chính",
+    "han": "2026-06-12",
+    "hanh_dong": "đối chiếu",
+    "doi_tuong": "ngân sách",
+    "tu_khoa_doi_tuong": [
+     "ngân sách"
+    ]
+   },
+   "id": 10,
+   "noi_dung": "Phòng Tài chính đối chiếu ngân sách, hạn nộp 09/06/2026. Hạn cũ không còn hiệu lực, chuyển sang nộp chậm nhất ngày 12/06/2026."
+  },
+  {
+   "dap_an": {
+    "cau_nguon": "Phòng Nhân sự cập nhật hồ sơ nhân viên toàn công ty, hoàn thành trước ngày 19/06/2026.",
+    "don_vi": "Phòng Nhân sự",
+    "han": "2026-06-19",
+    "hanh_dong": "cập nhật",
+    "doi_tuong": "hồ sơ nhân viên",
+    "tu_khoa_doi_tuong": [
+     "hồ sơ"
+    ]
+   },
+   "id": 11,
+   "noi_dung": "Phòng Nhân sự cập nhật hồ sơ nhân viên toàn công ty, hoàn thành trước ngày 19/06/2026."
+  },
+  {
+   "dap_an": {
+    "cau_nguon": "Phòng Kỹ thuật sao lưu dữ liệu hệ thống.",
+    "don_vi": "Phòng Kỹ thuật",
+    "han": null,
+    "hanh_dong": "sao lưu",
+    "doi_tuong": "dữ liệu",
+    "tu_khoa_doi_tuong": [
+     "dữ liệu"
+    ]
+   },
+   "id": 12,
+   "noi_dung": "Phòng Kỹ thuật sao lưu dữ liệu hệ thống. Đợt kiểm tra định kỳ diễn ra ngày 25/06/2026."
+  },
+  {
+   "dap_an": {
+    "cau_nguon": "Phòng Hành chính phát hành thông báo nghỉ lễ tới các đơn vị chậm nhất ngày 26/06/2026.",
+    "don_vi": "Phòng Hành chính",
+    "han": "2026-06-26",
+    "hanh_dong": "phát hành",
+    "doi_tuong": "thông báo nghỉ lễ",
+    "tu_khoa_doi_tuong": [
+     "thông báo",
+     "nghỉ lễ"
+    ]
+   },
+   "id": 13,
+   "noi_dung": "Phòng Hành chính phát hành thông báo nghỉ lễ tới các đơn vị chậm nhất ngày 26/06/2026."
+  },
+  {
+   "dap_an": {
+    "cau_nguon": "Phòng Đào tạo gửi danh sách học viên lớp an toàn lao động trước ngày 03/07/2026.",
+    "don_vi": "Phòng Đào tạo",
+    "han": "2026-07-03",
+    "hanh_dong": "gửi",
+    "doi_tuong": "danh sách học viên",
+    "tu_khoa_doi_tuong": [
+     "danh sách",
+     "học viên"
+    ]
+   },
+   "id": 14,
+   "noi_dung": "Phòng Đào tạo gửi danh sách học viên lớp an toàn lao động trước ngày 03/07/2026. Lớp khai giảng ngày 10/07/2026."
+  },
+  {
+   "dap_an": {
+    "cau_nguon": "Phòng Kinh doanh liên hệ khách hàng trọng điểm và báo cáo kết quả hạn cuối 07/07/2026.",
+    "don_vi": "Phòng Kinh doanh",
+    "han": "2026-07-07",
+    "hanh_dong": "liên hệ",
+    "doi_tuong": "khách hàng",
+    "tu_khoa_doi_tuong": [
+     "khách hàng"
+    ]
+   },
+   "id": 15,
+   "noi_dung": "Phòng Kinh doanh liên hệ khách hàng trọng điểm và báo cáo kết quả hạn cuối 07/07/2026. Họp rà soát ngày 09/07/2026."
+  },
+  {
+   "dap_an": {
+    "cau_nguon": "Đề nghị Phòng Pháp chế soạn mẫu biên bản nghiệm thu dùng chung cho các đơn vị.",
+    "don_vi": "Phòng Pháp chế",
+    "han": null,
+    "hanh_dong": "soạn",
+    "doi_tuong": "mẫu biên bản nghiệm thu",
+    "tu_khoa_doi_tuong": [
+     "biên bản",
+     "nghiệm thu"
+    ]
+   },
+   "id": 16,
+   "noi_dung": "Đề nghị Phòng Pháp chế soạn mẫu biên bản nghiệm thu dùng chung cho các đơn vị."
+  },
+  {
+   "dap_an": {
+    "cau_nguon": "Phòng Kế hoạch báo cáo tiến độ dự án chậm nhất ngày 15/07/2026.",
+    "don_vi": "Phòng Kế hoạch",
+    "han": "2026-07-15",
+    "hanh_dong": "báo cáo",
+    "doi_tuong": "tiến độ dự án",
+    "tu_khoa_doi_tuong": [
+     "tiến độ"
+    ]
+   },
+   "id": 17,
+   "noi_dung": "Ký ngày 01/07/2026, nhận ngày 03/07/2026. Phòng Kế hoạch báo cáo tiến độ dự án chậm nhất ngày 15/07/2026."
+  },
+  {
+   "dap_an": {
+    "cau_nguon": "Nay gia hạn thanh toán đến ngày 20/07/2026.",
+    "don_vi": "Phòng Tài chính",
+    "han": "2026-07-20",
+    "hanh_dong": "thanh toán",
+    "doi_tuong": "hóa đơn",
+    "tu_khoa_doi_tuong": [
+     "hóa đơn"
+    ]
+   },
+   "id": 18,
+   "noi_dung": "Phòng Tài chính thanh toán hóa đơn nhà cung cấp trước ngày 17/07/2026. Nay gia hạn thanh toán đến ngày 20/07/2026."
+  },
+  {
+   "dap_an": {
+    "cau_nguon": "Phòng Nhân sự gửi thông báo lịch nghỉ hè trước ngày 24/07/2026.",
+    "don_vi": "Phòng Nhân sự",
+    "han": "2026-07-24",
+    "hanh_dong": "gửi",
+    "doi_tuong": "thông báo lịch nghỉ hè",
+    "tu_khoa_doi_tuong": [
+     "thông báo",
+     "nghỉ hè"
+    ]
+   },
+   "id": 19,
+   "noi_dung": "Phòng Nhân sự gửi thông báo lịch nghỉ hè trước ngày 24/07/2026. Thời gian nghỉ bắt đầu từ ngày 01/08/2026."
+  },
+  {
+   "dap_an": {
+    "cau_nguon": "Phòng Kỹ thuật nâng cấp phần mềm quản lý, hoàn thành chậm nhất 31/07/2026.",
+    "don_vi": "Phòng Kỹ thuật",
+    "han": "2026-07-31",
+    "hanh_dong": "nâng cấp",
+    "doi_tuong": "phần mềm quản lý",
+    "tu_khoa_doi_tuong": [
+     "phần mềm"
+    ]
+   },
+   "id": 20,
+   "noi_dung": "Phòng Kỹ thuật nâng cấp phần mềm quản lý, hoàn thành chậm nhất 31/07/2026. Bảo trì hệ thống ngày 02/08/2026."
+  },
+  {
+   "dap_an": {
+    "cau_nguon": "Phòng Hành chính kiểm kê tài sản cố định và nộp biên bản trước ngày 07/08/2026.",
+    "don_vi": "Phòng Hành chính",
+    "han": "2026-08-07",
+    "hanh_dong": "kiểm kê",
+    "doi_tuong": "tài sản cố định",
+    "tu_khoa_doi_tuong": [
+     "tài sản"
+    ]
+   },
+   "id": 21,
+   "noi_dung": "Phòng Hành chính kiểm kê tài sản cố định và nộp biên bản trước ngày 07/08/2026. Họp kiểm kê ngày 12/08/2026."
+  },
+  {
+   "dap_an": {
+    "cau_nguon": "Phòng Đào tạo đánh giá chất lượng khóa học vừa kết thúc ngày 14/08/2026.",
+    "don_vi": "Phòng Đào tạo",
+    "han": null,
+    "hanh_dong": "đánh giá",
+    "doi_tuong": "chất lượng khóa học",
+    "tu_khoa_doi_tuong": [
+     "khóa học"
+    ]
+   },
+   "id": 22,
+   "noi_dung": "Phòng Đào tạo đánh giá chất lượng khóa học vừa kết thúc ngày 14/08/2026."
+  },
+  {
+   "dap_an": {
+    "cau_nguon": "Đề nghị Phòng Kinh doanh lập báo giá gửi khách hàng chậm nhất ngày 18/08/2026.",
+    "don_vi": "Phòng Kinh doanh",
+    "han": "2026-08-18",
+    "hanh_dong": "lập",
+    "doi_tuong": "báo giá",
+    "tu_khoa_doi_tuong": [
+     "báo giá"
+    ]
+   },
+   "id": 23,
+   "noi_dung": "Đề nghị Phòng Kinh doanh lập báo giá gửi khách hàng chậm nhất ngày 18/08/2026."
+  },
+  {
+   "dap_an": {
+    "cau_nguon": "Phòng Pháp chế kiểm tra hồ sơ pháp lý dự án, phản hồi trước ngày 21/08/2026.",
+    "don_vi": "Phòng Pháp chế",
+    "han": "2026-08-21",
+    "hanh_dong": "kiểm tra",
+    "doi_tuong": "hồ sơ pháp lý",
+    "tu_khoa_doi_tuong": [
+     "hồ sơ pháp lý"
+    ]
+   },
+   "id": 24,
+   "noi_dung": "Ký ngày 10/08/2026. Phòng Pháp chế kiểm tra hồ sơ pháp lý dự án, phản hồi trước ngày 21/08/2026."
+  },
+  {
+   "dap_an": {
+    "cau_nguon": "Phòng Kế hoạch điều chỉnh kế hoạch sản xuất, nộp bản mới chậm nhất ngày 25/08/2026, thay cho hạn cũ; hạn nộp chính thức là ngày 28/08/2026.",
+    "don_vi": "Phòng Kế hoạch",
+    "han": "2026-08-28",
+    "hanh_dong": "điều chỉnh",
+    "doi_tuong": "kế hoạch sản xuất",
+    "tu_khoa_doi_tuong": [
+     "kế hoạch sản xuất"
+    ]
+   },
+   "id": 25,
+   "noi_dung": "Phòng Kế hoạch điều chỉnh kế hoạch sản xuất, nộp bản mới chậm nhất ngày 25/08/2026, thay cho hạn cũ; hạn nộp chính thức là ngày 28/08/2026."
+  },
+  {
+   "dap_an": {
+    "cau_nguon": "Phòng Tài chính lập dự toán năm 2027, gửi trước ngày 04/09/2026.",
+    "don_vi": "Phòng Tài chính",
+    "han": "2026-09-04",
+    "hanh_dong": "lập",
+    "doi_tuong": "dự toán năm 2027",
+    "tu_khoa_doi_tuong": [
+     "dự toán"
+    ]
+   },
+   "id": 26,
+   "noi_dung": "Phòng Tài chính lập dự toán năm 2027, gửi trước ngày 04/09/2026. Họp ngân sách ngày 09/09/2026."
+  },
+  {
+   "dap_an": {
+    "cau_nguon": "Phòng Nhân sự gửi danh sách ứng viên vòng một hạn cuối 11/09/2026.",
+    "don_vi": "Phòng Nhân sự",
+    "han": "2026-09-11",
+    "hanh_dong": "gửi",
+    "doi_tuong": "danh sách ứng viên",
+    "tu_khoa_doi_tuong": [
+     "danh sách",
+     "ứng viên"
+    ]
+   },
+   "id": 27,
+   "noi_dung": "Phòng Nhân sự gửi danh sách ứng viên vòng một hạn cuối 11/09/2026. Phỏng vấn diễn ra ngày 16/09/2026."
+  },
+  {
+   "dap_an": {
+    "cau_nguon": "Đề nghị Phòng Kỹ thuật ưu tiên xử lý sự cố mạng tại tòa nhà B.",
+    "don_vi": "Phòng Kỹ thuật",
+    "han": null,
+    "hanh_dong": "xử lý",
+    "doi_tuong": "sự cố mạng",
+    "tu_khoa_doi_tuong": [
+     "sự cố mạng"
+    ]
+   },
+   "id": 28,
+   "noi_dung": "Đề nghị Phòng Kỹ thuật ưu tiên xử lý sự cố mạng tại tòa nhà B."
+  },
+  {
+   "dap_an": {
+    "cau_nguon": "Phòng Hành chính sắp xếp lưu trữ hồ sơ năm 2025, hoàn thành trước ngày 18/09/2026.",
+    "don_vi": "Phòng Hành chính",
+    "han": "2026-09-18",
+    "hanh_dong": "sắp xếp",
+    "doi_tuong": "lưu trữ hồ sơ",
+    "tu_khoa_doi_tuong": [
+     "lưu trữ",
+     "hồ sơ"
+    ]
+   },
+   "id": 29,
+   "noi_dung": "Phòng Hành chính sắp xếp lưu trữ hồ sơ năm 2025, hoàn thành trước ngày 18/09/2026."
+  },
+  {
+   "dap_an": {
+    "cau_nguon": "Phòng Đào tạo gửi chứng chỉ cho học viên chậm nhất ngày 25/09/2026.",
+    "don_vi": "Phòng Đào tạo",
+    "han": "2026-09-25",
+    "hanh_dong": "gửi",
+    "doi_tuong": "chứng chỉ cho học viên",
+    "tu_khoa_doi_tuong": [
+     "chứng chỉ",
+     "học viên"
+    ]
+   },
+   "id": 30,
+   "noi_dung": "Phòng Đào tạo gửi chứng chỉ cho học viên chậm nhất ngày 25/09/2026. Lễ trao chứng chỉ tổ chức ngày 30/09/2026."
+  }
+ ]
+}
