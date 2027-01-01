@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Theo kế hoạch: người dùng thường chỉ được đọc. Ghi đè từ module này, không sửa mã hai phân hệ gốc. -->
+    <record id="quan_ly_van_ban.access_van_ban_den" model="ir.access">
+        <field name="operation">r</field>
+    </record>
+    <record id="nhan_su.access_don_vi" model="ir.access">
+        <field name="operation">r</field>
+    </record>
+    <record id="nhan_su.access_nhan_vien" model="ir.access">
+        <field name="operation">r</field>
+    </record>
+</odoo>

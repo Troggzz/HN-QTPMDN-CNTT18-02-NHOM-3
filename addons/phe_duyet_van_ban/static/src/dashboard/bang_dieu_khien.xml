@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="phe_duyet_van_ban.BangDieuKhien">
+        <div class="vb-dash o_action">
+            <div class="vb-dash-inner">
+                <header class="vb-dash-head">
+                    <div>
+                        <h1>Tổng quan văn bản đến</h1>
+                        <p>Đơn vị: hồ sơ/quyết định. Kỳ: theo bộ lọc ngày bên phải.</p>
+                    </div>
+                    <div class="vb-dash-filter">
+                        <label>Từ ngày
+                            <input type="date" class="form-control" t-att-value="this.state.tu" t-on-change="(ev) => this.doiLoc('tu', ev)"/>
+                        </label>
+                        <label>Đến ngày
+                            <input type="date" class="form-control" t-att-value="this.state.den" t-on-change="(ev) => this.doiLoc('den', ev)"/>
+                        </label>
+                        <label>Người phụ trách
+                            <select class="form-select" t-on-change="(ev) => this.doiLoc('nguoi', ev)">
+                                <option value="">Tất cả</option>
+                                <t t-foreach="this.state.data.nguoi" t-as="n" t-key="n.id">
+                                    <option t-att-value="n.id" t-att-selected="this.state.nguoi == n.id" t-out="n.ten"/>
+                                </t>
+                            </select>
+                        </label>
+                    </div>
+                </header>
+
+                <section class="vb-cards">
+                    <t t-foreach="this.the" t-as="the" t-key="the.key">
+                        <button type="button" t-attf-class="vb-card vb-{{ the.mau }}" t-on-click="() => this.moDanhSach(the)">
+                            <span class="vb-card-icon"><i class="oi" t-att-data-icon="the.icon" aria-hidden="true"/></span>
+                            <span class="vb-card-num" t-out="this.state.data.so_lieu[the.key]"/>
+                            <span class="vb-card-name" t-out="the.ten"/>
+                            <span class="vb-card-note" t-out="the.ghi_chu"/>
+                        </button>
+                    </t>
+                </section>
+
+                <section class="vb-panels">
+                    <div class="vb-panel">
+                        <h2>Quyết định theo đơn vị</h2>
+                        <p t-if="!this.state.data.tong" class="vb-empty">Chưa đủ dữ liệu trong kỳ lọc.</p>
+                        <t t-foreach="this.state.data.don_vi" t-as="d" t-key="d.id">
+                            <div class="vb-bar-row">
+                                <span t-out="d.ten"/>
+                                <div class="vb-bar"><div t-attf-style="width: {{ this.phanTram(d.so) }}%"/></div>
+                                <b t-out="d.so"/>
+                            </div>
+                        </t>
+                    </div>
+                    <div class="vb-panel">
+                        <h2>Quyết định gần đây</h2>
+                        <p t-if="!this.state.data.tong" class="vb-empty">Chưa có quyết định nào.</p>
+                        <t t-foreach="this.state.data.gan_day" t-as="q" t-key="q.id">
+                            <button type="button" class="vb-recent" t-on-click="() => this.moQuyetDinh(q.id)">
+                                <span class="vb-recent-main">
+                                    <b t-out="q.viec"/>
+                                    <small><t t-out="q.ma"/> · <t t-out="q.don_vi"/> · hạn <t t-out="q.han"/></small>
+                                </span>
+                                <span t-if="q.qua_han" class="vb-chip vb-chip-red">Quá hạn</span>
+                                <span t-elif="q.state === 'da_giao'" class="vb-chip vb-chip-green">Đã giao</span>
+                                <span t-else="" class="vb-chip vb-chip-amber">Chờ chuyển</span>
+                            </button>
+                        </t>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </t>
+</templates>

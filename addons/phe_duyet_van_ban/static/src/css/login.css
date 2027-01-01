@@ -1,0 +1,28 @@
+/* Trang đăng nhập: nền tối, đèn bàn bật/tắt bằng dây kéo. */
+body:has(.oe_login_form){background:radial-gradient(circle at 50% 0,#3a2c12,#090909 55%)!important;min-height:100vh}
+body:has(.oe_login_form) .container{background:transparent!important}
+body:has(.oe_login_form) .card,body:has(.oe_login_form) .card-body{background:transparent!important;border:0!important;box-shadow:none!important}
+
+.vb-lamp-wrap{position:relative;z-index:0;height:156px;display:flex;justify-content:center;pointer-events:none}
+.vb-lamp-cord{width:3px;height:66px;background:#d6b25e}
+.vb-lamp-shade{position:absolute;top:60px;width:110px;height:58px;background:linear-gradient(#3a3a3a,#151515);clip-path:polygon(28% 0,72% 0,100% 100%,0 100%);border-bottom:4px solid #f5c542}
+.vb-lamp-glow{position:absolute;top:-55px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(255,196,64,.45),rgba(255,196,64,.1) 45%,transparent 70%);opacity:0;transition:opacity .6s;z-index:-1}
+body.vb-lamp-on .vb-lamp-glow{opacity:1}
+.vb-lamp-pull{position:absolute;top:110px;left:calc(50% + 58px);width:18px;height:40px;padding:0;border:0;background:linear-gradient(#f5c542,#f5c542) center top/2px 30px no-repeat;pointer-events:auto;cursor:pointer;z-index:2}
+.vb-lamp-pull:after{content:"";position:absolute;bottom:2px;left:4px;width:10px;height:10px;border-radius:50%;background:#f5c542}
+
+.oe_login_form{position:relative;z-index:1;background:#1b1b1b!important;color:#fff;border:1px solid rgba(245,197,66,.3);border-radius:20px;padding:26px;box-shadow:0 24px 70px rgba(0,0,0,.65);transition:box-shadow .5s,border-color .5s}
+body.vb-lamp-on .oe_login_form{border-color:rgba(245,197,66,.6);box-shadow:0 24px 70px rgba(0,0,0,.65),0 0 42px rgba(245,197,66,.22)}
+.oe_login_form label{color:#f8e7b0}
+.oe_login_form input{background:#262626!important;color:#fff!important;border:1px solid #555!important;border-radius:10px!important}
+.oe_login_form input:focus{border-color:#f5c542!important;box-shadow:0 0 0 3px rgba(245,197,66,.25)!important}
+.oe_login_form .btn-primary{background:linear-gradient(135deg,#f5c542,#d99a16)!important;border:0!important;color:#171717!important;font-weight:700;border-radius:10px!important}
+.oe_login_form .btn-secondary,.oe_login_form .list-group-item{background:#262626!important;color:#fff!important;border-color:#555!important}
+.oe_login_form .text-muted,.oe_login_form em{color:#aaa!important}
+body:has(.oe_login_form) a{color:#f5c542!important}
+.oe_login_form input::placeholder{color:#8a8a8a!important}
+/* Danh sách "Choose a user" nằm ngay dưới đèn. */
+.oe_login_form.o_user_switch{margin-top:0!important}
+.oe_login_form .btn-link{color:#f5c542!important}
+.oe_login_form .btn-link:hover{color:#ffe08a!important}
+body:has(.oe_login_form) .oe_login_form .o_login_auth em.text-muted{color:#bbb!important;opacity:1!important}

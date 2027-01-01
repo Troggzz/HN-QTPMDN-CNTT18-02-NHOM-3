@@ -1,0 +1,72 @@
+"""Đo AI và đối chứng 'dò tên phòng + ngày cuối' trên 30 mẫu. Chạy bằng odoo shell:
+
+    ./odoo-bin.py shell -c odoo-wsl.conf < addons/phe_duyet_van_ban/scripts/danh_gia_ai.py
+
+Gọi đúng hàm trich_xuat mà màn hình dùng. Đặt CHI_DOI_CHUNG=1 để bỏ qua AI.
+Kết quả chi tiết ghi vào ket_qua_ai.json. Không dùng 30 mẫu này để chỉnh prompt.
+"""
+import json
+import os
+import re
+from datetime import date
+
+from odoo.tools import file_open
+
+with file_open("phe_duyet_van_ban/data/mau_ai_30.json") as f:
+    du_lieu = json.load(f)
+with file_open("phe_duyet_van_ban/data/dien_dat_tuong_duong.json") as f:
+    tuong_duong = json.load(f)
+
+
+def gon(value):
+    return re.sub(r"\s+", " ", str(value or "").strip()).casefold().strip(" .")
+
+
+def doi_chung(text):
+    vi_tri = {p: gon(text).find(gon(p)) for p in du_lieu["ds_phong"]}
+    co = [p for p in vi_tri if vi_tri[p] >= 0]
+    ngay = re.findall(r"(\d{1,2})/(\d{1,2})/(\d{4})", text)
+    han = None
+    if ngay:
+        d, m, y = map(int, ngay[-1])
+        han = date(y, m, d).isoformat()
+    return {"don_vi": min(co, key=vi_tri.get) if co else "", "han": han}
+
+
+def cham(kq, dap_an):
+    hd = gon(kq.get("hanh_dong"))
+    diem = {
+        "hanh_dong": hd in [dap_an["hanh_dong"], *tuong_duong.get(dap_an["hanh_dong"], [])],
+        "doi_tuong": all(gon(k) in gon(kq.get("doi_tuong")) for k in dap_an["tu_khoa_doi_tuong"]),
+        "don_vi": gon(kq.get("don_vi")) == gon(dap_an["don_vi"]),
+        "han": (kq.get("han") or None) == dap_an["han"],
+    }
+    diem["ca_bon"] = all(diem.values())
+    return diem
+
+
+chi_dc = os.environ.get("CHI_DOI_CHUNG") == "1"
+Ai = env["phe_duyet.ai"]
+rows = []
+for mau in du_lieu["mau"]:
+    text, dap_an = mau["noi_dung"], mau["dap_an"]
+    row = {"id": mau["id"], "dap_an": dap_an, "doi_chung": cham(doi_chung(text), dap_an)}
+    if not chi_dc:
+        try:
+            kq = Ai.trich_xuat(text, 2026, du_lieu["ds_phong"])
+            han, canh_bao = Ai.kiem_tra_can_cu(text, kq, 2026)
+            kq["han"] = han.isoformat() if han else None  # chấm đúng cái màn hình hiển thị
+            row.update(ai=cham(kq, dap_an), ai_goc=kq["goc"], canh_bao=canh_bao)
+        except Exception as error:
+            row.update(ai=cham({}, dict(dap_an, han="lỗi")), loi=str(error))
+    rows.append(row)
+
+for ten in ("doi_chung",) if chi_dc else ("doi_chung", "ai"):
+    tong = {k: sum(r[ten][k] for r in rows) for k in rows[0][ten]}
+    print(ten, " | ".join(f"{k} {v}/{len(rows)}" for k, v in tong.items()))
+loi = sum("loi" in r for r in rows)
+if loi:
+    print(f"CẢNH BÁO: {loi} mẫu gọi AI bị lỗi, số đo AI chưa hợp lệ.")
+with open("ket_qua_ai.json", "w", encoding="utf-8") as f:
+    json.dump({"mo_hinh": None if chi_dc else Ai._cau_hinh()[1], "chi_tiet": rows}, f,
+              ensure_ascii=False, indent=1)
