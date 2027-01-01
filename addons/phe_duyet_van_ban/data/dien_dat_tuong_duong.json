@@ -1,7 +1,0 @@
-{
-  "nộp": ["gửi", "trình"], "gửi": ["nộp", "chuyển"], "lập": ["xây dựng", "soạn"],
-  "xây dựng": ["lập", "soạn"], "soạn": ["soạn thảo", "lập"], "rà soát": ["kiểm tra", "rà lại"],
-  "kiểm tra": ["rà soát"], "báo cáo": ["gửi báo cáo"], "xử lý": ["khắc phục", "giải quyết"],
-  "thanh toán": ["chi trả"], "phát hành": ["gửi", "ban hành"], "sắp xếp": ["sắp xếp lưu trữ", "lưu trữ"],
-  "cập nhật": ["bổ sung"], "liên hệ": ["liên lạc"], "tổng hợp": ["thống kê"]
-}
