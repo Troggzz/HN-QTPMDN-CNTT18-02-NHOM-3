@@ -63,6 +63,7 @@ class DonVi(models.Model):
             ("san_sang", "Nhận được việc"),
             ("thieu_truong", "Thiếu trưởng đơn vị"),
             ("thieu_tai_khoan", "Trưởng chưa có tài khoản"),
+            ("khong_hop_le", "Tài khoản bị khóa hoặc không phải người dùng nội bộ"),
         ],
         string="Thẩm quyền tiếp nhận",
         compute="_compute_tinh_trang_nhan",
@@ -80,12 +81,15 @@ class DonVi(models.Model):
             self.truong_don_vi_id._cap_quyen_truong_don_vi()
         return result
 
-    @api.depends("truong_don_vi_id.user_id")
+    @api.depends("truong_don_vi_id.user_id", "truong_don_vi_id.user_id.active",
+                 "truong_don_vi_id.user_id.share")
     def _compute_tinh_trang_nhan(self):
         for record in self:
             if not record.truong_don_vi_id:
                 record.tinh_trang_nhan = "thieu_truong"
             elif not record.truong_don_vi_id.user_id:
                 record.tinh_trang_nhan = "thieu_tai_khoan"
+            elif not record.truong_don_vi_id.user_id.active or record.truong_don_vi_id.user_id.share:
+                record.tinh_trang_nhan = "khong_hop_le"
             else:
                 record.tinh_trang_nhan = "san_sang"

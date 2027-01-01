@@ -227,3 +227,86 @@ class TestPheDuyet(TransactionCase):
             data = self.env["phe_duyet.bang_dieu_khien"].with_user(user).lay_du_lieu()
             self.assertEqual(data["so_lieu"]["da_giao"], 1)
             self.assertEqual(data["so_lieu"]["qua_han"], 1)
+
+    def test_ai_khong_tin_cau_nguon_bia(self):
+        ai = self.env["phe_duyet.ai"]
+        text = "Phòng Kho vận đóng gói hàng trước ngày 19/08/2028."
+        result = {"hanh_dong": "đóng gói", "doi_tuong": "hàng", "don_vi": "Phòng Kho vận",
+                  "han": "2028-08-20", "cau_nguon": "Phòng Kho vận đóng gói hàng trước ngày 20/08/2028."}
+        han, warnings = ai.kiem_tra_can_cu(text, result, 2028)
+        self.assertFalse(han)
+        self.assertTrue(warnings)
+
+    def test_ai_ngay_su_kien_khong_phai_han(self):
+        ai = self.env["phe_duyet.ai"]
+        for text in ("Phòng Kho vận chuẩn bị hồ sơ cho cuộc họp ngày 19/08/2028.",
+                     "Phòng Kho vận kiểm kê hàng. Ngày nhận 19/08/2028."):
+            result = {"hanh_dong": "chuẩn bị", "doi_tuong": "hồ sơ", "don_vi": "Phòng Kho vận",
+                      "han": "2028-08-19", "cau_nguon": text}
+            with self.subTest(text=text):
+                han, warnings = ai.kiem_tra_can_cu(text, result, 2028)
+                self.assertFalse(han)
+                self.assertTrue(warnings)
+
+    def test_ai_khong_nhan_nam_khac_trong_cau(self):
+        text = "Phòng Kho vận bàn giao thiết bị trước ngày 19/08/2028."
+        result = {"hanh_dong": "bàn giao", "doi_tuong": "thiết bị", "don_vi": "Phòng Kho vận",
+                  "han": "2029-08-19", "cau_nguon": text}
+        han, warnings = self.env["phe_duyet.ai"].kiem_tra_can_cu(text, result, 2028)
+        self.assertFalse(han)
+        self.assertTrue(warnings)
+
+    def test_ai_chi_mot_cau_va_khong_giu_goi_y_cu_khi_loi(self):
+        ban = self._nop(self._van_ban("VB-AI-CU"))
+        self._chay_ai(ban, cau_nguon=NOI_DUNG)
+        self.assertNotEqual(ban.ai_trang_thai, "goi_y")
+        Ai = type(self.env["phe_duyet.ai"])
+        with patch.object(Ai, "_goi_mo_hinh", side_effect=OSError("offline")):
+            ban.action_chay_ai()
+        self.assertFalse(ban.ai_han)
+        self.assertFalse(ban.ai_cong_viec)
+        self.assertFalse(ban.ai_cau_nguon)
+
+    def test_chan_truong_da_khoa_tai_khoan(self):
+        ban = self._san_sang("VB-LOCKED")
+        self.truong.active = False
+        self.assertNotEqual(self.don_vi.tinh_trang_nhan, "san_sang")
+        with self.assertRaises(UserError):
+            ban.action_duyet("QD-LOCKED")
+        self.assertEqual(self._so_viec("QD-LOCKED"), 0)
+
+    def test_nguoi_lap_khong_duoc_tu_duyet_khi_trung_vai_tro(self):
+        ban = self._san_sang("VB-SELF")
+        self.van_thu.write({"group_ids": [(4, self.env.ref("phe_duyet_van_ban.group_nguoi_duyet").id)]})
+        with self.assertRaises(AccessError):
+            ban.with_user(self.van_thu).action_duyet("QD-SELF")
+
+    def test_nguoi_nhan_cu_van_mo_duoc_ban_da_giao(self):
+        ban = self._san_sang("VB-SNAPSHOT")
+        ban.action_duyet("QD-SNAPSHOT")
+        self.don_vi.truong_don_vi_id = False
+        self.assertTrue(ban.with_user(self.truong).read(["noi_dung"]))
+
+    def test_bang_dieu_khien_cho_chuyen_va_drilldown(self):
+        ban = self._san_sang("VB-DASH")
+        params = self.env["ir.config_parameter"].sudo()
+        params.set_bool("phe_duyet.mo_phong_loi_tao_viec", True)
+        ban.action_duyet("QD-DASH")
+        dash = self.env["phe_duyet.bang_dieu_khien"].with_user(self.duyet)
+        for expected in (1, 0):
+            data = dash.lay_du_lieu(nguoi_phu_trach_id=self.truong.id)
+            self.assertEqual(data["so_lieu"]["cho_chuyen"], expected)
+            ids = self.env["phe_duyet.quyet_dinh"].with_user(self.duyet).search(data["domains"]["cho_chuyen"])
+            self.assertEqual(len(ids), expected)
+            if expected:
+                ban.action_gui_lai("QD-DASH")
+
+    def test_ai_khong_ghep_lap_doi_tuong_vao_ten_viec(self):
+        ban = self._nop(self._van_ban("VB-AI-TRUNG"))
+        self._chay_ai(ban, hanh_dong="nộp báo cáo", doi_tuong="báo cáo")
+        self.assertEqual(ban.ai_cong_viec, "nộp báo cáo")
+
+    def test_ai_doi_tuong_trung_don_vi_phai_canh_bao(self):
+        ban = self._nop(self._van_ban("VB-AI-DV"))
+        self._chay_ai(ban, doi_tuong="Phòng Kiểm Thử")
+        self.assertEqual(ban.ai_trang_thai, "can_kiem_tra")

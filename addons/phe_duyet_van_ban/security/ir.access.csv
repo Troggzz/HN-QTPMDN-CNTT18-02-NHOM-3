@@ -7,7 +7,7 @@ a_dv_system,a_dv_system,don_vi,base.group_system,crud,
 a_nv_system,a_nv_system,nhan_vien,base.group_system,crud,
 a_pb_vt,a_pb_vt,phe_duyet.phien_ban,phe_duyet_van_ban.group_van_thu,cru,
 a_pb_nd,a_pb_nd,phe_duyet.phien_ban,phe_duyet_van_ban.group_nguoi_duyet,ru,
-a_pb_tr,a_pb_tr,phe_duyet.phien_ban,phe_duyet_van_ban.group_truong_don_vi,r,"[('trang_thai', '=', 'da_duyet'), ('don_vi_id.truong_don_vi_id.user_id', '=', user.id)]"
+a_pb_tr,a_pb_tr,phe_duyet.phien_ban,phe_duyet_van_ban.group_truong_don_vi,r,"[('trang_thai', '=', 'da_duyet'), ('quyet_dinh_ids.nguoi_nhan_id', '=', user.id)]"
 a_qd_vt,a_qd_vt,phe_duyet.quyet_dinh,phe_duyet_van_ban.group_van_thu,r,
 a_qd_nd,a_qd_nd,phe_duyet.quyet_dinh,phe_duyet_van_ban.group_nguoi_duyet,r,
 a_qd_tr,a_qd_tr,phe_duyet.quyet_dinh,phe_duyet_van_ban.group_truong_don_vi,r,"[('nguoi_nhan_id', '=', user.id)]"

@@ -44,6 +44,8 @@ class PhienBanPheDuyet(models.Model):
         """Duyệt đúng phiên bản này. Truyền mã (test/RPC) thì trả về dict kết quả."""
         self.ensure_one()
         bat_buoc_nhom(self.env, GROUP_NGUOI_DUYET, "Chỉ người duyệt được phê duyệt.")
+        if not la_quan_tri(self.env) and self.env.user.has_group(GROUP_VAN_THU):
+            raise AccessError("Người lập/văn thư không được tự duyệt, kể cả khi được gắn cả hai vai trò.")
         tra_dict = ma_qd is not None
         ma = (ma_qd or self.ma_qd_du_kien or "").strip().upper()
         ma = ma or f"QD-{self.van_ban_id.id}-V{self.so_ban}"
@@ -80,6 +82,8 @@ class PhienBanPheDuyet(models.Model):
         if not nguoi_nhan:
             raise UserError("Trưởng đơn vị chưa gắn tài khoản đăng nhập; cần bổ sung.")
 
+        if not nguoi_nhan.active or nguoi_nhan.share:
+            raise UserError("Tài khoản trưởng đơn vị bị khóa hoặc không phải người dùng nội bộ; cần bổ sung.")
         now = fields.Datetime.now()
         decision = Decision.create({
             "ma_qd": ma,
