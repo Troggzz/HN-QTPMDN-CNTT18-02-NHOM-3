@@ -95,7 +95,9 @@ venv/bin/python odoo-bin.py shell -c odoo-wsl.conf < addons/phe_duyet_van_ban/sc
 | | Hành động | Đối tượng | Đơn vị | Hạn | Đúng cả 4 |
 |---|---|---|---|---|---|
 | Đối chứng (dò tên phòng + ngày cuối) | 0/30 | 0/30 | 30/30 | 15/30 | 0/30 |
-| AI | *chưa đo* | | | | |
+| AI (`qwen2.5:3b-instruct`, đo 01/01/2027) | 13/30 | 23/30 | 30/30 | 26/30 | 11/30 |
+
+Đã gọi AI thật đủ 30 mẫu, không có lỗi gọi mô hình. Chưa đủ độ tin cậy để tự động duyệt; người duyệt phải đối chiếu. [Báo cáo và cách chạy lại](docs/kiem_thu_2027-01-01.md), [kết quả thô](docs/ket_qua_ai_2027-01-01.json).
 
 ## 6. Bảng điều khiển
 
