@@ -1,6 +1,6 @@
 {
     "name": "Phê duyệt văn bản đến",
-    "version": "20.0.2.3.0",
+    "version": "20.0.2.4.1",
     "summary": "Đề tài 17: AI trích việc, phê duyệt và giao đúng một nhiệm vụ",
     "author": "Nhóm 3 - CNTT18-02",
     "license": "LGPL-3",
@@ -21,6 +21,8 @@
     ],
     "assets": {
         "web.assets_backend": [
+            ("after", "mail/static/src/webclient/web/webclient.js",
+             "phe_duyet_van_ban/static/src/js/disable_push.js"),
             "phe_duyet_van_ban/static/src/css/phe_duyet.css",
             "phe_duyet_van_ban/static/src/dashboard/*",
             "phe_duyet_van_ban/static/src/home/*",

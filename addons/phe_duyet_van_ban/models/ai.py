@@ -99,6 +99,10 @@ class AiTrichXuat(models.AbstractModel):
             canh_bao.append("Cần đối chiếu đúng một câu giao việc, không dùng cả đoạn làm căn cứ hạn.")
         if not (result.get("hanh_dong") and result.get("doi_tuong") and result.get("don_vi")):
             canh_bao.append("Thiếu hành động, đối tượng hoặc đơn vị.")
+        doi_tuong = chuan_hoa(result.get("doi_tuong"))
+        don_vi = chuan_hoa(result.get("don_vi"))
+        if don_vi and re.search(r"(?<!\w)" + re.escape(don_vi) + r"(?!\w)", doi_tuong):
+            canh_bao.append("Đối tượng có chứa tên đơn vị; cần kiểm tra lại công việc AI đề xuất.")
         han = False
         if result.get("han"):
             try:
@@ -192,12 +196,18 @@ class PhienBanAi(models.Model):
             lambda d: chuan_hoa(d.ten_don_vi) == chuan_hoa(result["don_vi"]))[:1]
         if not department:
             canh_bao.append("Đơn vị chưa khớp danh mục.")
+        hanh_dong = " ".join(result["hanh_dong"].split())
+        doi_tuong = " ".join(result["doi_tuong"].split())
+        # Mô hình có thể trả cả đối tượng trong hanh_dong. Chỉ bỏ phần
+        # lặp nguyên cụm ở cuối, không khớp chuỗi con bên trong một từ.
+        da_co_doi_tuong = (" " + chuan_hoa(hanh_dong)).endswith(" " + chuan_hoa(doi_tuong))
+        cong_viec = hanh_dong if da_co_doi_tuong else f"{hanh_dong} {doi_tuong}".strip()
         trang_thai = "can_kiem_tra" if canh_bao else "goi_y"
         self.env["phe_duyet.ai_log"].sudo().create(
             dict(log, dau_vao=result["dau_vao"], ket_qua_goc=result["goc"], trang_thai=trang_thai))
         self._ghi_he_thong({
             "ai_trang_thai": trang_thai,
-            "ai_cong_viec": f"{result['hanh_dong']} {result['doi_tuong']}".strip(),
+            "ai_cong_viec": cong_viec,
             "ai_don_vi_text": result["don_vi"],
             "ai_don_vi_id": department.id,
             "ai_han": han,

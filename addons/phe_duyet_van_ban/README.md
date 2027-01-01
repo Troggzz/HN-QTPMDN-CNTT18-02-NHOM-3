@@ -2,6 +2,11 @@
 
 Odoo 20.0 Community · Nhóm 3 · CNTT18-02
 
+> **Bản 20.0.2.4.1: siết quyền theo vai trò và tắt tự đăng ký browser push.**
+> Bản quyền 20.0.2.4.0 đã kiểm thử Odoo **37/37**, HTTP **14/14** trên DB riêng và đã triển khai lên ứng dụng chính sau khi sao lưu, theo xác nhận của người dùng. Không dùng kết quả này để khẳng định toàn bộ UI/AI đã được nghiệm thu.
+> AI đo gần nhất trên bản auth: hành động 2/30, đối tượng 15/30, đơn vị 30/30, hạn 20/30, cả 4 trường 1/30, câu nguồn 19/30; 0 lỗi gọi. **Chất lượng AI chưa được chấp nhận**; bảng AI cũ phía dưới chỉ là lịch sử. Người duyệt luôn phải kiểm tra gợi ý.
+> Bản này không tự đăng ký thông báo đẩy ra trình duyệt/hệ điều hành, tránh hai cảnh báo đăng ký push trên Brave. Thông báo trong Odoo và mail bus không bị thay thế. Không tự xóa subscription đã được đăng ký trước đó. Chi tiết: [Phân quyền và browser push](docs/phan_quyen_va_push_2027-01-01.md).
+
 Văn thư đăng ký công văn → trình duyệt → AI đề xuất việc, đơn vị, hạn, câu nguồn → người duyệt chấp nhận/sửa/bỏ qua → trả lại hoặc duyệt → tạo đúng một nhiệm vụ cho trưởng đơn vị.
 
 ## 1. Phần dùng lại và phần tự viết
@@ -13,11 +18,11 @@ Văn thư đăng ký công văn → trình duyệt → AI đề xuất việc, �
 | Công việc (`project`) | `project.task` | quyết định nguồn, mã công việc, màn hình nhiệm vụ được giao |
 | Phê duyệt | — | phiên bản, quyết định, nhật ký AI, lịch sử, bảng điều khiển |
 
-Không sửa mã của hai phân hệ gốc. Theo kế hoạch nhóm, quyền của người dùng thường trên `van_ban_den`, `don_vi`, `nhan_vien` được hạ từ `crud` xuống `r` (`security/quyen_phan_he_goc.xml`). **Cần hỏi giảng viên có được phép không**; nếu không, bỏ dòng đó trong `__manifest__.py`.
+Không sửa mã của hai phân hệ gốc. Bản ứng viên thu hẹp grant và menu bằng `security/quyen_phan_he_goc.xml`: hồ sơ nhân sự chỉ HR/quản trị; sổ đến theo vai trò; đơn vị là danh mục tra cứu cho nghiệp vụ. Không được bỏ tệp quyền để né lỗi: làm vậy có thể giữ lại grant quá rộng của mô-đun gốc. Đã nhận đề chính thức: `Mô tả 30 đề tài FIT4017.pdf`, trang 54–56; bảng vai trò ở trang 56. Giới hạn CRUD các danh mục ngoài luồng là lựa chọn thiết kế tối thiểu quyền, không phải yêu cầu chi tiết nguyên văn của đề.
 
 ## 2. Cài đặt (Ubuntu/WSL, tại thư mục gốc của repo)
 
-Nếu cơ sở dữ liệu đang cài `vb_den`: gỡ trong **Apps** trước (dữ liệu thử của `vb_den` sẽ mất).
+**Thử trên DB test trước.** Khi nâng cấp hệ thống đang dùng: sao lưu DB, filestore và mã nguồn; dừng đúng máy chủ; nâng cấp duy nhất mô-đun rồi kiểm tra quyền và khởi động lại. Không reset dữ liệu hoặc gỡ mô-đun để né xung đột. Nếu gặp xung đột với `vb_den`, kiểm tra trên bản sao riêng trước.
 
 ```bash
 ./start.sh                      # lần đầu, để tạo venv và cơ sở dữ liệu; Ctrl+C sau khi chạy xong
@@ -34,8 +39,10 @@ venv/bin/python odoo-bin.py -c odoo-wsl.conf -d test_pd -i phe_duyet_van_ban --w
 
 ## 3. Dữ liệu mẫu và đặt lại
 
+**Cảnh báo: script bên dưới xóa/nạp lại VB17 và có thể đổi mật khẩu tài khoản demo. Chỉ chạy trên DB test dành riêng, tuyệt đối không chạy trên DB chính.**
+
 ```bash
-MAT_KHAU='mật-khẩu-demo' venv/bin/python odoo-bin.py shell -c odoo-wsl.conf < addons/phe_duyet_van_ban/scripts/du_lieu_mau.py
+MAT_KHAU='mật-khẩu-demo' venv/bin/python odoo-bin.py shell -c odoo-wsl.conf -d test_pd --no-http < addons/phe_duyet_van_ban/scripts/du_lieu_mau.py
 ```
 
 Tạo (hoặc cập nhật) `vanthu`, `nguoiduyet`, `truongkehoach`, `nhansu`; gắn trưởng Phòng Kế hoạch; tạo "Phòng Chưa Có Trưởng"; xóa mọi dữ liệu của VB17 rồi nạp lại bản 1 ở trạng thái chờ duyệt. **Chạy lại trước mỗi ca.** `MAT_KHAU` đặt lại mật khẩu bốn tài khoản; bỏ trống nếu muốn giữ mật khẩu đang có.
@@ -66,7 +73,7 @@ Tạo (hoặc cập nhật) `vanthu`, `nguoiduyet`, `truongkehoach`, `nhansu`; g
 **Hai phiên cùng gửi** (đặt lại dữ liệu, Odoo đang chạy):
 
 ```bash
-MAT_KHAU='mật-khẩu-demo' python3 addons/phe_duyet_van_ban/scripts/thu_dong_thoi.py --db ttdn_odoo20
+MAT_KHAU='mật-khẩu-demo' python3 addons/phe_duyet_van_ban/scripts/thu_dong_thoi.py --db test_pd
 ```
 
 Log có thể hiện một dòng `could not serialize access`: đó là phiên thứ hai bị chặn rồi Odoo tự chạy lại.

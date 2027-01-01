@@ -21,7 +21,7 @@
 
     <menuitem id="menu_goc" name="Phê duyệt văn bản" sequence="1"
               web_icon="phe_duyet_van_ban,static/description/icon.png"
-              groups="group_van_thu,group_nguoi_duyet,group_truong_don_vi,group_quan_ly_nhan_su"/>
+              groups="group_van_thu,group_nguoi_duyet,group_truong_don_vi,group_quan_ly_nhan_su,base.group_system"/>
 
     <menuitem id="menu_trang_chu" name="Trang chủ" parent="menu_goc" sequence="1" action="action_trang_chu"/>
 

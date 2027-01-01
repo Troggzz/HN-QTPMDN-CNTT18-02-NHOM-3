@@ -310,3 +310,24 @@ class TestPheDuyet(TransactionCase):
         ban = self._nop(self._van_ban("VB-AI-DV"))
         self._chay_ai(ban, doi_tuong="Phòng Kiểm Thử")
         self.assertEqual(ban.ai_trang_thai, "can_kiem_tra")
+
+    def test_ai_ten_viec_khong_lap_khi_khac_hoa_va_khoang_trang(self):
+        ban = self._nop(self._van_ban("VB-AI-SPACE"))
+        self._chay_ai(ban, hanh_dong="Nộp  Báo Cáo", doi_tuong="báo   cáo")
+        self.assertEqual(ban.ai_cong_viec, "Nộp Báo Cáo")
+        self.assertEqual(ban.ai_trang_thai, "goi_y")
+
+    def test_ai_doi_tuong_lan_don_vi_phai_ghi_canh_bao_va_nhat_ky(self):
+        ban = self._nop(self._van_ban("VB-AI-LAN-DV"))
+        self._chay_ai(ban, doi_tuong="báo cáo của PHÒNG  KIỂM THỬ")
+        self.assertEqual(ban.ai_trang_thai, "can_kiem_tra")
+        self.assertIn("đơn vị", ban.ai_canh_bao)
+        self.assertEqual(ban.ai_log_ids[:1].trang_thai, "can_kiem_tra")
+        self.assertFalse(ban.cong_viec)  # Vẫn phải do người duyệt xác nhận.
+
+    def test_ai_khong_xoa_doi_tuong_chi_trung_mot_phan_tu(self):
+        ban = self._nop(self._van_ban("VB-AI-RANH-GIOI"))
+        self._chay_ai(ban, hanh_dong="kiểm tra siêu báo", doi_tuong="báo")
+        self.assertEqual(ban.ai_cong_viec, "kiểm tra siêu báo")
+        self._chay_ai(ban, hanh_dong="kiểm tra thôngbáo", doi_tuong="báo")
+        self.assertEqual(ban.ai_cong_viec, "kiểm tra thôngbáo báo")

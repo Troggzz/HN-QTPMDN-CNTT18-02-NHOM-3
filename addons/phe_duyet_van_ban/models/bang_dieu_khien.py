@@ -32,8 +32,14 @@ class BangDieuKhien(models.AbstractModel):
         Version = self.env["phe_duyet.phien_ban"]
         theo_nguoi = [("nguoi_nhan_id", "=", nguoi_phu_trach_id)] if nguoi_phu_trach_id else []
         # Hồ sơ chưa duyệt chưa có người nhận: lọc theo đơn vị mà người đó làm trưởng.
-        theo_truong = ([("don_vi_id.truong_don_vi_id.user_id", "=", nguoi_phu_trach_id)]
-                       if nguoi_phu_trach_id else [])
+        # Chỉ tra nội bộ danh sách ID đơn vị; không cấp quyền đọc hồ sơ nhân sự
+        # cho người duyệt. Truy vấn Version/Decision bên dưới vẫn giữ ACL người dùng.
+        theo_truong = []
+        if nguoi_phu_trach_id:
+            don_vi_ids = self.env["don_vi"].sudo().search([
+                ("truong_don_vi_id.user_id", "=", nguoi_phu_trach_id),
+            ]).ids
+            theo_truong = [("don_vi_id", "in", don_vi_ids)]
         ky_duyet = self._domain_ky("ngay_duyet", tu_ngay, den_ngay) + theo_nguoi
         domains = {
             # Chờ duyệt là tồn đọng hiện tại nên không lọc theo kỳ.

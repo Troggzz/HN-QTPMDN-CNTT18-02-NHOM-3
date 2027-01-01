@@ -5,6 +5,7 @@ from odoo.exceptions import AccessError
 from .chung import la_quan_tri, mo_ban_ghi
 
 TRUONG_LIEN_KET = {"quyet_dinh_id", "ma_viec"}
+TRUONG_QUYET_DINH = {"name", "project_id", "parent_id", "user_ids", "date_deadline"}
 
 
 class ProjectTask(models.Model):
@@ -31,7 +32,15 @@ class ProjectTask(models.Model):
 
     def write(self, vals):
         self._chan_sua_lien_ket(vals)
+        if (not la_quan_tri(self.env) and TRUONG_QUYET_DINH.intersection(vals)
+                and any(self.mapped("quyet_dinh_id"))):
+            raise AccessError("Không đổi nội dung giao việc, người nhận hoặc hạn đã chốt trong quyết định.")
         return super().write(vals)
+
+    def unlink(self):
+        if not la_quan_tri(self.env) and any(self.mapped("quyet_dinh_id")):
+            raise AccessError("Không xóa nhiệm vụ được sinh từ quyết định phê duyệt.")
+        return super().unlink()
 
     def action_mo_cong_van(self):
         self.ensure_one()
