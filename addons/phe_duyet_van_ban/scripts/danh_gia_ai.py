@@ -10,7 +10,7 @@ import hashlib
 import time
 import os
 import re
-from datetime import date
+from datetime import date, datetime, timezone
 
 from odoo.tools import file_open
 
@@ -19,6 +19,9 @@ with file_open(tep_mau, "rb") as f:
     raw = f.read()
     du_lieu = json.loads(raw)
 ma_bam = hashlib.sha256(raw).hexdigest()
+with file_open("phe_duyet_van_ban/models/ai.py", "rb") as f:
+    ma_bam_ma_ai = hashlib.sha256(f.read()).hexdigest()
+bat_dau_luc = datetime.now(timezone.utc).isoformat()
 with file_open("phe_duyet_van_ban/data/dien_dat_tuong_duong.json") as f:
     tuong_duong = json.load(f)
 
@@ -62,7 +65,8 @@ for mau in du_lieu["mau"]:
             kq = Ai.trich_xuat(text, du_lieu.get("nam", 2026), du_lieu["ds_phong"])
             han, canh_bao = Ai.kiem_tra_can_cu(text, kq, du_lieu.get("nam", 2026))
             kq["han"] = han.isoformat() if han else None  # chấm đúng cái màn hình hiển thị
-            row.update(ai=cham(kq, dap_an), ai_goc=kq["goc"], ket_qua_hien_thi={
+            row.update(ai=cham(kq, dap_an), ai_tho=cham(json.loads(kq["goc"]), dap_an),
+                       ai_goc=kq["goc"], ket_qua_hien_thi={
                 k: kq.get(k) for k in ("hanh_dong", "doi_tuong", "don_vi", "han", "cau_nguon")},
                 canh_bao=canh_bao, cau_nguon_dung=gon(kq.get("cau_nguon")) == gon(dap_an["cau_nguon"]))
         except Exception as error:
@@ -71,8 +75,11 @@ for mau in du_lieu["mau"]:
     rows.append(row)
     print(f"Mẫu {mau['id']}: {row.get('ai', row['doi_chung'])}", flush=True)
 
-for ten in ("doi_chung",) if chi_dc else ("doi_chung", "ai"):
-    tong = {k: sum(r[ten][k] for r in rows) for k in rows[0][ten]}
+tong_hop = {}
+for ten in ("doi_chung",) if chi_dc else ("doi_chung", "ai", "ai_tho"):
+    tong = {k: sum(r.get(ten, {}).get(k, False) for r in rows)
+            for k in ("hanh_dong", "doi_tuong", "don_vi", "han", "ca_bon")}
+    tong_hop[ten] = tong
     print(ten, " | ".join(f"{k} {v}/{len(rows)}" for k, v in tong.items()))
 loi = sum("loi" in r for r in rows)
 if loi:
@@ -80,6 +87,10 @@ if loi:
 with open(os.environ.get("KET_QUA_AI", "ket_qua_ai.json"), "w", encoding="utf-8") as f:
     json.dump({"mo_hinh": None if chi_dc else Ai._cau_hinh()[1],
                "tep_mau": tep_mau, "sha256_mau": ma_bam,
+               "sha256_ma_ai": ma_bam_ma_ai, "bat_dau_utc": bat_dau_luc,
+               "ket_thuc_utc": datetime.now(timezone.utc).isoformat(),
+               "tong_hop": tong_hop,
+               "so_cau_nguon_dung": sum(r.get("cau_nguon_dung", False) for r in rows),
                "so_mau": len(rows), "so_loi": loi, "chi_tiet": rows}, f,
               ensure_ascii=False, indent=1)
 

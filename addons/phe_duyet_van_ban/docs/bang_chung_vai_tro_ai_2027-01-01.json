@@ -1,0 +1,132 @@
+{
+  "date": "2027-01-01",
+  "version": "20.0.2.5.0",
+  "odoo": {
+    "total": 49,
+    "module_methods": 47,
+    "platform_methods": 2,
+    "failed": 0,
+    "errors": 0,
+    "database": "test_dt17_role_final_20270101",
+    "log_sha256": "d05cba6d859a96aa54bc34947f7166cb751c9317d24d3f8bdf01b40f4a80c4e8"
+  },
+  "http": {
+    "database": "test_dt17_role_final_20270101",
+    "checks": [
+      {
+        "name": "A: trả bản 1 chưa tạo nhiệm vụ",
+        "passed": true
+      },
+      {
+        "name": "A: QD17 -> CV17 đúng bản 2, người nhận và hạn",
+        "passed": true
+      },
+      {
+        "name": "A: mở đúng công văn đã duyệt",
+        "passed": true
+      },
+      {
+        "name": "Tệp trực tiếp: người nhận đọc được PDF",
+        "passed": true
+      },
+      {
+        "name": "Tệp trực tiếp: tài khoản ngoài bị từ chối",
+        "passed": true
+      },
+      {
+        "name": "B: mất phản hồi sau ghi không trả mã việc",
+        "passed": true
+      },
+      {
+        "name": "B: tra QD17A tìm lại CV17A",
+        "passed": true
+      },
+      {
+        "name": "B: hai phiên gửi lại trả cùng CV17A",
+        "passed": true
+      },
+      {
+        "name": "B: chỉ một nhiệm vụ",
+        "passed": true
+      },
+      {
+        "name": "B: action_gui_lai chặn mã cũ trên bản 2",
+        "passed": true
+      },
+      {
+        "name": "B: action_duyet chặn mã cũ trên bản 2",
+        "passed": true
+      },
+      {
+        "name": "C: lỗi trước ghi giữ Chờ chuyển",
+        "passed": true
+      },
+      {
+        "name": "C: dashboard chờ chuyển và danh sách cùng bằng 1",
+        "passed": true
+      },
+      {
+        "name": "C: sau chuyển lại hết chờ, vẫn chỉ một việc",
+        "passed": true
+      }
+    ],
+    "transport": "HTTP JSON-RPC + direct attachment URL",
+    "passed": true
+  },
+  "push_javascript": {
+    "passed": 5,
+    "total": 5,
+    "command": "node --test scripts/test_odoo_push.mjs"
+  },
+  "ai": {
+    "mo_hinh": "qwen2.5:3b-instruct",
+    "so_mau": 30,
+    "so_loi": 0,
+    "sha256_mau": "025ef27f44d71750cfc01dc3f17703df8d1e22545dbe5c3afea3c1df8099c7da",
+    "sha256_ma_ai": "70cb76a77607d139e43b6f0a8ac8639ac986de7111de393479d72abece0faea5",
+    "tong_hop": {
+      "doi_chung": {
+        "hanh_dong": 0,
+        "doi_tuong": 0,
+        "don_vi": 30,
+        "han": 15,
+        "ca_bon": 0
+      },
+      "ai": {
+        "hanh_dong": 16,
+        "doi_tuong": 20,
+        "don_vi": 30,
+        "han": 14,
+        "ca_bon": 7
+      },
+      "ai_tho": {
+        "hanh_dong": 14,
+        "doi_tuong": 20,
+        "don_vi": 30,
+        "han": 25,
+        "ca_bon": 10
+      }
+    },
+    "so_cau_nguon_dung": 13,
+    "bat_dau_utc": "2027-01-01T10:20:23.419732+00:00",
+    "ket_thuc_utc": "2027-01-01T10:21:49.400989+00:00"
+  },
+  "deployment": {
+    "main": "20.0.2.4.1",
+    "candidate_on_test_only": true
+  },
+  "browser_demo": {
+    "database": "test_dt17_ai_final_20270101",
+    "roles": [
+      "vanthu",
+      "nguoiduyet",
+      "truongkehoach",
+      "nhansu"
+    ],
+    "decision": "QD17",
+    "task": "CV17",
+    "source_version": 2,
+    "task_state": "1_done",
+    "caveats": "VB17 v2 browser demo used manual content. Separate UI18 checks actual PDF upload/read. HTTP acceptance covers source PDF bytes and unauthorized direct URL."
+  }
+}

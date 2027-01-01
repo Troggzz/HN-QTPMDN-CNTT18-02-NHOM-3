@@ -54,6 +54,14 @@ class PhienBan(models.Model):
     ngay_duyet = fields.Datetime(string="Thời điểm duyệt", readonly=True)
     nguoi_tra_id = fields.Many2one("res.users", string="Người trả lại", readonly=True)
     ngay_tra = fields.Datetime(string="Thời điểm trả lại", readonly=True)
+    duoc_sua_quyet_dinh = fields.Boolean(compute="_compute_duoc_sua_quyet_dinh")
+
+    @api.depends_context("uid")
+    def _compute_duoc_sua_quyet_dinh(self):
+        """Chỉ phục vụ giao diện; write/action vẫn tự kiểm tra quyền máy chủ."""
+        allowed = la_quan_tri(self.env) or self.env.user.has_group(GROUP_NGUOI_DUYET)
+        for record in self:
+            record.duoc_sua_quyet_dinh = allowed
 
     ma_qd_du_kien = fields.Char(string="Mã quyết định", help="Để trống để hệ thống tự sinh.")
     ma_tra_cuu = fields.Char(string="Mã quyết định cần tra/áp dụng")

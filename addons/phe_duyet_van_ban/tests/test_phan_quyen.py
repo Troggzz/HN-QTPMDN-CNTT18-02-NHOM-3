@@ -82,6 +82,49 @@ class TestPhanQuyen(TransactionCase):
         self.assertFalse(self.env['phe_duyet.phien_ban'].with_user(hr).has_access('write'))
         self.assertFalse(self.env['phe_duyet.quyet_dinh'].with_user(hr).has_access('create'))
 
+    def test_ui_decision_editability_matches_role(self):
+        from lxml import etree
+        for role, user in self.roles.items():
+            model = self.env['phe_duyet.phien_ban'].with_user(user)
+            # new() không cấp quyền ghi; chỉ kiểm tra cờ giao diện theo tài khoản.
+            self.assertEqual(model.new().duoc_sua_quyet_dinh, role == 'nguoi_duyet', role)
+        view = self.env.ref('phe_duyet_van_ban.phien_ban_form')
+        tree = etree.fromstring(view.arch_db.encode())
+        for name in ('cong_viec', 'don_vi_id', 'han'):
+            nodes = tree.xpath(f"//field[@name='{name}']")
+            self.assertTrue(nodes)
+            self.assertTrue(all('duoc_sua_quyet_dinh' in n.get('readonly', '') for n in nodes), name)
+        for name in ('ai', 'tra_cuu', 'lich_su'):
+            node = tree.xpath(f"//page[@name='{name}']")[0]
+            groups = node.get('groups', '').split(',')
+            self.assertIn('phe_duyet_van_ban.group_nguoi_duyet', groups)
+            self.assertNotIn('phe_duyet_van_ban.group_truong_don_vi', groups)
+        task_view = self.env.ref('phe_duyet_van_ban.task_dt17_form')
+        task_tree = etree.fromstring(task_view.arch_db.encode())
+        self.assertEqual(task_tree.get('create'), '0')
+        self.assertEqual(task_tree.get('delete'), '0')
+        for name in ('name', 'user_ids', 'date_deadline', 'quyet_dinh_id', 'phien_ban_id'):
+            self.assertEqual(task_tree.xpath(f"//field[@name='{name}']")[0].get('readonly'), '1', name)
+        action = self.env.ref('phe_duyet_van_ban.action_nhiem_vu')
+        self.assertIn(task_view, action.view_ids.view_id)
+
+    def test_clerk_cannot_write_pending_decision_fields_even_with_rpc_context(self):
+        vt, nd = self.roles['van_thu'], self.roles['nguoi_duyet']
+        document = self.env['van_ban_den'].with_user(vt).create({
+            'so_van_ban_den': 'AUDIT17', 'ten_van_ban': 'Hồ sơ kiểm toán vai trò',
+            'so_hieu_van_ban': 'AUDIT17', 'noi_gui_den': 'Đơn vị giả lập', 'nam': 2027,
+        })
+        version = self.env['phe_duyet.phien_ban'].browse(document.action_tao_phien_ban()['res_id']).with_user(vt)
+        version.write({'noi_dung': 'Đơn vị giả lập kiểm định thiết bị.'})
+        version.action_trinh_duyet()
+        for values in ({'cong_viec': 'Tự giao việc'}, {'don_vi_id': self.department.id},
+                       {'han': '2028-01-01'}, {'ma_qd_du_kien': 'QD-TU-DUYET'},
+                       {'trang_thai': 'da_duyet'}, {'ly_do_tra': 'Tự trả'}):
+            with self.subTest(values=values), self.assertRaises(AccessError):
+                version.with_context(pd_noi_bo=True, pd_hanh_dong='Tự cấp quyền').write(values)
+        version.with_user(nd).write({'cong_viec': 'kiểm định thiết bị'})
+        self.assertEqual(version.cong_viec, 'kiểm định thiết bị')
+
     def _approved_task(self):
         self.employee.user_id = self.roles['truong_don_vi']
         self.department.truong_don_vi_id = self.employee

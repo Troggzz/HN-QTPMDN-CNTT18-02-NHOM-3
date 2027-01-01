@@ -1,0 +1,27 @@
+{
+  "ghi_chu": "Ví dụ phát triển tự tạo ngày 2027-01-01; không phải tập đo 30 mẫu. Được phép dùng để phát triển, không báo là held-out.",
+  "nam": 2028,
+  "ds_phong": ["Tổ Lưu trữ", "Đội Hạ tầng", "Tổ Thiết bị", "Tổ Bảo vệ", "Văn phòng"],
+  "mau": [
+    {
+      "id": "dev-1",
+      "noi_dung": "Tổ Lưu trữ số hóa hồ sơ địa chính, chuyển kết quả cho Văn phòng.",
+      "dap_an": {"hanh_dong": "số hóa", "tu_khoa_doi_tuong": ["hồ sơ", "địa chính"], "don_vi": "Tổ Lưu trữ", "han": null, "cau_nguon": "Tổ Lưu trữ số hóa hồ sơ địa chính, chuyển kết quả cho Văn phòng."}
+    },
+    {
+      "id": "dev-2",
+      "noi_dung": "Ký ngày 02/11/2028. Yêu cầu Đội Hạ tầng kiểm định cầu Đông An chậm nhất ngày 08/11/2028.",
+      "dap_an": {"hanh_dong": "kiểm định", "tu_khoa_doi_tuong": ["cầu", "Đông An"], "don_vi": "Đội Hạ tầng", "han": "2028-11-08", "cau_nguon": "Yêu cầu Đội Hạ tầng kiểm định cầu Đông An chậm nhất ngày 08/11/2028."}
+    },
+    {
+      "id": "dev-3",
+      "noi_dung": "Giao Tổ Thiết bị chủ trì, Tổ Bảo vệ phối hợp thay thế đèn hành lang.",
+      "dap_an": {"hanh_dong": "thay thế", "tu_khoa_doi_tuong": ["đèn", "hành lang"], "don_vi": "Tổ Thiết bị", "han": null, "cau_nguon": "Giao Tổ Thiết bị chủ trì, Tổ Bảo vệ phối hợp thay thế đèn hành lang."}
+    },
+    {
+      "id": "dev-4",
+      "noi_dung": "Văn phòng biên dịch tài liệu hướng dẫn vận hành, gửi bản dịch cho Đội Hạ tầng trước ngày 19/12/2028. Hội nghị diễn ra ngày 25/12/2028.",
+      "dap_an": {"hanh_dong": "biên dịch", "tu_khoa_doi_tuong": ["tài liệu", "hướng dẫn", "vận hành"], "don_vi": "Văn phòng", "han": "2028-12-19", "cau_nguon": "Văn phòng biên dịch tài liệu hướng dẫn vận hành, gửi bản dịch cho Đội Hạ tầng trước ngày 19/12/2028."}
+    }
+  ]
+}

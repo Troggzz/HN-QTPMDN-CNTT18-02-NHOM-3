@@ -2,9 +2,10 @@
 
 Odoo 20.0 Community · Nhóm 3 · CNTT18-02
 
-> **Bản 20.0.2.4.1: siết quyền theo vai trò và tắt tự đăng ký browser push.**
-> Bản quyền 20.0.2.4.0 đã kiểm thử Odoo **37/37**, HTTP **14/14** trên DB riêng và đã triển khai lên ứng dụng chính sau khi sao lưu, theo xác nhận của người dùng. Không dùng kết quả này để khẳng định toàn bộ UI/AI đã được nghiệm thu.
-> AI đo gần nhất trên bản auth: hành động 2/30, đối tượng 15/30, đơn vị 30/30, hạn 20/30, cả 4 trường 1/30, câu nguồn 19/30; 0 lỗi gọi. **Chất lượng AI chưa được chấp nhận**; bảng AI cũ phía dưới chỉ là lịch sử. Người duyệt luôn phải kiểm tra gợi ý.
+> **Bản ứng viên 20.0.2.5.0: phân tách AI và đồng bộ giao diện với quyền từng vai trò.**
+> Kiểm thử mới ngày 01/01/2027 trên DB sạch: **49/49** (47 phương thức test module + 2 test nền tảng), HTTP **14/14**, JavaScript push **5/5**. Đã demo trình duyệt đủ 4 tài khoản, bao gồm trả bản 1 → bổ sung bản 2 → duyệt QD17/CV17 → trưởng đơn vị hoàn thành việc. Không coi các số này là nghiệm thu chất lượng AI.
+> AI mới sau kiểm tra căn cứ: hành động **16/30**, đối tượng **20/30**, đơn vị **30/30**, hạn **14/30**, cả 4 trường **7/30**, câu nguồn **13/30**; **0 lỗi gọi**. Hạn và câu nguồn giảm so với lần auth trước; **AI chưa đạt nghiệm thu**. Đây là bộ đo đã sử dụng trước, không phải held-out độc lập.
+> Bản ứng viên chỉ chạy trên DB test/demo cổng 8083. Ứng dụng chính 8069 vẫn **20.0.2.4.1**, chưa nâng cấp AI này. Xem [đối chiếu từng vai trò, lỗi đã sửa và khoảng trống](docs/doi_chieu_vai_tro_va_ai_2027-01-01.md).
 > Bản này không tự đăng ký thông báo đẩy ra trình duyệt/hệ điều hành, tránh hai cảnh báo đăng ký push trên Brave. Thông báo trong Odoo và mail bus không bị thay thế. Không tự xóa subscription đã được đăng ký trước đó. Chi tiết: [Phân quyền và browser push](docs/phan_quyen_va_push_2027-01-01.md).
 
 Văn thư đăng ký công văn → trình duyệt → AI đề xuất việc, đơn vị, hạn, câu nguồn → người duyệt chấp nhận/sửa/bỏ qua → trả lại hoặc duyệt → tạo đúng một nhiệm vụ cho trưởng đơn vị.
@@ -102,9 +103,12 @@ venv/bin/python odoo-bin.py shell -c odoo-wsl.conf < addons/phe_duyet_van_ban/sc
 | | Hành động | Đối tượng | Đơn vị | Hạn | Đúng cả 4 |
 |---|---|---|---|---|---|
 | Đối chứng (dò tên phòng + ngày cuối) | 0/30 | 0/30 | 30/30 | 15/30 | 0/30 |
-| AI (`qwen2.5:3b-instruct`, đo 01/01/2027) | 13/30 | 23/30 | 30/30 | 26/30 | 11/30 |
+| AI lịch sử (bản trước auth, 01/01/2027) | 13/30 | 23/30 | 30/30 | 26/30 | 11/30 |
+| AI auth (trước lần sửa hiện tại) | 2/30 | 15/30 | 30/30 | 20/30 | 1/30 |
+| AI ứng viên 20.0.2.5.0, đầu ra thô | 14/30 | 20/30 | 30/30 | 25/30 | 10/30 |
+| AI ứng viên 20.0.2.5.0, sau hậu xử lý/căn cứ | 16/30 | 20/30 | 30/30 | 14/30 | 7/30 |
 
-Đã gọi AI thật đủ 30 mẫu, không có lỗi gọi mô hình. Chưa đủ độ tin cậy để tự động duyệt; người duyệt phải đối chiếu. [Báo cáo và cách chạy lại](docs/kiem_thu_2027-01-01.md), [kết quả thô](docs/ket_qua_ai_2027-01-01.json).
+Lần mới đã gọi AI thật đủ 30 mẫu, không lỗi gọi. Điểm hành động sau xử lý có bước bỏ hậu tố trùng nguyên cụm đối tượng; điểm hạn sau xử lý chỉ giữ ngày có căn cứ hợp lệ. Công bố cả đầu ra thô và sau xử lý để không đánh đồng cải thiện của mô hình với hậu xử lý. **Chưa đủ độ tin cậy để nghiệm thu AI**; người duyệt phải đối chiếu và nhập/sửa tay. [Báo cáo hiện tại](docs/doi_chieu_vai_tro_va_ai_2027-01-01.md), [kết quả mới đầy đủ](docs/ket_qua_ai_cai_tien_2027-01-01.json). [Báo cáo cũ](docs/kiem_thu_2027-01-01.md) và [kết quả cũ](docs/ket_qua_ai_2027-01-01.json) được giữ làm lịch sử.
 
 ## 6. Bảng điều khiển
 

@@ -49,6 +49,7 @@
                     <field name="trang_thai" widget="statusbar" statusbar_visible="nhap,cho_duyet,da_duyet" options="{'clickable': False}"/>
                 </header>
                 <sheet>
+                    <field name="duoc_sua_quyet_dinh" invisible="1"/>
                     <div class="oe_title pd-title">
                         <h1><field name="name" readonly="1"/></h1>
                         <p>Đối chiếu công văn, kiểm tra căn cứ của AI, rồi duyệt hoặc trả lại.</p>
@@ -73,13 +74,13 @@
                             <field name="so_ban"/><field name="ngay_ky"/><field name="ngay_nhan"/>
                         </group>
                         <group string="Quyết định của người duyệt">
-                            <field name="cong_viec" readonly="trang_thai != 'cho_duyet'"/>
-                            <field name="don_vi_id" readonly="trang_thai != 'cho_duyet'" options="{'no_create': True}"/>
+                            <field name="cong_viec" readonly="not duoc_sua_quyet_dinh or trang_thai != 'cho_duyet'"/>
+                            <field name="don_vi_id" readonly="not duoc_sua_quyet_dinh or trang_thai != 'cho_duyet'" options="{'no_create': True}"/>
                             <field name="nguoi_nhan_id"/>
-                            <field name="han" readonly="trang_thai != 'cho_duyet'"/>
-                            <field name="ma_qd_du_kien" invisible="trang_thai != 'cho_duyet'" placeholder="Để trống để tự sinh"/>
-                            <field name="ly_do_tra" invisible="trang_thai != 'cho_duyet'" placeholder="Bắt buộc nếu trả lại"/>
-                            <field name="ly_do_cap_nhat" readonly="trang_thai not in ('nhap', 'cho_duyet')"/>
+                            <field name="han" readonly="not duoc_sua_quyet_dinh or trang_thai != 'cho_duyet'"/>
+                            <field name="ma_qd_du_kien" invisible="not duoc_sua_quyet_dinh or trang_thai != 'cho_duyet'" placeholder="Để trống để tự sinh"/>
+                            <field name="ly_do_tra" invisible="not duoc_sua_quyet_dinh or trang_thai != 'cho_duyet'" placeholder="Bắt buộc nếu trả lại"/>
+                            <field name="ly_do_cap_nhat" readonly="trang_thai != 'nhap' and (not duoc_sua_quyet_dinh or trang_thai != 'cho_duyet')"/>
                         </group>
                     </group>
                     <group string="Chuyển việc" invisible="trang_thai != 'da_duyet'">
@@ -94,7 +95,7 @@
                             </group>
                             <field name="noi_dung" readonly="trang_thai != 'nhap'" placeholder="Bấm Đọc PDF hoặc nhập nội dung công văn..."/>
                         </page>
-                        <page string="Nhật ký AI" name="ai">
+                        <page string="Nhật ký AI" name="ai" groups="phe_duyet_van_ban.group_van_thu,phe_duyet_van_ban.group_nguoi_duyet,base.group_system">
                             <field name="ai_trang_thai"/>
                             <field name="ai_log_ids" readonly="1">
                                 <list>
@@ -103,12 +104,12 @@
                                 </list>
                             </field>
                         </page>
-                        <page string="Tra cứu mã" name="tra_cuu">
+                        <page string="Tra cứu mã" name="tra_cuu" groups="phe_duyet_van_ban.group_van_thu,phe_duyet_van_ban.group_nguoi_duyet,base.group_system">
                             <group><field name="ma_tra_cuu" placeholder="Ví dụ: QD17A"/></group>
                             <button name="action_tra_cuu_ma" type="object" string="Tra mã quyết định" class="btn-secondary me-2"/>
                             <button name="action_gui_lai" type="object" string="Áp mã đã nhập" class="btn-secondary" groups="phe_duyet_van_ban.group_nguoi_duyet"/>
                         </page>
-                        <page string="Lịch sử" name="lich_su">
+                        <page string="Lịch sử" name="lich_su" groups="phe_duyet_van_ban.group_van_thu,phe_duyet_van_ban.group_nguoi_duyet,base.group_system">
                             <field name="lich_su_ids" readonly="1">
                                 <list><field name="thoi_diem"/><field name="nguoi_id"/><field name="hanh_dong"/><field name="ly_do"/><field name="gia_tri_cu"/><field name="gia_tri_moi"/></list>
                             </field>

@@ -1,0 +1,1452 @@
+{
+ "mo_hinh": "qwen2.5:3b-instruct",
+ "tep_mau": "phe_duyet_van_ban/data/mau_ai_30.json",
+ "sha256_mau": "025ef27f44d71750cfc01dc3f17703df8d1e22545dbe5c3afea3c1df8099c7da",
+ "sha256_ma_ai": "70cb76a77607d139e43b6f0a8ac8639ac986de7111de393479d72abece0faea5",
+ "bat_dau_utc": "2027-01-01T10:20:23.419732+00:00",
+ "ket_thuc_utc": "2027-01-01T10:21:49.400989+00:00",
+ "tong_hop": {
+  "doi_chung": {
+   "hanh_dong": 0,
+   "doi_tuong": 0,
+   "don_vi": 30,
+   "han": 15,
+   "ca_bon": 0
+  },
+  "ai": {
+   "hanh_dong": 16,
+   "doi_tuong": 20,
+   "don_vi": 30,
+   "han": 14,
+   "ca_bon": 7
+  },
+  "ai_tho": {
+   "hanh_dong": 14,
+   "doi_tuong": 20,
+   "don_vi": 30,
+   "han": 25,
+   "ca_bon": 10
+  }
+ },
+ "so_cau_nguon_dung": 13,
+ "so_mau": 30,
+ "so_loi": 0,
+ "chi_tiet": [
+  {
+   "id": 1,
+   "dap_an": {
+    "cau_nguon": "Đề nghị Phòng Kế hoạch nộp báo cáo chậm nhất ngày 15/03/2026.",
+    "don_vi": "Phòng Kế hoạch",
+    "han": "2026-03-15",
+    "hanh_dong": "nộp",
+    "doi_tuong": "báo cáo",
+    "tu_khoa_doi_tuong": [
+     "báo cáo"
+    ]
+   },
+   "doi_chung": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai": {
+    "hanh_dong": true,
+    "doi_tuong": true,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai_tho": {
+    "hanh_dong": true,
+    "doi_tuong": true,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": true
+   },
+   "ai_goc": "{\n  \"hanh_dong\": \"nộp\",\n  \"doi_tuong\": \"báo cáo\",\n  \"don_vi\": \"Phòng Kế hoạch\",\n  \"han\": \"2026-03-15\",\n  \"cau_nguon\": \"Công văn VB17 ký ngày 05/03/2026. Đề nghị Phòng Kế hoạch nộp báo cáo chậm nhất ngày 15/03/2026. Họp ngày 20/03/2026.\"\n}",
+   "ket_qua_hien_thi": {
+    "hanh_dong": "nộp",
+    "doi_tuong": "báo cáo",
+    "don_vi": "Phòng Kế hoạch",
+    "han": null,
+    "cau_nguon": "Công văn VB17 ký ngày 05/03/2026. Đề nghị Phòng Kế hoạch nộp báo cáo chậm nhất ngày 15/03/2026. Họp ngày 20/03/2026."
+   },
+   "canh_bao": [
+    "Cần đối chiếu đúng một câu giao việc, không dùng cả đoạn làm căn cứ hạn.",
+    "Hạn thiếu căn cứ hoàn thành hợp lệ trong câu nguồn nên đã để trống."
+   ],
+   "cau_nguon_dung": false,
+   "giay": 3.799
+  },
+  {
+   "id": 2,
+   "dap_an": {
+    "cau_nguon": "Phòng Tài chính rà soát chứng từ quý I và gửi kết quả trước ngày 10/04/2026.",
+    "don_vi": "Phòng Tài chính",
+    "han": "2026-04-10",
+    "hanh_dong": "rà soát",
+    "doi_tuong": "chứng từ",
+    "tu_khoa_doi_tuong": [
+     "chứng từ"
+    ]
+   },
+   "doi_chung": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai": {
+    "hanh_dong": false,
+    "doi_tuong": true,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai_tho": {
+    "hanh_dong": false,
+    "doi_tuong": true,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai_goc": "{\n  \"hanh_dong\": \"rà soát chứng từ\",\n  \"doi_tuong\": \"chứng từ quý I\",\n  \"don_vi\": \"Phòng Tài chính\",\n  \"han\": \"2026-04-10\",\n  \"cau_nguon\": \"Ký ngày 01/04/2026. Phòng Tài chính rà soát chứng từ quý I và gửi kết quả trước ngày 10/04/2026.\"\n}",
+   "ket_qua_hien_thi": {
+    "hanh_dong": "rà soát chứng từ",
+    "doi_tuong": "chứng từ quý I",
+    "don_vi": "Phòng Tài chính",
+    "han": null,
+    "cau_nguon": "Ký ngày 01/04/2026. Phòng Tài chính rà soát chứng từ quý I và gửi kết quả trước ngày 10/04/2026."
+   },
+   "canh_bao": [
+    "Cần đối chiếu đúng một câu giao việc, không dùng cả đoạn làm căn cứ hạn.",
+    "Hạn thiếu căn cứ hoàn thành hợp lệ trong câu nguồn nên đã để trống."
+   ],
+   "cau_nguon_dung": false,
+   "giay": 2.94
+  },
+  {
+   "id": 3,
+   "dap_an": {
+    "cau_nguon": "Phòng Nhân sự lập danh sách đào tạo năm 2026, gửi về Ban giám đốc hạn cuối 22/04/2026.",
+    "don_vi": "Phòng Nhân sự",
+    "han": "2026-04-22",
+    "hanh_dong": "lập",
+    "doi_tuong": "danh sách đào tạo",
+    "tu_khoa_doi_tuong": [
+     "danh sách",
+     "đào tạo"
+    ]
+   },
+   "doi_chung": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai_tho": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai_goc": "{\n  \"hanh_dong\": \"đào tạo\",\n  \"doi_tuong\": \"năm 2026\",\n  \"don_vi\": \"Phòng Nhân sự\",\n  \"han\": \"2026-04-22\",\n  \"cau_nguon\": \"Phòng Nhân sự lập danh sách đào tạo năm 2026, gửi về Ban giám đốc hạn cuối 22/04/2026. Cuộc họp xét duyệt diễn ra ngày 25/04/2026.\"\n}",
+   "ket_qua_hien_thi": {
+    "hanh_dong": "đào tạo",
+    "doi_tuong": "năm 2026",
+    "don_vi": "Phòng Nhân sự",
+    "han": null,
+    "cau_nguon": "Phòng Nhân sự lập danh sách đào tạo năm 2026, gửi về Ban giám đốc hạn cuối 22/04/2026. Cuộc họp xét duyệt diễn ra ngày 25/04/2026."
+   },
+   "canh_bao": [
+    "Cần đối chiếu đúng một câu giao việc, không dùng cả đoạn làm căn cứ hạn.",
+    "Hạn thiếu căn cứ hoàn thành hợp lệ trong câu nguồn nên đã để trống."
+   ],
+   "cau_nguon_dung": false,
+   "giay": 3.026
+  },
+  {
+   "id": 4,
+   "dap_an": {
+    "cau_nguon": "Phòng Kỹ thuật kiểm tra hệ thống máy chủ và báo cáo kết quả chậm nhất 08/05/2026.",
+    "don_vi": "Phòng Kỹ thuật",
+    "han": "2026-05-08",
+    "hanh_dong": "kiểm tra",
+    "doi_tuong": "hệ thống máy chủ",
+    "tu_khoa_doi_tuong": [
+     "máy chủ"
+    ]
+   },
+   "doi_chung": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai": {
+    "hanh_dong": false,
+    "doi_tuong": true,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai_tho": {
+    "hanh_dong": false,
+    "doi_tuong": true,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai_goc": "{\n  \"hanh_dong\": \"kiểm tra và báo cáo kết quả\",\n  \"doi_tuong\": \"hệ thống máy chủ\",\n  \"don_vi\": \"Phòng Kỹ thuật\",\n  \"han\": \"2026-05-08\",\n  \"cau_nguon\": \"Nhận văn bản ngày 02/05/2026. Phòng Kỹ thuật kiểm tra hệ thống máy chủ và báo cáo kết quả chậm nhất 08/05/2026.\"\n}",
+   "ket_qua_hien_thi": {
+    "hanh_dong": "kiểm tra và báo cáo kết quả",
+    "doi_tuong": "hệ thống máy chủ",
+    "don_vi": "Phòng Kỹ thuật",
+    "han": null,
+    "cau_nguon": "Nhận văn bản ngày 02/05/2026. Phòng Kỹ thuật kiểm tra hệ thống máy chủ và báo cáo kết quả chậm nhất 08/05/2026."
+   },
+   "canh_bao": [
+    "Cần đối chiếu đúng một câu giao việc, không dùng cả đoạn làm căn cứ hạn.",
+    "Hạn thiếu căn cứ hoàn thành hợp lệ trong câu nguồn nên đã để trống."
+   ],
+   "cau_nguon_dung": false,
+   "giay": 2.931
+  },
+  {
+   "id": 5,
+   "dap_an": {
+    "cau_nguon": "Phòng Hành chính chuẩn bị tài liệu cho cuộc họp giao ban ngày 12/05/2026.",
+    "don_vi": "Phòng Hành chính",
+    "han": null,
+    "hanh_dong": "chuẩn bị",
+    "doi_tuong": "tài liệu họp",
+    "tu_khoa_doi_tuong": [
+     "tài liệu"
+    ]
+   },
+   "doi_chung": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai": {
+    "hanh_dong": false,
+    "doi_tuong": true,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai_tho": {
+    "hanh_dong": false,
+    "doi_tuong": true,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai_goc": "{\n  \"hanh_dong\": \"chủ trì chuẩn bị\",\n  \"doi_tuong\": \"tài liệu\",\n  \"don_vi\": \"Phòng Hành chính\",\n  \"han\": \"2026-05-12\",\n  \"cau_nguon\": \"Phòng Hành chính chuẩn bị tài liệu cho cuộc họp giao ban ngày 12/05/2026.\"\n}",
+   "ket_qua_hien_thi": {
+    "hanh_dong": "chủ trì chuẩn bị",
+    "doi_tuong": "tài liệu",
+    "don_vi": "Phòng Hành chính",
+    "han": null,
+    "cau_nguon": "Phòng Hành chính chuẩn bị tài liệu cho cuộc họp giao ban ngày 12/05/2026."
+   },
+   "canh_bao": [
+    "Hạn thiếu căn cứ hoàn thành hợp lệ trong câu nguồn nên đã để trống."
+   ],
+   "cau_nguon_dung": true,
+   "giay": 2.413
+  },
+  {
+   "id": 6,
+   "dap_an": {
+    "cau_nguon": "Nay gia hạn thời gian nộp đến ngày 18/05/2026.",
+    "don_vi": "Phòng Đào tạo",
+    "han": "2026-05-18",
+    "hanh_dong": "gửi",
+    "doi_tuong": "kế hoạch bồi dưỡng",
+    "tu_khoa_doi_tuong": [
+     "kế hoạch",
+     "bồi dưỡng"
+    ]
+   },
+   "doi_chung": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai_tho": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai_goc": "{\n  \"hanh_dong\": \"bồi dưỡng\",\n  \"doi_tuong\": \"kế hoạch\",\n  \"don_vi\": \"Phòng Đào tạo\",\n  \"han\": \"2026-05-18\",\n  \"cau_nguon\": \"Phòng Đào tạo gửi kế hoạch bồi dưỡng chậm nhất ngày 15/05/2026. Nay gia hạn thời gian nộp đến ngày 18/05/2026.\"\n}",
+   "ket_qua_hien_thi": {
+    "hanh_dong": "bồi dưỡng",
+    "doi_tuong": "kế hoạch",
+    "don_vi": "Phòng Đào tạo",
+    "han": null,
+    "cau_nguon": "Phòng Đào tạo gửi kế hoạch bồi dưỡng chậm nhất ngày 15/05/2026. Nay gia hạn thời gian nộp đến ngày 18/05/2026."
+   },
+   "canh_bao": [
+    "Cần đối chiếu đúng một câu giao việc, không dùng cả đoạn làm căn cứ hạn.",
+    "Hạn thiếu căn cứ hoàn thành hợp lệ trong câu nguồn nên đã để trống."
+   ],
+   "cau_nguon_dung": false,
+   "giay": 2.797
+  },
+  {
+   "id": 7,
+   "dap_an": {
+    "cau_nguon": "Phòng Kinh doanh tổng hợp doanh số tháng 5, nộp trước ngày 30/05/2026.",
+    "don_vi": "Phòng Kinh doanh",
+    "han": "2026-05-30",
+    "hanh_dong": "tổng hợp",
+    "doi_tuong": "doanh số",
+    "tu_khoa_doi_tuong": [
+     "doanh số"
+    ]
+   },
+   "doi_chung": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai": {
+    "hanh_dong": true,
+    "doi_tuong": true,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai_tho": {
+    "hanh_dong": true,
+    "doi_tuong": true,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": true
+   },
+   "ai_goc": "{\n  \"hanh_dong\": \"tổng hợp\",\n  \"doi_tuong\": \"doanh số tháng 5\",\n  \"don_vi\": \"Phòng Kinh doanh\",\n  \"han\": \"2026-05-30\",\n  \"cau_nguon\": \"Ký ngày 20/05/2026. Phòng Kinh doanh tổng hợp doanh số tháng 5, nộp trước ngày 30/05/2026. Họp tổng kết ngày 02/06/2026.\"\n}",
+   "ket_qua_hien_thi": {
+    "hanh_dong": "tổng hợp",
+    "doi_tuong": "doanh số tháng 5",
+    "don_vi": "Phòng Kinh doanh",
+    "han": null,
+    "cau_nguon": "Ký ngày 20/05/2026. Phòng Kinh doanh tổng hợp doanh số tháng 5, nộp trước ngày 30/05/2026. Họp tổng kết ngày 02/06/2026."
+   },
+   "canh_bao": [
+    "Cần đối chiếu đúng một câu giao việc, không dùng cả đoạn làm căn cứ hạn.",
+    "Hạn thiếu căn cứ hoàn thành hợp lệ trong câu nguồn nên đã để trống."
+   ],
+   "cau_nguon_dung": false,
+   "giay": 3.295
+  },
+  {
+   "id": 8,
+   "dap_an": {
+    "cau_nguon": "Đề nghị Phòng Pháp chế rà soát hợp đồng thuê mặt bằng và phản hồi chậm nhất ngày 05/06/2026.",
+    "don_vi": "Phòng Pháp chế",
+    "han": "2026-06-05",
+    "hanh_dong": "rà soát",
+    "doi_tuong": "hợp đồng",
+    "tu_khoa_doi_tuong": [
+     "hợp đồng"
+    ]
+   },
+   "doi_chung": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai": {
+    "hanh_dong": true,
+    "doi_tuong": true,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": true
+   },
+   "ai_tho": {
+    "hanh_dong": true,
+    "doi_tuong": true,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": true
+   },
+   "ai_goc": "{\n  \"hanh_dong\": \"rà soát\",\n  \"doi_tuong\": \"hợp đồng thuê mặt bằng\",\n  \"don_vi\": \"Phòng Pháp chế\",\n  \"han\": \"2026-06-05\",\n  \"cau_nguon\": \"Đề nghị Phòng Pháp chế rà soát hợp đồng thuê mặt bằng và phản hồi chậm nhất ngày 05/06/2026.\"\n}",
+   "ket_qua_hien_thi": {
+    "hanh_dong": "rà soát",
+    "doi_tuong": "hợp đồng thuê mặt bằng",
+    "don_vi": "Phòng Pháp chế",
+    "han": "2026-06-05",
+    "cau_nguon": "Đề nghị Phòng Pháp chế rà soát hợp đồng thuê mặt bằng và phản hồi chậm nhất ngày 05/06/2026."
+   },
+   "canh_bao": [],
+   "cau_nguon_dung": true,
+   "giay": 2.533
+  },
+  {
+   "id": 9,
+   "dap_an": {
+    "cau_nguon": "Phòng Kế hoạch xây dựng chỉ tiêu quý III để trình tại cuộc họp ngày 10/06/2026.",
+    "don_vi": "Phòng Kế hoạch",
+    "han": null,
+    "hanh_dong": "xây dựng",
+    "doi_tuong": "chỉ tiêu quý III",
+    "tu_khoa_doi_tuong": [
+     "chỉ tiêu"
+    ]
+   },
+   "doi_chung": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai_tho": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai_goc": "{\n  \"hanh_dong\": \"xây dựng chỉ tiêu\",\n  \"doi_tuong\": \"quý III\",\n  \"don_vi\": \"Phòng Kế hoạch\",\n  \"han\": \"2026-06-10\",\n  \"cau_nguon\": \"Phòng Kế hoạch xây dựng chỉ tiêu quý III để trình tại cuộc họp ngày 10/06/2026.\"\n}",
+   "ket_qua_hien_thi": {
+    "hanh_dong": "xây dựng chỉ tiêu",
+    "doi_tuong": "quý III",
+    "don_vi": "Phòng Kế hoạch",
+    "han": null,
+    "cau_nguon": "Phòng Kế hoạch xây dựng chỉ tiêu quý III để trình tại cuộc họp ngày 10/06/2026."
+   },
+   "canh_bao": [
+    "Hạn thiếu căn cứ hoàn thành hợp lệ trong câu nguồn nên đã để trống."
+   ],
+   "cau_nguon_dung": true,
+   "giay": 2.393
+  },
+  {
+   "id": 10,
+   "dap_an": {
+    "cau_nguon": "Hạn cũ không còn hiệu lực, chuyển sang nộp chậm nhất ngày 12/06/2026.",
+    "don_vi": "Phòng Tài chính",
+    "han": "2026-06-12",
+    "hanh_dong": "đối chiếu",
+    "doi_tuong": "ngân sách",
+    "tu_khoa_doi_tuong": [
+     "ngân sách"
+    ]
+   },
+   "doi_chung": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai": {
+    "hanh_dong": true,
+    "doi_tuong": true,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai_tho": {
+    "hanh_dong": false,
+    "doi_tuong": true,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai_goc": "{\n  \"hanh_dong\": \"đối chiếu ngân sách\",\n  \"doi_tuong\": \"ngân sách\",\n  \"don_vi\": \"Phòng Tài chính\",\n  \"han\": \"2026-06-12\",\n  \"cau_nguon\": \"Phòng Tài chính đối chiếu ngân sách, hạn nộp 09/06/2026. Hạn cũ không còn hiệu lực, chuyển sang nộp chậm nhất ngày 12/06/2026.\"\n}",
+   "ket_qua_hien_thi": {
+    "hanh_dong": "đối chiếu",
+    "doi_tuong": "ngân sách",
+    "don_vi": "Phòng Tài chính",
+    "han": null,
+    "cau_nguon": "Phòng Tài chính đối chiếu ngân sách, hạn nộp 09/06/2026. Hạn cũ không còn hiệu lực, chuyển sang nộp chậm nhất ngày 12/06/2026."
+   },
+   "canh_bao": [
+    "Cần đối chiếu đúng một câu giao việc, không dùng cả đoạn làm căn cứ hạn.",
+    "Hạn thiếu căn cứ hoàn thành hợp lệ trong câu nguồn nên đã để trống."
+   ],
+   "cau_nguon_dung": false,
+   "giay": 2.93
+  },
+  {
+   "id": 11,
+   "dap_an": {
+    "cau_nguon": "Phòng Nhân sự cập nhật hồ sơ nhân viên toàn công ty, hoàn thành trước ngày 19/06/2026.",
+    "don_vi": "Phòng Nhân sự",
+    "han": "2026-06-19",
+    "hanh_dong": "cập nhật",
+    "doi_tuong": "hồ sơ nhân viên",
+    "tu_khoa_doi_tuong": [
+     "hồ sơ"
+    ]
+   },
+   "doi_chung": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai": {
+    "hanh_dong": true,
+    "doi_tuong": true,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": true
+   },
+   "ai_tho": {
+    "hanh_dong": true,
+    "doi_tuong": true,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": true
+   },
+   "ai_goc": "{\n  \"hanh_dong\": \"cập nhật\",\n  \"doi_tuong\": \"hồ sơ nhân viên toàn công ty\",\n  \"don_vi\": \"Phòng Nhân sự\",\n  \"han\": \"2026-06-19\",\n  \"cau_nguon\": \"Phòng Nhân sự cập nhật hồ sơ nhân viên toàn công ty, hoàn thành trước ngày 19/06/2026.\"\n}",
+   "ket_qua_hien_thi": {
+    "hanh_dong": "cập nhật",
+    "doi_tuong": "hồ sơ nhân viên toàn công ty",
+    "don_vi": "Phòng Nhân sự",
+    "han": "2026-06-19",
+    "cau_nguon": "Phòng Nhân sự cập nhật hồ sơ nhân viên toàn công ty, hoàn thành trước ngày 19/06/2026."
+   },
+   "canh_bao": [],
+   "cau_nguon_dung": true,
+   "giay": 2.548
+  },
+  {
+   "id": 12,
+   "dap_an": {
+    "cau_nguon": "Phòng Kỹ thuật sao lưu dữ liệu hệ thống.",
+    "don_vi": "Phòng Kỹ thuật",
+    "han": null,
+    "hanh_dong": "sao lưu",
+    "doi_tuong": "dữ liệu",
+    "tu_khoa_doi_tuong": [
+     "dữ liệu"
+    ]
+   },
+   "doi_chung": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai": {
+    "hanh_dong": true,
+    "doi_tuong": true,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": true
+   },
+   "ai_tho": {
+    "hanh_dong": true,
+    "doi_tuong": true,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai_goc": "{\n  \"hanh_dong\": \"sao lưu\",\n  \"doi_tuong\": \"dữ liệu hệ thống\",\n  \"don_vi\": \"Phòng Kỹ thuật\",\n  \"han\": \"2026-06-25\",\n  \"cau_nguon\": \"Phòng Kỹ thuật sao lưu dữ liệu hệ thống. Đợt kiểm tra định kỳ diễn ra ngày 25/06/2026.\"\n}",
+   "ket_qua_hien_thi": {
+    "hanh_dong": "sao lưu",
+    "doi_tuong": "dữ liệu hệ thống",
+    "don_vi": "Phòng Kỹ thuật",
+    "han": null,
+    "cau_nguon": "Phòng Kỹ thuật sao lưu dữ liệu hệ thống. Đợt kiểm tra định kỳ diễn ra ngày 25/06/2026."
+   },
+   "canh_bao": [
+    "Cần đối chiếu đúng một câu giao việc, không dùng cả đoạn làm căn cứ hạn.",
+    "Hạn thiếu căn cứ hoàn thành hợp lệ trong câu nguồn nên đã để trống."
+   ],
+   "cau_nguon_dung": false,
+   "giay": 2.646
+  },
+  {
+   "id": 13,
+   "dap_an": {
+    "cau_nguon": "Phòng Hành chính phát hành thông báo nghỉ lễ tới các đơn vị chậm nhất ngày 26/06/2026.",
+    "don_vi": "Phòng Hành chính",
+    "han": "2026-06-26",
+    "hanh_dong": "phát hành",
+    "doi_tuong": "thông báo nghỉ lễ",
+    "tu_khoa_doi_tuong": [
+     "thông báo",
+     "nghỉ lễ"
+    ]
+   },
+   "doi_chung": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai_tho": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai_goc": "{\n  \"hanh_dong\": \"phát hành thông báo\",\n  \"doi_tuong\": \"nhịp nghỉ lễ\",\n  \"don_vi\": \"Phòng Hành chính\",\n  \"han\": \"2026-06-26\",\n  \"cau_nguon\": \"Phòng Hành chính phát hành thông báo nghỉ lễ tới các đơn vị chậm nhất ngày 26/06/2026.\"\n}",
+   "ket_qua_hien_thi": {
+    "hanh_dong": "phát hành thông báo",
+    "doi_tuong": "nhịp nghỉ lễ",
+    "don_vi": "Phòng Hành chính",
+    "han": "2026-06-26",
+    "cau_nguon": "Phòng Hành chính phát hành thông báo nghỉ lễ tới các đơn vị chậm nhất ngày 26/06/2026."
+   },
+   "canh_bao": [],
+   "cau_nguon_dung": true,
+   "giay": 2.571
+  },
+  {
+   "id": 14,
+   "dap_an": {
+    "cau_nguon": "Phòng Đào tạo gửi danh sách học viên lớp an toàn lao động trước ngày 03/07/2026.",
+    "don_vi": "Phòng Đào tạo",
+    "han": "2026-07-03",
+    "hanh_dong": "gửi",
+    "doi_tuong": "danh sách học viên",
+    "tu_khoa_doi_tuong": [
+     "danh sách",
+     "học viên"
+    ]
+   },
+   "doi_chung": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai": {
+    "hanh_dong": false,
+    "doi_tuong": true,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai_tho": {
+    "hanh_dong": false,
+    "doi_tuong": true,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai_goc": "{\n  \"hanh_dong\": \"gửi danh sách\",\n  \"doi_tuong\": \"danh sách học viên lớp an toàn lao động\",\n  \"don_vi\": \"Phòng Đào tạo\",\n  \"han\": \"2026-07-03\",\n  \"cau_nguon\": \"Phòng Đào tạo gửi danh sách học viên lớp an toàn lao động trước ngày 03/07/2026.\"\n}",
+   "ket_qua_hien_thi": {
+    "hanh_dong": "gửi danh sách",
+    "doi_tuong": "danh sách học viên lớp an toàn lao động",
+    "don_vi": "Phòng Đào tạo",
+    "han": "2026-07-03",
+    "cau_nguon": "Phòng Đào tạo gửi danh sách học viên lớp an toàn lao động trước ngày 03/07/2026."
+   },
+   "canh_bao": [],
+   "cau_nguon_dung": true,
+   "giay": 2.722
+  },
+  {
+   "id": 15,
+   "dap_an": {
+    "cau_nguon": "Phòng Kinh doanh liên hệ khách hàng trọng điểm và báo cáo kết quả hạn cuối 07/07/2026.",
+    "don_vi": "Phòng Kinh doanh",
+    "han": "2026-07-07",
+    "hanh_dong": "liên hệ",
+    "doi_tuong": "khách hàng",
+    "tu_khoa_doi_tuong": [
+     "khách hàng"
+    ]
+   },
+   "doi_chung": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai": {
+    "hanh_dong": false,
+    "doi_tuong": true,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai_tho": {
+    "hanh_dong": false,
+    "doi_tuong": true,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai_goc": "{\n  \"hanh_dong\": \"liên hệ khách hàng và báo cáo\",\n  \"doi_tuong\": \"khách hàng trọng điểm\",\n  \"don_vi\": \"Phòng Kinh doanh\",\n  \"han\": \"2026-07-07\",\n  \"cau_nguon\": \"Phòng Kinh doanh liên hệ khách hàng trọng điểm và báo cáo kết quả hạn cuối 07/07/2026. Họp rà soát ngày 09/07/2026.\"\n}",
+   "ket_qua_hien_thi": {
+    "hanh_dong": "liên hệ khách hàng và báo cáo",
+    "doi_tuong": "khách hàng trọng điểm",
+    "don_vi": "Phòng Kinh doanh",
+    "han": null,
+    "cau_nguon": "Phòng Kinh doanh liên hệ khách hàng trọng điểm và báo cáo kết quả hạn cuối 07/07/2026. Họp rà soát ngày 09/07/2026."
+   },
+   "canh_bao": [
+    "Cần đối chiếu đúng một câu giao việc, không dùng cả đoạn làm căn cứ hạn.",
+    "Hạn thiếu căn cứ hoàn thành hợp lệ trong câu nguồn nên đã để trống."
+   ],
+   "cau_nguon_dung": false,
+   "giay": 3.073
+  },
+  {
+   "id": 16,
+   "dap_an": {
+    "cau_nguon": "Đề nghị Phòng Pháp chế soạn mẫu biên bản nghiệm thu dùng chung cho các đơn vị.",
+    "don_vi": "Phòng Pháp chế",
+    "han": null,
+    "hanh_dong": "soạn",
+    "doi_tuong": "mẫu biên bản nghiệm thu",
+    "tu_khoa_doi_tuong": [
+     "biên bản",
+     "nghiệm thu"
+    ]
+   },
+   "doi_chung": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai": {
+    "hanh_dong": true,
+    "doi_tuong": true,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": true
+   },
+   "ai_tho": {
+    "hanh_dong": true,
+    "doi_tuong": true,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": true
+   },
+   "ai_goc": "{\n  \"hanh_dong\": \"soạn\",\n  \"doi_tuong\": \"mẫu biên bản nghiệm thu dùng chung\",\n  \"don_vi\": \"Phòng Pháp chế\",\n  \"han\": null,\n  \"cau_nguon\": \"Đề nghị Phòng Pháp chế soạn mẫu biên bản nghiệm thu dùng chung cho các đơn vị.\"\n}",
+   "ket_qua_hien_thi": {
+    "hanh_dong": "soạn",
+    "doi_tuong": "mẫu biên bản nghiệm thu dùng chung",
+    "don_vi": "Phòng Pháp chế",
+    "han": null,
+    "cau_nguon": "Đề nghị Phòng Pháp chế soạn mẫu biên bản nghiệm thu dùng chung cho các đơn vị."
+   },
+   "canh_bao": [],
+   "cau_nguon_dung": true,
+   "giay": 2.064
+  },
+  {
+   "id": 17,
+   "dap_an": {
+    "cau_nguon": "Phòng Kế hoạch báo cáo tiến độ dự án chậm nhất ngày 15/07/2026.",
+    "don_vi": "Phòng Kế hoạch",
+    "han": "2026-07-15",
+    "hanh_dong": "báo cáo",
+    "doi_tuong": "tiến độ dự án",
+    "tu_khoa_doi_tuong": [
+     "tiến độ"
+    ]
+   },
+   "doi_chung": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai": {
+    "hanh_dong": true,
+    "doi_tuong": true,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai_tho": {
+    "hanh_dong": true,
+    "doi_tuong": true,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": true
+   },
+   "ai_goc": "{\n  \"hanh_dong\": \"báo cáo\",\n  \"doi_tuong\": \"tiến độ dự án\",\n  \"don_vi\": \"Phòng Kế hoạch\",\n  \"han\": \"2026-07-15\",\n  \"cau_nguon\": \"Ký ngày 01/07/2026, nhận ngày 03/07/2026. Phòng Kế hoạch báo cáo tiến độ dự án chậm nhất ngày 15/07/2026.\"\n}",
+   "ket_qua_hien_thi": {
+    "hanh_dong": "báo cáo",
+    "doi_tuong": "tiến độ dự án",
+    "don_vi": "Phòng Kế hoạch",
+    "han": null,
+    "cau_nguon": "Ký ngày 01/07/2026, nhận ngày 03/07/2026. Phòng Kế hoạch báo cáo tiến độ dự án chậm nhất ngày 15/07/2026."
+   },
+   "canh_bao": [
+    "Cần đối chiếu đúng một câu giao việc, không dùng cả đoạn làm căn cứ hạn.",
+    "Hạn thiếu căn cứ hoàn thành hợp lệ trong câu nguồn nên đã để trống."
+   ],
+   "cau_nguon_dung": false,
+   "giay": 3.071
+  },
+  {
+   "id": 18,
+   "dap_an": {
+    "cau_nguon": "Nay gia hạn thanh toán đến ngày 20/07/2026.",
+    "don_vi": "Phòng Tài chính",
+    "han": "2026-07-20",
+    "hanh_dong": "thanh toán",
+    "doi_tuong": "hóa đơn",
+    "tu_khoa_doi_tuong": [
+     "hóa đơn"
+    ]
+   },
+   "doi_chung": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai": {
+    "hanh_dong": true,
+    "doi_tuong": true,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai_tho": {
+    "hanh_dong": true,
+    "doi_tuong": true,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": true
+   },
+   "ai_goc": "{\n  \"hanh_dong\": \"thanh toán\",\n  \"doi_tuong\": \"hóa đơn nhà cung cấp\",\n  \"don_vi\": \"Phòng Tài chính\",\n  \"han\": \"2026-07-20\",\n  \"cau_nguon\": \"Phòng Tài chính thanh toán hóa đơn nhà cung cấp trước ngày 17/07/2026. Nay gia hạn thanh toán đến ngày 20/07/2026.\"\n}",
+   "ket_qua_hien_thi": {
+    "hanh_dong": "thanh toán",
+    "doi_tuong": "hóa đơn nhà cung cấp",
+    "don_vi": "Phòng Tài chính",
+    "han": null,
+    "cau_nguon": "Phòng Tài chính thanh toán hóa đơn nhà cung cấp trước ngày 17/07/2026. Nay gia hạn thanh toán đến ngày 20/07/2026."
+   },
+   "canh_bao": [
+    "Cần đối chiếu đúng một câu giao việc, không dùng cả đoạn làm căn cứ hạn.",
+    "Hạn thiếu căn cứ hoàn thành hợp lệ trong câu nguồn nên đã để trống."
+   ],
+   "cau_nguon_dung": false,
+   "giay": 2.938
+  },
+  {
+   "id": 19,
+   "dap_an": {
+    "cau_nguon": "Phòng Nhân sự gửi thông báo lịch nghỉ hè trước ngày 24/07/2026.",
+    "don_vi": "Phòng Nhân sự",
+    "han": "2026-07-24",
+    "hanh_dong": "gửi",
+    "doi_tuong": "thông báo lịch nghỉ hè",
+    "tu_khoa_doi_tuong": [
+     "thông báo",
+     "nghỉ hè"
+    ]
+   },
+   "doi_chung": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai_tho": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai_goc": "{\n  \"hanh_dong\": \"gửi thông báo\",\n  \"doi_tuong\": \"lịch nghỉ hè\",\n  \"don_vi\": \"Phòng Nhân sự\",\n  \"han\": \"2026-07-24\",\n  \"cau_nguon\": \"Phòng Nhân sự gửi thông báo lịch nghỉ hè trước ngày 24/07/2026. Thời gian nghỉ bắt đầu từ ngày 01/08/2026.\"\n}",
+   "ket_qua_hien_thi": {
+    "hanh_dong": "gửi thông báo",
+    "doi_tuong": "lịch nghỉ hè",
+    "don_vi": "Phòng Nhân sự",
+    "han": null,
+    "cau_nguon": "Phòng Nhân sự gửi thông báo lịch nghỉ hè trước ngày 24/07/2026. Thời gian nghỉ bắt đầu từ ngày 01/08/2026."
+   },
+   "canh_bao": [
+    "Cần đối chiếu đúng một câu giao việc, không dùng cả đoạn làm căn cứ hạn.",
+    "Hạn thiếu căn cứ hoàn thành hợp lệ trong câu nguồn nên đã để trống."
+   ],
+   "cau_nguon_dung": false,
+   "giay": 2.912
+  },
+  {
+   "id": 20,
+   "dap_an": {
+    "cau_nguon": "Phòng Kỹ thuật nâng cấp phần mềm quản lý, hoàn thành chậm nhất 31/07/2026.",
+    "don_vi": "Phòng Kỹ thuật",
+    "han": "2026-07-31",
+    "hanh_dong": "nâng cấp",
+    "doi_tuong": "phần mềm quản lý",
+    "tu_khoa_doi_tuong": [
+     "phần mềm"
+    ]
+   },
+   "doi_chung": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai": {
+    "hanh_dong": true,
+    "doi_tuong": true,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai_tho": {
+    "hanh_dong": true,
+    "doi_tuong": true,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": true
+   },
+   "ai_goc": "{\n  \"hanh_dong\": \"nâng cấp\",\n  \"doi_tuong\": \"phần mềm quản lý\",\n  \"don_vi\": \"Phòng Kỹ thuật\",\n  \"han\": \"2026-07-31\",\n  \"cau_nguon\": \"Phòng Kỹ thuật nâng cấp phần mềm quản lý, hoàn thành chậm nhất 31/07/2026. Bảo trì hệ thống ngày 02/08/2026.\"\n}",
+   "ket_qua_hien_thi": {
+    "hanh_dong": "nâng cấp",
+    "doi_tuong": "phần mềm quản lý",
+    "don_vi": "Phòng Kỹ thuật",
+    "han": null,
+    "cau_nguon": "Phòng Kỹ thuật nâng cấp phần mềm quản lý, hoàn thành chậm nhất 31/07/2026. Bảo trì hệ thống ngày 02/08/2026."
+   },
+   "canh_bao": [
+    "Cần đối chiếu đúng một câu giao việc, không dùng cả đoạn làm căn cứ hạn.",
+    "Hạn thiếu căn cứ hoàn thành hợp lệ trong câu nguồn nên đã để trống."
+   ],
+   "cau_nguon_dung": false,
+   "giay": 2.877
+  },
+  {
+   "id": 21,
+   "dap_an": {
+    "cau_nguon": "Phòng Hành chính kiểm kê tài sản cố định và nộp biên bản trước ngày 07/08/2026.",
+    "don_vi": "Phòng Hành chính",
+    "han": "2026-08-07",
+    "hanh_dong": "kiểm kê",
+    "doi_tuong": "tài sản cố định",
+    "tu_khoa_doi_tuong": [
+     "tài sản"
+    ]
+   },
+   "doi_chung": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai": {
+    "hanh_dong": true,
+    "doi_tuong": true,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai_tho": {
+    "hanh_dong": true,
+    "doi_tuong": true,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": true
+   },
+   "ai_goc": "{\n  \"hanh_dong\": \"kiểm kê\",\n  \"doi_tuong\": \"tài sản cố định\",\n  \"don_vi\": \"Phòng Hành chính\",\n  \"han\": \"2026-08-07\",\n  \"cau_nguon\": \"Phòng Hành chính kiểm kê tài sản cố định và nộp biên bản trước ngày 07/08/2026. Họp kiểm kê ngày 12/08/2026.\"\n}",
+   "ket_qua_hien_thi": {
+    "hanh_dong": "kiểm kê",
+    "doi_tuong": "tài sản cố định",
+    "don_vi": "Phòng Hành chính",
+    "han": null,
+    "cau_nguon": "Phòng Hành chính kiểm kê tài sản cố định và nộp biên bản trước ngày 07/08/2026. Họp kiểm kê ngày 12/08/2026."
+   },
+   "canh_bao": [
+    "Cần đối chiếu đúng một câu giao việc, không dùng cả đoạn làm căn cứ hạn.",
+    "Hạn thiếu căn cứ hoàn thành hợp lệ trong câu nguồn nên đã để trống."
+   ],
+   "cau_nguon_dung": false,
+   "giay": 2.86
+  },
+  {
+   "id": 22,
+   "dap_an": {
+    "cau_nguon": "Phòng Đào tạo đánh giá chất lượng khóa học vừa kết thúc ngày 14/08/2026.",
+    "don_vi": "Phòng Đào tạo",
+    "han": null,
+    "hanh_dong": "đánh giá",
+    "doi_tuong": "chất lượng khóa học",
+    "tu_khoa_doi_tuong": [
+     "khóa học"
+    ]
+   },
+   "doi_chung": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai": {
+    "hanh_dong": true,
+    "doi_tuong": true,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": true
+   },
+   "ai_tho": {
+    "hanh_dong": true,
+    "doi_tuong": true,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai_goc": "{\n  \"hanh_dong\": \"đánh giá\",\n  \"doi_tuong\": \"khóa học\",\n  \"don_vi\": \"Phòng Đào tạo\",\n  \"han\": \"2026-08-14\",\n  \"cau_nguon\": \"Phòng Đào tạo đánh giá chất lượng khóa học vừa kết thúc ngày 14/08/2026.\"\n}",
+   "ket_qua_hien_thi": {
+    "hanh_dong": "đánh giá",
+    "doi_tuong": "khóa học",
+    "don_vi": "Phòng Đào tạo",
+    "han": null,
+    "cau_nguon": "Phòng Đào tạo đánh giá chất lượng khóa học vừa kết thúc ngày 14/08/2026."
+   },
+   "canh_bao": [
+    "Hạn thiếu căn cứ hoàn thành hợp lệ trong câu nguồn nên đã để trống."
+   ],
+   "cau_nguon_dung": true,
+   "giay": 2.303
+  },
+  {
+   "id": 23,
+   "dap_an": {
+    "cau_nguon": "Đề nghị Phòng Kinh doanh lập báo giá gửi khách hàng chậm nhất ngày 18/08/2026.",
+    "don_vi": "Phòng Kinh doanh",
+    "han": "2026-08-18",
+    "hanh_dong": "lập",
+    "doi_tuong": "báo giá",
+    "tu_khoa_doi_tuong": [
+     "báo giá"
+    ]
+   },
+   "doi_chung": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai_tho": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai_goc": "{\n  \"hanh_dong\": \"lập báo giá\",\n  \"doi_tuong\": \"khách hàng\",\n  \"don_vi\": \"Phòng Kinh doanh\",\n  \"han\": \"2026-08-18\",\n  \"cau_nguon\": \"Đề nghị Phòng Kinh doanh lập báo giá gửi khách hàng chậm nhất ngày 18/08/2026.\"\n}",
+   "ket_qua_hien_thi": {
+    "hanh_dong": "lập báo giá",
+    "doi_tuong": "khách hàng",
+    "don_vi": "Phòng Kinh doanh",
+    "han": "2026-08-18",
+    "cau_nguon": "Đề nghị Phòng Kinh doanh lập báo giá gửi khách hàng chậm nhất ngày 18/08/2026."
+   },
+   "canh_bao": [],
+   "cau_nguon_dung": true,
+   "giay": 2.522
+  },
+  {
+   "id": 24,
+   "dap_an": {
+    "cau_nguon": "Phòng Pháp chế kiểm tra hồ sơ pháp lý dự án, phản hồi trước ngày 21/08/2026.",
+    "don_vi": "Phòng Pháp chế",
+    "han": "2026-08-21",
+    "hanh_dong": "kiểm tra",
+    "doi_tuong": "hồ sơ pháp lý",
+    "tu_khoa_doi_tuong": [
+     "hồ sơ pháp lý"
+    ]
+   },
+   "doi_chung": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai": {
+    "hanh_dong": false,
+    "doi_tuong": true,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai_tho": {
+    "hanh_dong": false,
+    "doi_tuong": true,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai_goc": "{\n  \"hanh_dong\": \"kiểm tra phản hồi\",\n  \"doi_tuong\": \"hồ sơ pháp lý dự án\",\n  \"don_vi\": \"Phòng Pháp chế\",\n  \"han\": \"2026-08-21\",\n  \"cau_nguon\": \"Ký ngày 10/08/2026. Phòng Pháp chế kiểm tra hồ sơ pháp lý dự án, phản hồi trước ngày 21/08/2026.\"\n}",
+   "ket_qua_hien_thi": {
+    "hanh_dong": "kiểm tra phản hồi",
+    "doi_tuong": "hồ sơ pháp lý dự án",
+    "don_vi": "Phòng Pháp chế",
+    "han": null,
+    "cau_nguon": "Ký ngày 10/08/2026. Phòng Pháp chế kiểm tra hồ sơ pháp lý dự án, phản hồi trước ngày 21/08/2026."
+   },
+   "canh_bao": [
+    "Cần đối chiếu đúng một câu giao việc, không dùng cả đoạn làm căn cứ hạn.",
+    "Hạn thiếu căn cứ hoàn thành hợp lệ trong câu nguồn nên đã để trống."
+   ],
+   "cau_nguon_dung": false,
+   "giay": 5.866
+  },
+  {
+   "id": 25,
+   "dap_an": {
+    "cau_nguon": "Phòng Kế hoạch điều chỉnh kế hoạch sản xuất, nộp bản mới chậm nhất ngày 25/08/2026, thay cho hạn cũ; hạn nộp chính thức là ngày 28/08/2026.",
+    "don_vi": "Phòng Kế hoạch",
+    "han": "2026-08-28",
+    "hanh_dong": "điều chỉnh",
+    "doi_tuong": "kế hoạch sản xuất",
+    "tu_khoa_doi_tuong": [
+     "kế hoạch sản xuất"
+    ]
+   },
+   "doi_chung": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai": {
+    "hanh_dong": true,
+    "doi_tuong": true,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": true
+   },
+   "ai_tho": {
+    "hanh_dong": false,
+    "doi_tuong": true,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai_goc": "{\n  \"hanh_dong\": \"điều chỉnh kế hoạch sản xuất\",\n  \"doi_tuong\": \"kế hoạch sản xuất\",\n  \"don_vi\": \"Phòng Kế hoạch\",\n  \"han\": \"2026-08-28\",\n  \"cau_nguon\": \"Phòng Kế hoạch điều chỉnh kế hoạch sản xuất, nộp bản mới chậm nhất ngày 25/08/2026, thay cho hạn cũ; hạn nộp chính thức là ngày 28/08/2026.\"\n}",
+   "ket_qua_hien_thi": {
+    "hanh_dong": "điều chỉnh",
+    "doi_tuong": "kế hoạch sản xuất",
+    "don_vi": "Phòng Kế hoạch",
+    "han": "2026-08-28",
+    "cau_nguon": "Phòng Kế hoạch điều chỉnh kế hoạch sản xuất, nộp bản mới chậm nhất ngày 25/08/2026, thay cho hạn cũ; hạn nộp chính thức là ngày 28/08/2026."
+   },
+   "canh_bao": [],
+   "cau_nguon_dung": true,
+   "giay": 3.212
+  },
+  {
+   "id": 26,
+   "dap_an": {
+    "cau_nguon": "Phòng Tài chính lập dự toán năm 2027, gửi trước ngày 04/09/2026.",
+    "don_vi": "Phòng Tài chính",
+    "han": "2026-09-04",
+    "hanh_dong": "lập",
+    "doi_tuong": "dự toán năm 2027",
+    "tu_khoa_doi_tuong": [
+     "dự toán"
+    ]
+   },
+   "doi_chung": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai_tho": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai_goc": "{\n  \"hanh_dong\": \"lập dự toán\",\n  \"doi_tuong\": \"năm 2027\",\n  \"don_vi\": \"Phòng Tài chính\",\n  \"han\": \"2026-09-04\",\n  \"cau_nguon\": \"Phòng Tài chính lập dự toán năm 2027, gửi trước ngày 04/09/2026. Họp ngân sách ngày 09/09/2026.\"\n}",
+   "ket_qua_hien_thi": {
+    "hanh_dong": "lập dự toán",
+    "doi_tuong": "năm 2027",
+    "don_vi": "Phòng Tài chính",
+    "han": null,
+    "cau_nguon": "Phòng Tài chính lập dự toán năm 2027, gửi trước ngày 04/09/2026. Họp ngân sách ngày 09/09/2026."
+   },
+   "canh_bao": [
+    "Cần đối chiếu đúng một câu giao việc, không dùng cả đoạn làm căn cứ hạn.",
+    "Hạn thiếu căn cứ hoàn thành hợp lệ trong câu nguồn nên đã để trống."
+   ],
+   "cau_nguon_dung": false,
+   "giay": 2.9
+  },
+  {
+   "id": 27,
+   "dap_an": {
+    "cau_nguon": "Phòng Nhân sự gửi danh sách ứng viên vòng một hạn cuối 11/09/2026.",
+    "don_vi": "Phòng Nhân sự",
+    "han": "2026-09-11",
+    "hanh_dong": "gửi",
+    "doi_tuong": "danh sách ứng viên",
+    "tu_khoa_doi_tuong": [
+     "danh sách",
+     "ứng viên"
+    ]
+   },
+   "doi_chung": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai_tho": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai_goc": "{\n  \"hanh_dong\": \"phỏng vấn diễn ra\",\n  \"doi_tuong\": \"ứng viên vòng một\",\n  \"don_vi\": \"Phòng Nhân sự\",\n  \"han\": \"2026-09-16\",\n  \"cau_nguon\": \"Phòng Nhân sự gửi danh sách ứng viên vòng một hạn cuối 11/09/2026. Phỏng vấn diễn ra ngày 16/09/2026.\"\n}",
+   "ket_qua_hien_thi": {
+    "hanh_dong": "phỏng vấn diễn ra",
+    "doi_tuong": "ứng viên vòng một",
+    "don_vi": "Phòng Nhân sự",
+    "han": null,
+    "cau_nguon": "Phòng Nhân sự gửi danh sách ứng viên vòng một hạn cuối 11/09/2026. Phỏng vấn diễn ra ngày 16/09/2026."
+   },
+   "canh_bao": [
+    "Cần đối chiếu đúng một câu giao việc, không dùng cả đoạn làm căn cứ hạn.",
+    "Hạn thiếu căn cứ hoàn thành hợp lệ trong câu nguồn nên đã để trống."
+   ],
+   "cau_nguon_dung": false,
+   "giay": 2.871
+  },
+  {
+   "id": 28,
+   "dap_an": {
+    "cau_nguon": "Đề nghị Phòng Kỹ thuật ưu tiên xử lý sự cố mạng tại tòa nhà B.",
+    "don_vi": "Phòng Kỹ thuật",
+    "han": null,
+    "hanh_dong": "xử lý",
+    "doi_tuong": "sự cố mạng",
+    "tu_khoa_doi_tuong": [
+     "sự cố mạng"
+    ]
+   },
+   "doi_chung": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai": {
+    "hanh_dong": true,
+    "doi_tuong": true,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": true
+   },
+   "ai_tho": {
+    "hanh_dong": true,
+    "doi_tuong": true,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": true
+   },
+   "ai_goc": "{\n  \"hanh_dong\": \"xử lý\",\n  \"doi_tuong\": \"sự cố mạng tại tòa nhà B\",\n  \"don_vi\": \"Phòng Kỹ thuật\",\n  \"han\": null,\n  \"cau_nguon\": \"Đề nghị Phòng Kỹ thuật ưu tiên xử lý sự cố mạng tại tòa nhà B.\"\n}",
+   "ket_qua_hien_thi": {
+    "hanh_dong": "xử lý",
+    "doi_tuong": "sự cố mạng tại tòa nhà B",
+    "don_vi": "Phòng Kỹ thuật",
+    "han": null,
+    "cau_nguon": "Đề nghị Phòng Kỹ thuật ưu tiên xử lý sự cố mạng tại tòa nhà B."
+   },
+   "canh_bao": [],
+   "cau_nguon_dung": true,
+   "giay": 2.008
+  },
+  {
+   "id": 29,
+   "dap_an": {
+    "cau_nguon": "Phòng Hành chính sắp xếp lưu trữ hồ sơ năm 2025, hoàn thành trước ngày 18/09/2026.",
+    "don_vi": "Phòng Hành chính",
+    "han": "2026-09-18",
+    "hanh_dong": "sắp xếp",
+    "doi_tuong": "lưu trữ hồ sơ",
+    "tu_khoa_doi_tuong": [
+     "lưu trữ",
+     "hồ sơ"
+    ]
+   },
+   "doi_chung": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai": {
+    "hanh_dong": true,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai_tho": {
+    "hanh_dong": true,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai_goc": "{\n  \"hanh_dong\": \"sắp xếp lưu trữ\",\n  \"doi_tuong\": \"hồ sơ năm 2025\",\n  \"don_vi\": \"Phòng Hành chính\",\n  \"han\": \"2026-09-18\",\n  \"cau_nguon\": \"Phòng Hành chính sắp xếp lưu trữ hồ sơ năm 2025, hoàn thành trước ngày 18/09/2026.\"\n}",
+   "ket_qua_hien_thi": {
+    "hanh_dong": "sắp xếp lưu trữ",
+    "doi_tuong": "hồ sơ năm 2025",
+    "don_vi": "Phòng Hành chính",
+    "han": "2026-09-18",
+    "cau_nguon": "Phòng Hành chính sắp xếp lưu trữ hồ sơ năm 2025, hoàn thành trước ngày 18/09/2026."
+   },
+   "canh_bao": [],
+   "cau_nguon_dung": true,
+   "giay": 2.632
+  },
+  {
+   "id": 30,
+   "dap_an": {
+    "cau_nguon": "Phòng Đào tạo gửi chứng chỉ cho học viên chậm nhất ngày 25/09/2026.",
+    "don_vi": "Phòng Đào tạo",
+    "han": "2026-09-25",
+    "hanh_dong": "gửi",
+    "doi_tuong": "chứng chỉ cho học viên",
+    "tu_khoa_doi_tuong": [
+     "chứng chỉ",
+     "học viên"
+    ]
+   },
+   "doi_chung": {
+    "hanh_dong": false,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": false,
+    "ca_bon": false
+   },
+   "ai": {
+    "hanh_dong": true,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai_tho": {
+    "hanh_dong": true,
+    "doi_tuong": false,
+    "don_vi": true,
+    "han": true,
+    "ca_bon": false
+   },
+   "ai_goc": "{\n  \"hanh_dong\": \"gửi\",\n  \"doi_tuong\": \"chứng chỉ\",\n  \"don_vi\": \"Phòng Đào tạo\",\n  \"han\": \"2026-09-25\",\n  \"cau_nguon\": \"Phòng Đào tạo gửi chứng chỉ cho học viên chậm nhất ngày 25/09/2026.\"\n}",
+   "ket_qua_hien_thi": {
+    "hanh_dong": "gửi",
+    "doi_tuong": "chứng chỉ",
+    "don_vi": "Phòng Đào tạo",
+    "han": "2026-09-25",
+    "cau_nguon": "Phòng Đào tạo gửi chứng chỉ cho học viên chậm nhất ngày 25/09/2026."
+   },
+   "canh_bao": [],
+   "cau_nguon_dung": true,
+   "giay": 2.307
+  }
+ ]
+}
