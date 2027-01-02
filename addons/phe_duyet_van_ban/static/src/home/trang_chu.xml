@@ -1,22 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
 <templates xml:space="preserve">
     <t t-name="phe_duyet_van_ban.TrangChu">
-        <div class="vb-dash o_action">
+        <div class="vb-dash o_action" t-att-aria-busy="this.state.dangTai ? 'true' : 'false'">
             <div class="vb-dash-inner">
                 <header class="vb-hero">
                     <div>
                         <small t-out="this.ngay"/>
-                        <h1><t t-out="this.chao"/>, <t t-out="this.state.data.ten"/></h1>
+                        <h1><t t-if="this.state.data"><t t-out="this.chao"/>, <t t-out="this.state.data.ten"/></t><t t-else="">Trang chủ phê duyệt</t></h1>
                         <p>Phê duyệt văn bản đến · mỗi vai trò thấy đúng việc của mình</p>
                     </div>
                     <img src="/phe_duyet_van_ban/static/description/icon.png" alt=""/>
                 </header>
 
-                <div t-if="!this.state.data.vai_tro.length" class="vb-panel vb-empty">
+                <section t-if="!this.state.data" class="vb-panel vb-home-state" aria-labelledby="vb-home-state-title">
+                    <h2 id="vb-home-state-title">Dữ liệu theo quyền của bạn</h2>
+                    <p t-if="this.state.dangTai" role="status" aria-live="polite">Đang tải dữ liệu trang chủ…</p>
+                    <p t-if="this.state.loiTai" role="alert" t-out="this.state.loiTai"/>
+                    <button t-if="this.state.loiTai || this.state.dangTai" type="button" class="vb-cta"
+                        t-on-click="this.taiDuLieu" t-att-disabled="this.state.dangTai">
+                        <t t-if="this.state.dangTai">Đang tải…</t><t t-else="">Thử tải lại</t>
+                    </button>
+                </section>
+
+                <div t-if="this.state.data &amp;&amp; !this.state.data.vai_tro.length" class="vb-panel vb-empty">
                     Tài khoản này chưa được gắn vai trò phê duyệt.
                 </div>
 
-                <section t-if="this.state.data.vai_tro.length" class="vb-panel vb-assistant" aria-labelledby="vb-assistant-title">
+                <section t-if="this.state.data &amp;&amp; this.state.data.vai_tro.length" class="vb-panel vb-assistant" aria-labelledby="vb-assistant-title">
                     <h2 id="vb-assistant-title">Trợ lý tiếng Việt</h2>
                     <p>Hỏi về chức năng, việc cần làm và cách sử dụng. Trợ lý chỉ đọc theo quyền của bạn, không tự duyệt hay giao việc.</p>
                     <form t-on-submit="this.hoiTroLy" class="vb-assistant-form">
@@ -47,7 +57,7 @@
                     <small>Không nhập mật khẩu hoặc thông tin bí mật vào câu hỏi. Bạn cũng có thể hỏi trong cuộc chat riêng với OdooBot; lịch sử chat cũ được giữ nguyên.</small>
                 </section>
 
-                <t t-foreach="this.state.data.vai_tro" t-as="v" t-key="v.ma">
+                <t t-foreach="this.state.data ? this.state.data.vai_tro : []" t-as="v" t-key="v.ma">
                     <section t-attf-class="vb-role vb-role-{{ v.ma }}">
                         <div class="vb-role-head">
                             <div>

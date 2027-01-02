@@ -1,5 +1,7 @@
 # Trả dữ liệu theo quyền, không nhờ AI viết lại — 02/01/2027
 
+> Bản tiếp nối `20.0.2.5.5` bổ sung [phục hồi khi tải dữ liệu trang chủ lỗi](khoi_phuc_trang_chu_2027-01-02.md), đồng thời ghi rõ hiện tượng tải tài nguyên gián đoạn vẫn còn mở. Báo cáo dưới đây giữ kết quả lịch sử của `20.0.2.5.4`.
+
 ## 1. Phạm vi và kết luận
 
 Bản ứng viên **`20.0.2.5.4`** tiếp nối [bản `20.0.2.5.3`](mau_tham_khao_tro_ly_2027-01-02.md). Với một số câu yêu cầu tóm tắt/tổng hợp/liệt kê công việc, nhiệm vụ, hồ sơ hoặc số liệu, trợ lý nay trả **số đếm và danh sách theo dõi có sẵn theo quyền**, không gọi mô hình viết lại.

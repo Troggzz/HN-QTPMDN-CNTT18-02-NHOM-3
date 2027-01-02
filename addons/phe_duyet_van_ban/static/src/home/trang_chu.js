@@ -13,10 +13,32 @@ export class VbTrangChu extends Component {
         const gio = new Date().getHours();
         this.chao = gio < 11 ? "Chào buổi sáng" : gio < 14 ? "Chào buổi trưa" : gio < 18 ? "Chào buổi chiều" : "Chào buổi tối";
         this.ngay = new Date().toLocaleDateString("vi-VN", { weekday: "long", day: "2-digit", month: "2-digit", year: "numeric" });
-        this.state = proxy({ data: null, cauHoi: "", dangGui: false, traLoi: null, loi: "" });
-        onWillStart(async () => {
-            this.state.data = await this.orm.call("phe_duyet.trang_chu", "lay_du_lieu", []);
+        this.state = proxy({ data: null, dangTai: false, loiTai: "", cauHoi: "", dangGui: false, traLoi: null, loi: "" });
+        onWillStart(() => {
+            // Render the loading state without waiting for the network. All RPC
+            // failures are handled inside taiDuLieu, including on first load.
+            this.taiDuLieu();
         });
+    }
+
+    async taiDuLieu() {
+        if (this.state.dangTai) {
+            return;
+        }
+        this.state.dangTai = true;
+        this.state.loiTai = "";
+        this.state.data = null;
+        try {
+            const data = await this.orm.call("phe_duyet.trang_chu", "lay_du_lieu", []);
+            if (!data || !Array.isArray(data.vai_tro)) {
+                throw new Error("Invalid home data");
+            }
+            this.state.data = data;
+        } catch {
+            this.state.loiTai = "Chưa tải được dữ liệu trang chủ. Bạn hãy kiểm tra kết nối hoặc quyền truy cập rồi thử lại.";
+        } finally {
+            this.state.dangTai = false;
+        }
     }
 
     async hoiTroLy(ev) {

@@ -1,0 +1,190 @@
+{
+  "generated_utc": "2027-01-02T06:08:33.021353+00:00",
+  "candidate_version": "20.0.2.5.5",
+  "base_commit": "79e02156e61bb239086836adefdde80ded7ffd22",
+  "scope": "Developer regression of recoverable home-data loading. Synthetic failures are explicitly marked. Not AI accuracy, independent acceptance, or a fix for every blank page/CSS transport failure.",
+  "production_changed": false,
+  "previous_local_commit_included": "79e02156e",
+  "runtime_source_verified": {
+    "generated_utc": "2027-01-02T06:04:49.211622+00:00",
+    "port": 8086,
+    "database": "test_dt17_assistant_language_20270101",
+    "source_matches": true,
+    "sha256": {
+      "__manifest__.py": "b5118c2104c5e4fe8a14a79c31a29335ac04d7b126b7c7ef63f4e78d8c9643ad",
+      "models/tro_ly.py": "b8ce0359748da6381fffe71400489a45875ff82ee228c385bfac127a8cbfddc4",
+      "models/trang_chu.py": "8d5ab6230fb093cc398e7acc224aefd4739872694d35bc578104160d7af584d1",
+      "static/src/home/trang_chu.js": "8c63e742e15f13e6d5cd26fd797463f5c9e45d2c5ed24ce1b05a38f6bfb34fab",
+      "static/src/home/trang_chu.xml": "11b6946659a55199a933ec1f769567abd1a83e4fcf10390949bec075f811e341",
+      "static/src/css/phe_duyet.css": "64570b0a124ef92d3a8df60af5309ad29c1e5b4260756b48ee4d9eef25bfc8b2"
+    }
+  },
+  "new_test_sha256": "320291a43030fbe7a333aae1a4dc5517bd87cf777bbe1ade43c36afe954ef3f2",
+  "before": {
+    "ordinary_browser_loads": {
+      "passed": 8,
+      "attempts": 8
+    },
+    "synthetic_home_network_failure": {
+      "home_rendered": false,
+      "retry_available": false
+    },
+    "javascript_new_tests": {
+      "tests": 7,
+      "failed": 7
+    },
+    "browser_recovery_suite": {
+      "passed": false,
+      "failed_at": "initial pending RPC must render loading state"
+    }
+  },
+  "odoo": {
+    "database": "test_dt17_assistant_home_green_20270102_055900",
+    "tests": 92,
+    "failed": 0,
+    "errors": 0,
+    "breakdown": {
+      "existing_module": 47,
+      "assistant": 43,
+      "platform": 2
+    }
+  },
+  "http": {
+    "database": "test_dt17_assistant_home_green_20270102_055900",
+    "checks": 14,
+    "passed": 14
+  },
+  "javascript": {
+    "tests": 20,
+    "passed": 20,
+    "new_home_tests": 7
+  },
+  "evaluation_cli": {
+    "tests": 4,
+    "passed": 4
+  },
+  "browser_recovery": {
+    "generated_utc": "2027-01-02T06:02:02.035786+00:00",
+    "passed": true,
+    "checks": [
+      "synthetic slow initial request: loading state renders before RPC, no role data or assistant",
+      "synthetic initial network failure: inline error and manual retry, no automatic retry",
+      "failure panel: actual stylesheet gives retry button its own purple color",
+      "390px viewport: failure message fits the panel and retry stays visible",
+      "synthetic slow retry: disabled retry button and duplicate-event guard prevent parallel requests",
+      "real authorized home request after manual retry restores assistant and role data",
+      "synthetic invalid: safe inline failure, no assistant and no internal error details",
+      "invalid: explicit retry recovers with real authorized data",
+      "synthetic denied: safe inline failure, no assistant and no internal error details",
+      "denied: explicit retry recovers with real authorized data",
+      "startup failure/recovery cases: no uncaught browser/Owl error",
+      "vanthu: real load 1, actual CSS and assistant render",
+      "vanthu: real load 2, actual CSS and assistant render",
+      "nguoiduyet: real load 1, actual CSS and assistant render",
+      "nguoiduyet: real load 2, actual CSS and assistant render",
+      "truongkehoach: real load 1, actual CSS and assistant render",
+      "truongkehoach: real load 2, actual CSS and assistant render",
+      "nhansu: real load 1, actual CSS and assistant render",
+      "nhansu: real load 2, actual CSS and assistant render",
+      "real roleless account: distinct no-role message, no assistant and no network-failure label"
+    ]
+  },
+  "browser_assistant": {
+    "generated_utc": "2027-01-02T06:03:51.701002+00:00",
+    "checks": [
+      "vanthu: actual stylesheet applied, assistant form flex and exact purple button color",
+      "vanthu: live role guidance, input binding, tour disabled",
+      "vanthu: fixed non-AI template, no invented result/task: [kết quả thực tế]",
+      "vanthu: fixed non-AI template, no invented result/task: 3. Chọn thứ tự xử lý",
+      "vanthu: non-AI snapshot matches authorized home counts/list, filters explicitly not applied: Tóm tắt công việc của tôi.",
+      "vanthu: non-AI snapshot matches authorized home counts/list, filters explicitly not applied: Liệt kê nhiệm vụ tuần trước của tôi.",
+      "vanthu: pending input/button lock and explicitly mocked fallback display",
+      "vanthu: explicitly simulated network error unlocks form",
+      "vanthu: real model request rendered as ai_cuc_bo",
+      "vanthu: no uncaught browser/Owl errors",
+      "nguoiduyet: actual stylesheet applied, assistant form flex and exact purple button color",
+      "nguoiduyet: live role guidance, input binding, tour disabled",
+      "nguoiduyet: fixed non-AI template, no invented result/task: [kết quả thực tế]",
+      "nguoiduyet: fixed non-AI template, no invented result/task: 3. Chọn thứ tự xử lý",
+      "nguoiduyet: non-AI snapshot matches authorized home counts/list, filters explicitly not applied: Tóm tắt công việc của tôi.",
+      "nguoiduyet: non-AI snapshot matches authorized home counts/list, filters explicitly not applied: Liệt kê nhiệm vụ tuần trước của tôi.",
+      "nguoiduyet: real model request rendered as ai_cuc_bo",
+      "nguoiduyet: no uncaught browser/Owl errors",
+      "truongkehoach: actual stylesheet applied, assistant form flex and exact purple button color",
+      "truongkehoach: live role guidance, input binding, tour disabled",
+      "truongkehoach: fixed non-AI template, no invented result/task: [kết quả thực tế]",
+      "truongkehoach: fixed non-AI template, no invented result/task: 3. Chọn thứ tự xử lý",
+      "truongkehoach: non-AI snapshot matches authorized home counts/list, filters explicitly not applied: Tóm tắt công việc của tôi.",
+      "truongkehoach: non-AI snapshot matches authorized home counts/list, filters explicitly not applied: Liệt kê nhiệm vụ tuần trước của tôi.",
+      "truongkehoach: real model request rendered as ai_cuc_bo",
+      "truongkehoach: no uncaught browser/Owl errors",
+      "nhansu: actual stylesheet applied, assistant form flex and exact purple button color",
+      "nhansu: live role guidance, input binding, tour disabled",
+      "nhansu: fixed non-AI template, no invented result/task: [kết quả thực tế]",
+      "nhansu: fixed non-AI template, no invented result/task: 3. Chọn thứ tự xử lý",
+      "nhansu: non-AI snapshot matches authorized home counts/list, filters explicitly not applied: Tóm tắt công việc của tôi.",
+      "nhansu: non-AI snapshot matches authorized home counts/list, filters explicitly not applied: Liệt kê nhiệm vụ tuần trước của tôi.",
+      "nhansu: real model request rendered as ai_cuc_bo",
+      "nhansu: no uncaught browser/Owl errors"
+    ],
+    "model_smoke_modes_only": [
+      {
+        "login": "vanthu",
+        "che_do": "ai_cuc_bo"
+      },
+      {
+        "login": "nguoiduyet",
+        "che_do": "ai_cuc_bo"
+      },
+      {
+        "login": "truongkehoach",
+        "che_do": "ai_cuc_bo"
+      },
+      {
+        "login": "nhansu",
+        "che_do": "ai_cuc_bo"
+      }
+    ]
+  },
+  "browser_chat": {
+    "generated_utc": "2027-01-02T06:06:47.395852+00:00",
+    "checks": [
+      "private: browser message sent; expected bot reply count",
+      "private: start the tour does not restart emoji tour",
+      "private: real fixed template reply explicitly labeled non-AI and not saved/sent",
+      "private: source snapshot labeled non-AI and matches authorized counts",
+      "group: browser message sent; expected bot reply count",
+      "human: browser message sent; expected bot reply count",
+      "no uncaught browser/Owl errors in three chat types",
+      "outsider: HTTP AccessError",
+      "outsider: source summary HTTP AccessError"
+    ]
+  },
+  "intermittent_loading_not_resolved": {
+    "first_chat_run": "Private-chat workflow completed, then group-chat composer timed out at 30 seconds. No complete passing report from that attempt.",
+    "server_observation": "The failed navigation logged CSS HTTP 206 responses; request Range and response Content-Range were not captured then. Not sufficient to identify a cause.",
+    "subsequent_full_chat_rerun": "9 checkpoints passed; instrumented asset responses were HTTP 200. There were 2 aborted websocket-worker requests while navigating, not a zero-network-failures claim.",
+    "rerun_asset_statuses": [
+      200
+    ],
+    "rerun_aborted_requests": 2,
+    "claim": "Only recovery from a failed home-data RPC is fixed and regression-tested; intermittent asset/bootstrap loading is still open."
+  },
+  "quality_scores": null,
+  "expert_review": null,
+  "not_changed": [
+    "production 8069",
+    "old demo 8085",
+    "assistant model/prompt/routing",
+    "backend authorization and business mutations",
+    "AI extraction"
+  ],
+  "limits": [
+    "No automatic retries or automatic page reloads; the user explicitly retries after an error.",
+    "No new timeout: an RPC which never settles remains in loading state until the existing transport handles it.",
+    "Top-level data/role-array guard only; not full validation of every nested role field.",
+    "Cannot recover before the application JavaScript has loaded; no proof that earlier random blank/CSS cases share the reproduced RPC cause.",
+    "Passing smoke calls do not measure correctness or fix historical general AI content issues."
+  ],
+  "privacy": "Allowlisted metadata/check names/hashes only. No record snapshots, generated answers, credentials, session tokens or raw logs included."
+}

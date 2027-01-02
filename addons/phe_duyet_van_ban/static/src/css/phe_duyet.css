@@ -67,6 +67,8 @@
 @keyframes vb-vao{from{opacity:0;transform:translateY(12px)}}
 .o_form_view .pd-title h1{font-size:1.7rem;color:#1f2a5c}
 .vb-assistant { --vb-r: #4338ca; margin-bottom: 24px; }
+.vb-home-state { --vb-r: #4338ca; }
+.vb-home-state button:disabled { opacity: .55; cursor: wait; }
 .vb-assistant h2 { font-size: 1.2rem; margin-bottom: 8px; }
 .vb-assistant-form { display: flex; flex-direction: column; gap: 8px; margin: 16px 0; }
 .vb-assistant-form textarea { width: 100%; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px; resize: vertical; }
