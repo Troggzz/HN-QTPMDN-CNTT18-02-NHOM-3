@@ -1,6 +1,6 @@
 {
     "name": "Phê duyệt văn bản đến",
-    "version": "20.0.2.5.1",
+    "version": "20.0.2.5.2",
     "summary": "Đề tài 17: AI trích việc, phê duyệt và giao đúng một nhiệm vụ",
     "author": "Nhóm 3 - CNTT18-02",
     "license": "LGPL-3",

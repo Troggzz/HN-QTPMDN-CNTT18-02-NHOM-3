@@ -1,5 +1,7 @@
 # Trợ lý tiếng Việt và OdooBot — ngày 01/01/2027
 
+> Bàn giao này là lịch sử bản `20.0.2.5.1` (đã commit/push trong `cbde900a1`). Đợt tiếp theo ngày **02/01/2027**, bản `20.0.2.5.2`, có [báo cáo kiểm thử và chất lượng riêng](chat_luong_tro_ly_2027-01-02.md). Chất lượng nội dung AI vẫn chưa đạt nghiệm thu; không dùng các số kiểm thử chức năng dưới đây làm điểm chất lượng AI.
+
 ## 1. Phạm vi đã viết
 
 Ứng viên `20.0.2.5.1`, chưa nâng cấp ứng dụng chính cổng 8069.
