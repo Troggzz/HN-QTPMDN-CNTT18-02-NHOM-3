@@ -1,5 +1,7 @@
 # Sửa lỗi mẫu tổng kết và chuẩn bị đầu ca — 02/01/2027
 
+> Báo cáo lịch sử của `20.0.2.5.3`. Xem [đợt bổ sung trả dữ liệu theo quyền `20.0.2.5.4`](du_lieu_tro_ly_2027-01-02.md), gồm cả giới hạn và hiện tượng tải giao diện gián đoạn được phát hiện ở vòng sau.
+
 ## Kết luận
 
 Bản ứng viên **`20.0.2.5.3`** tiếp nối [đợt đánh giá `20.0.2.5.2`](chat_luong_tro_ly_2027-01-02.md). Hai nhóm yêu cầu đã biết dễ bị bịa thông tin nay có **mẫu tham khảo cố định**, tách riêng khỏi câu trả lời AI. Thêm chặn một số câu giả diễn thao tác. **Không coi đây là cải thiện độ chính xác tổng quát của mô hình; chất lượng AI vẫn chưa được nghiệm thu.**

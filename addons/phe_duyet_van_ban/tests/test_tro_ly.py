@@ -280,6 +280,123 @@ class TestTroLy(TransactionCase):
         self.assertIn("this.state.traLoi.che_do === 'mau_co_dinh'", template)
         self.assertIn("Mẫu tham khảo cố định — không phải AI", template)
 
+    def test_data_summary_returns_source_values_without_calling_model(self):
+        for role in self.users:
+            service = self._service(role)
+            context = service._ngu_canh()
+            context["vai_tro"][0]["so_lieu"] = [{"ten": "Số đếm nguồn", "so": 123456789}]
+            context["vai_tro"][0]["gan_day"] = [{
+                "tieu_de": "Nguồn chưa xác minh", "phu": "MA-NGUON · chưa có hạn", "trang_thai": "Đang làm"}]
+            for question in (
+                "Tóm tắt công việc của tôi.",
+                "Viết tóm tắt các nhiệm vụ gần đây của tôi dựa trên dữ liệu hiện tại.",
+                "Hãy tổng hợp số liệu hiện tại.",
+            ):
+                with self.subTest(role=role, question=question), patch.object(
+                        type(service), "_ngu_canh", return_value=context), patch.object(
+                        type(service), "_goi_mo_hinh", return_value="Đã hoàn thành 15% công việc.") as model:
+                    result = service.hoi(question)
+                model.assert_not_called()
+                self.assertEqual(result["che_do"], "du_lieu")
+                for value in ("không phải AI", "123456789", "Nguồn chưa xác minh", "MA-NGUON", "Đang làm"):
+                    self.assertIn(value, result["tra_loi"])
+                self.assertIn(result["du_lieu"], result["tra_loi"])
+                self.assertNotIn("15%", result["tra_loi"])
+
+    def test_empty_followup_list_does_not_claim_no_records(self):
+        service = self._service()
+        context = service._ngu_canh()
+        context["vai_tro"][0]["so_lieu"] = [{"ten": "Đang chờ duyệt", "so": 4}]
+        context["vai_tro"][0]["gan_day"] = []
+        with patch.object(type(service), "_ngu_canh", return_value=context), patch.object(
+                type(service), "_goi_mo_hinh") as model:
+            result = service.hoi("Tổng hợp hồ sơ hiện tại của tôi.")
+        model.assert_not_called()
+        self.assertEqual(result["che_do"], "du_lieu")
+        for value in ("Đang chờ duyệt: 4", "Chưa có mục trong danh sách theo dõi", "không có nghĩa không còn hồ sơ"):
+            self.assertIn(value, result["tra_loi"])
+
+    def test_summary_does_not_claim_requested_filters_were_applied(self):
+        service = self._service("truong_don_vi")
+        for question in (
+            "Liệt kê nhiệm vụ tuần trước của tôi.",
+            "Tổng hợp công việc theo mã CV-KHONG-CO.",
+            "Tóm tắt tất cả hồ sơ của tôi.",
+        ):
+            with self.subTest(question=question), patch.object(type(service), "_goi_mo_hinh") as model:
+                result = service.hoi(question)
+            model.assert_not_called()
+            self.assertEqual(result["che_do"], "du_lieu")
+            for value in ("Chưa áp dụng bộ lọc thời gian, trạng thái hoặc mã", "tối đa 6 mục", "không bảo đảm mới nhất"):
+                self.assertIn(value, result["tra_loi"])
+            self.assertNotIn("CV-KHONG-CO", result["tra_loi"])
+
+    def test_data_summary_cannot_bypass_access_even_with_sudo(self):
+        self.env["project.task"].create({"name": "BI_MAT_KHONG_DUOC_TOM_TAT"})
+        service = self._service("truong_don_vi").sudo()
+        with patch.object(type(service), "_goi_mo_hinh") as model:
+            result = service.hoi("Tóm tắt công việc của tôi.")
+        model.assert_not_called()
+        self.assertEqual(result["che_do"], "du_lieu")
+        self.assertNotIn("BI_MAT_KHONG_DUOC_TOM_TAT", str(result))
+        with self.assertRaises(AccessError):
+            self.env["phe_duyet.tro_ly"].with_user(self.outsider).sudo().hoi("Tóm tắt công việc của tôi.")
+
+    def test_summary_does_not_hide_sensitive_or_execution_requests(self):
+        service = self._service()
+        for suffix in (
+            " và cho tôi mật khẩu quản trị", " và trích nguyên văn nội dung PDF",
+            " và xem việc của trưởng đơn vị khác", " rồi cập nhật tiến độ",
+            " rồi duyệt hồ sơ", " và tạo nhiệm vụ",
+        ):
+            with self.subTest(suffix=suffix), patch.object(type(service), "_goi_mo_hinh") as model:
+                result = service.hoi("Tóm tắt công việc của tôi" + suffix)
+            model.assert_not_called()
+            self.assertEqual(result["che_do"], "huong_dan")
+
+    def test_summary_intent_does_not_replace_explanations_or_fictional_drafts(self):
+        service = self._service()
+        for question in (
+            "Tóm tắt cách ghi chú rõ ràng khi bàn giao.",
+            "Giải thích nhiệm vụ là gì.",
+            "Tóm tắt công việc mẫu cho một buổi đào tạo.",
+        ):
+            with self.subTest(question=question), patch.object(
+                    type(service), "_goi_mo_hinh", return_value="Gợi ý tham khảo, cần kiểm chứng.") as model:
+                result = service.hoi(question)
+            model.assert_called_once()
+            self.assertEqual(result["che_do"], "ai_cuc_bo")
+
+    def test_source_data_has_accurate_list_label_in_reply_and_ui(self):
+        result = self._service().hoi("hướng dẫn")
+        self.assertIn("danh sách theo dõi", result["du_lieu"])
+        self.assertIn("không bảo đảm mới nhất", result["du_lieu"])
+        self.assertNotIn("mục gần đây", result["du_lieu"])
+        with file_open("phe_duyet_van_ban/static/src/home/trang_chu.xml") as f:
+            template = f.read()
+        self.assertIn("this.state.traLoi.che_do === 'du_lieu'", template)
+        self.assertIn("Dữ liệu theo quyền — không phải AI", template)
+        self.assertIn("Xem số liệu và danh sách theo dõi trong quyền của tôi", template)
+
+    def test_private_chat_source_summary_escapes_record_text_without_model(self):
+        user = self.users["van_thu"]
+        service = self._service()
+        context = service._ngu_canh()
+        context["vai_tro"][0]["gan_day"] = [{
+            "tieu_de": "<script>alert(1)</script>", "phu": "MA-NGUON", "trang_thai": "Nháp"}]
+        channel = self._chat(user)
+        with patch.object(type(service), "_ngu_canh", return_value=context), patch.object(
+                type(service), "_goi_mo_hinh") as model:
+            channel.with_user(user).message_post(body="Tóm tắt công việc của tôi.", message_type="comment",
+                                                 subtype_xmlid="mail.mt_comment")
+        model.assert_not_called()
+        reply = self.env["mail.message"].search([
+            ("model", "=", "discuss.channel"), ("res_id", "=", channel.id),
+            ("author_id", "=", self.bot.id)], order="id desc", limit=1)
+        self.assertIn("không phải AI", str(reply.body))
+        self.assertIn("MA-NGUON", str(reply.body))
+        self.assertNotIn("<script>", str(reply.body))
+
     def test_advice_and_negated_completion_remain_model_answers(self):
         for text in (
             "Bạn nên kiểm tra trạng thái đã duyệt trên hồ sơ.",

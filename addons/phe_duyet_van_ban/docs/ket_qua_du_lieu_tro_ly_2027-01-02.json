@@ -1,0 +1,147 @@
+{
+  "generated_utc": "2027-01-02T05:37:58.352637+00:00",
+  "candidate_version": "20.0.2.5.4",
+  "base_commit": "141b5286ccbd9650fcaaf93868103e517d88acaa",
+  "scope": "Developer regression: source-backed snapshots, truthful follow-up labels, no model call for recognized summaries. Not independent AI acceptance.",
+  "production_changed": false,
+  "new_mode": "du_lieu",
+  "source_sha256": {
+    "models/tro_ly.py": "b8ce0359748da6381fffe71400489a45875ff82ee228c385bfac127a8cbfddc4",
+    "models/tro_ly_mail.py": "d47f5d129b4cd3b84229d1f9238327c38104cfb2a9fd6b540b540a09953d4720",
+    "static/src/home/trang_chu.js": "d10a63a8c7c3c9c0a38d3953e8b64bd6d6307d1ccd967eea813f1b84475235ac",
+    "static/src/home/trang_chu.xml": "8bb2e643fd24a0d4f568936b1b68c442c620c8942aae5a897b5f4ace239d45b8",
+    "static/src/css/phe_duyet.css": "bb4e567a0f952ab907e4c861a53f6880ef526513d9d111a8e2f373696ad43391"
+  },
+  "runtime_source_verified": {
+    "models/tro_ly.py": "b8ce0359748da6381fffe71400489a45875ff82ee228c385bfac127a8cbfddc4",
+    "static/src/home/trang_chu.xml": "8bb2e643fd24a0d4f568936b1b68c442c620c8942aae5a897b5f4ace239d45b8"
+  },
+  "red": {
+    "database": "test_dt17_assistant_source_red_20270102_052121",
+    "tests": 43,
+    "failed": 7,
+    "errors": 0
+  },
+  "green": {
+    "database": "test_dt17_assistant_source_green_20270102_052252",
+    "tests": 92,
+    "failed": 0,
+    "errors": 0,
+    "breakdown": {
+      "existing_module": 47,
+      "assistant": 43,
+      "platform": 2
+    }
+  },
+  "http": {
+    "database": "test_dt17_assistant_source_green_20270102_052252",
+    "passed": true,
+    "checks": 14
+  },
+  "javascript": {
+    "tests": 13,
+    "failed": 0
+  },
+  "evaluation_cli": {
+    "tests": 4,
+    "failed": 0
+  },
+  "browser": {
+    "generated_utc": "2027-01-02T05:36:07.160720+00:00",
+    "database": "test_dt17_assistant_language_20270101",
+    "checks": [
+      "vanthu: actual stylesheet applied, assistant form flex and exact purple button color",
+      "vanthu: live role guidance, input binding, tour disabled",
+      "vanthu: fixed non-AI template, no invented result/task: [kết quả thực tế]",
+      "vanthu: fixed non-AI template, no invented result/task: 3. Chọn thứ tự xử lý",
+      "vanthu: non-AI snapshot matches authorized home counts/list, filters explicitly not applied: Tóm tắt công việc của tôi.",
+      "vanthu: non-AI snapshot matches authorized home counts/list, filters explicitly not applied: Liệt kê nhiệm vụ tuần trước của tôi.",
+      "vanthu: pending input/button lock and explicitly mocked fallback display",
+      "vanthu: explicitly simulated network error unlocks form",
+      "vanthu: real model request rendered as ai_cuc_bo",
+      "vanthu: no uncaught browser/Owl errors",
+      "nguoiduyet: actual stylesheet applied, assistant form flex and exact purple button color",
+      "nguoiduyet: live role guidance, input binding, tour disabled",
+      "nguoiduyet: fixed non-AI template, no invented result/task: [kết quả thực tế]",
+      "nguoiduyet: fixed non-AI template, no invented result/task: 3. Chọn thứ tự xử lý",
+      "nguoiduyet: non-AI snapshot matches authorized home counts/list, filters explicitly not applied: Tóm tắt công việc của tôi.",
+      "nguoiduyet: non-AI snapshot matches authorized home counts/list, filters explicitly not applied: Liệt kê nhiệm vụ tuần trước của tôi.",
+      "nguoiduyet: real model request rendered as ai_cuc_bo",
+      "nguoiduyet: no uncaught browser/Owl errors",
+      "truongkehoach: actual stylesheet applied, assistant form flex and exact purple button color",
+      "truongkehoach: live role guidance, input binding, tour disabled",
+      "truongkehoach: fixed non-AI template, no invented result/task: [kết quả thực tế]",
+      "truongkehoach: fixed non-AI template, no invented result/task: 3. Chọn thứ tự xử lý",
+      "truongkehoach: non-AI snapshot matches authorized home counts/list, filters explicitly not applied: Tóm tắt công việc của tôi.",
+      "truongkehoach: non-AI snapshot matches authorized home counts/list, filters explicitly not applied: Liệt kê nhiệm vụ tuần trước của tôi.",
+      "truongkehoach: real model request rendered as ai_cuc_bo",
+      "truongkehoach: no uncaught browser/Owl errors",
+      "nhansu: actual stylesheet applied, assistant form flex and exact purple button color",
+      "nhansu: live role guidance, input binding, tour disabled",
+      "nhansu: fixed non-AI template, no invented result/task: [kết quả thực tế]",
+      "nhansu: fixed non-AI template, no invented result/task: 3. Chọn thứ tự xử lý",
+      "nhansu: non-AI snapshot matches authorized home counts/list, filters explicitly not applied: Tóm tắt công việc của tôi.",
+      "nhansu: non-AI snapshot matches authorized home counts/list, filters explicitly not applied: Liệt kê nhiệm vụ tuần trước của tôi.",
+      "nhansu: real model request rendered as ai_cuc_bo",
+      "nhansu: no uncaught browser/Owl errors"
+    ],
+    "model_smoke_modes_only": [
+      {
+        "login": "vanthu",
+        "mode": "ai_cuc_bo"
+      },
+      {
+        "login": "nguoiduyet",
+        "mode": "ai_cuc_bo"
+      },
+      {
+        "login": "truongkehoach",
+        "mode": "ai_cuc_bo"
+      },
+      {
+        "login": "nhansu",
+        "mode": "ai_cuc_bo"
+      }
+    ]
+  },
+  "chat": {
+    "generated_utc": "2027-01-02T05:27:57.378321+00:00",
+    "database": "test_dt17_assistant_language_20270101",
+    "checks": [
+      "private: browser message sent; expected bot reply count",
+      "private: start the tour does not restart emoji tour",
+      "private: real fixed template reply explicitly labeled non-AI and not saved/sent",
+      "private: source snapshot labeled non-AI and matches authorized counts",
+      "group: browser message sent; expected bot reply count",
+      "human: browser message sent; expected bot reply count",
+      "no uncaught browser/Owl errors in three chat types",
+      "outsider: HTTP AccessError",
+      "outsider: source summary HTTP AccessError"
+    ]
+  },
+  "quality_scores": null,
+  "expert_review": null,
+  "limitations": [
+    "No new held-out evaluation. New tests are developer-authored regressions, not independent expert acceptance.",
+    "Source mode and fixed templates are not AI generation and must not count toward model accuracy.",
+    "Recognized summary shows unfiltered current role counts and at most six follow-up items per role; not necessarily newest or complete.",
+    "Keyword routing has limited language coverage. Other questions may still reach model or maintained guidance.",
+    "Empty follow-up list does not imply no authorized records. No record-level or temporal filter is implemented by this branch.",
+    "Snapshot faithfully copies authorized source fields; it does not verify underlying documents or factual correctness of their contents.",
+    "First browser content checks passed30 but screenshots showed missing CSS. Stricter stylesheet check then failed; one diagnostic page stayed blank. Diagnostic rerun loaded CSS200 without network/console failures; final strict full run passed34. Root cause of intermittent loading remains unproven.",
+    "Production8069 and old demo8085 unchanged; extraction AI unchanged. General model-quality issues remain open."
+  ],
+  "local_artifacts_sha256": {
+    "source-red-20270102.log": "ac20ef08647ef504e6c8fa85fd2522038cc3cb5f692f5aef0f4d8e9e620785e9",
+    "source-green-20270102.log": "b71ed66ce7cac44337efb177d5b38cf50f2d7419add1c86ef9315b2c57a36abb",
+    "source-http-20270102.json": "660c3bae7c4175c0f3a8936cffd19f24d7f091b354798bc6e3258293be85a708",
+    "source-js-green-20270102.log": "b86fe385e67327e820f6d3a2686587cdc6e51a07328ab186404ca63b83b9fa59",
+    "source-cli-green-20270102.log": "5bb1c3add53871f0a597839ba8d4845957aed86e53c14b293abed191dc9e8202",
+    "browser-source.json": "8c49788a1239d9a0694749fb1ebee2a85150c7e9e145d3b49ce186854f95105d",
+    "browser-source-chat.json": "fe05ff3189eab56a128a5eee94d9125fc09ddee7ef1a2e4b14694fe209a1fa52",
+    "source-summary.png": "5f6ac2a0c8d56528209ac56e5f0a6e65d62e19385c36104fde798587c45fa7be",
+    "browser-source-before-css-check.json": "4d016f0c502aed55d0b75948bb87d39cd976b8e754fbc8974b684aabfe33eeb8",
+    "source-summary-before-css-check.png": "4d442caebcbf11705ffe8f8871c3c1b47ed6d7e2f0485044267eb3b6a13fc9f9",
+    "source-css-diagnostic.json": "5a13f688aa21c53fe9d7d6ac833cd548832c589c0530fabc0db26693c8f2e3fe"
+  }
+}

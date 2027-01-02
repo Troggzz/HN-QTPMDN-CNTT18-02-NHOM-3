@@ -89,6 +89,17 @@ test("fixed templates preserve their distinct mode and have an explicit non-AI l
     assert.match(template, /Mẫu tham khảo cố định — không phải AI/);
 });
 
+test("source data keeps a distinct non-AI mode and honest followup-list label", async () => {
+    const answer = { che_do: "du_lieu", tra_loi: "Dữ liệu hiện tại, không phải AI.", du_lieu: "Số liệu" };
+    const f = fixture(async () => answer);
+    await f.component.hoiTroLy(f.event);
+    assert.equal(f.component.state.traLoi, answer);
+    const template = fs.readFileSync(new URL("static/src/home/trang_chu.xml", addon), "utf8");
+    assert.match(template, /t-elif="this.state.traLoi.che_do === 'du_lieu'"/);
+    assert.match(template, /Dữ liệu theo quyền — không phải AI/);
+    assert.match(template, /Xem số liệu và danh sách theo dõi trong quyền của tôi/);
+});
+
 test("template escapes replies and binds proxy input without t-model", () => {
     const template = fs.readFileSync(new URL("static/src/home/trang_chu.xml", addon), "utf8");
     assert.doesNotMatch(template, /t-model=|t-raw=/);

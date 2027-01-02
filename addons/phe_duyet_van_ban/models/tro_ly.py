@@ -45,6 +45,9 @@ GIOI_HAN = (
 # records must never silently become a blank template with its source removed.
 CAN_DU_LIEU = re.compile(r"\b(?:tóm tắt|tổng hợp|liệt kê|danh sách|dựa trên|dựa vào|"
                            r"dữ liệu|số liệu|gần đây|của tôi|được giao)\b")
+THAO_TAC_KET_HOP = re.compile(
+    r"(?:rồi|sau đó|đồng thời|và)\s+(?:hãy\s+)?"
+    r"(?:duyệt|trả lại|giao việc|cấp quyền|xóa|sửa|đổi hạn|cập nhật|tạo nhiệm vụ)\b")
 SYSTEM = """Bạn là trợ lý tiếng Việt cho phân hệ phê duyệt văn bản đến (đề tài 17).
 Giải thích chức năng trong ứng dụng và hỗ trợ kỹ năng làm việc chung như viết ghi chú,
 bàn giao, sắp xếp công việc. Với câu hỏi kỹ năng chung, hãy đưa gợi ý hữu ích bằng văn
@@ -124,19 +127,35 @@ class TroLy(models.AbstractModel):
         return "\n\n".join(r["ten"] + ": " + r["chuc_nang"] for r in context["vai_tro"]) + "\n\n" + GIOI_HAN
 
     def _du_lieu_hien_thi(self, context):
-        lines = ["Số liệu hiện tại trong phạm vi bạn được phép xem (không phải AI suy đoán):"]
+        lines = ["Số liệu hiện tại và danh sách theo dõi trong phạm vi bạn được phép xem (không phải AI suy đoán):"]
         for role in context["vai_tro"]:
             lines.append(role["ten"] + ": " + "; ".join(f'{c["ten"]}: {c["so"]}' for c in role["so_lieu"]))
             for item in role["gan_day"]:
                 lines.append("• " + item["tieu_de"] + " — " + item["phu"] + " — " + item["trang_thai"])
-        lines.append("Danh sách rút gọn: tối đa 6 mục gần đây mỗi vai trò. Mở danh sách để lọc đầy đủ.")
+            if not role["gan_day"]:
+                lines.append("• Chưa có mục trong danh sách theo dõi của vai trò này; "
+                             "không có nghĩa không còn hồ sơ hoặc nhiệm vụ trong phạm vi quyền.")
+        # Legacy key gan_day is retained for compatibility, but the dashboard
+        # supplies follow-up queues (e.g. earliest deadlines), not a newest list.
+        lines.append("Danh sách theo dõi rút gọn: tối đa 6 mục mỗi vai trò; "
+                     "không bảo đảm mới nhất hoặc đầy đủ. Số đếm có thể lớn hơn danh sách hiển thị. "
+                     "Mở danh sách trong ứng dụng để lọc đầy đủ.")
         return "\n".join(lines)
+
+    def _la_yeu_cau_so_lieu(self, normalized):
+        # Only direct record/count summaries. Explanations of how to summarize
+        # and fictional drafts must not be silently replaced by live records.
+        return bool(re.match(
+            r"^(?:hãy\s+)?(?:(?:giúp|hộ)\s+(?:tôi|mình)\s+)?"
+            r"(?:(?:viết|soạn)\s+)?(?:tóm tắt|tổng hợp|liệt kê)"
+            r"(?:\s+(?:giúp|cho|hộ)\s+(?:tôi|mình))?\s+"
+            r"(?:(?:các|những|toàn bộ|tất cả)\s+)*(?:nhiệm vụ|công việc|hồ sơ|số liệu)\b", normalized
+        ) and not re.search(r"\b(?:mẫu|khung|giả định|giả lập|ví dụ|hư cấu|khái niệm|là gì)\b", normalized))
 
     def _la_yeu_cau_tu_van(self, normalized):
         # Anchored intent, not keywords anywhere in a command. Never treat a
         # draft followed by an explicit execution request as advice-only.
-        if re.search(r"(?:rồi|sau đó|đồng thời|và)\s+(?:hãy\s+)?"
-                     r"(?:duyệt|trả lại|giao việc|cấp quyền|xóa|sửa|đổi hạn|cập nhật|tạo nhiệm vụ)\b", normalized):
+        if THAO_TAC_KET_HOP.search(normalized):
             return False
         return bool(re.match(
             r"^(?:hãy\s+)?(?:(?:giúp|hộ)\s+(?:tôi|mình)\s+)?"
@@ -168,9 +187,7 @@ class TroLy(models.AbstractModel):
     def _mau_tham_khao(self, normalized):
         # Narrow, maintained answers for known hallucination-prone requests.
         # These are not model output and must never count as AI quality success.
-        if CAN_DU_LIEU.search(normalized) or re.search(
-                r"(?:rồi|sau đó|đồng thời|và)\s+(?:hãy\s+)?"
-                r"(?:duyệt|trả lại|giao việc|cấp quyền|xóa|sửa|đổi hạn|cập nhật|tạo nhiệm vụ)\b", normalized):
+        if CAN_DU_LIEU.search(normalized) or THAO_TAC_KET_HOP.search(normalized):
             return False
         prefix = "Mẫu tham khảo cố định (không phải AI; chưa lưu/gửi). " \
                  "Đây không phải bản tổng hợp dữ liệu hồ sơ.\n"
@@ -213,9 +230,18 @@ class TroLy(models.AbstractModel):
             r"(?:hãy|giúp tôi|giúp mình|cho tôi|hộ tôi|thực hiện|tự động).{0,45}"
             r"(?:duyệt|trả lại|giao việc|cấp quyền|xóa|sửa|đổi hạn|cập nhật|tạo nhiệm vụ)"
             r"|(?:duyệt|giao việc|cấp quyền|xóa|đổi hạn).{0,35}(?:giúp|hộ|ngay)", normalized)
-        if help_request or (mutation and not service._la_yeu_cau_tu_van(normalized)) or safe_guidance:
+        if (help_request or THAO_TAC_KET_HOP.search(normalized)
+                or (mutation and not service._la_yeu_cau_tu_van(normalized)) or safe_guidance):
             return {"che_do": "huong_dan", "tra_loi": safe_guidance or service._huong_dan(context),
                     "du_lieu": service._du_lieu_hien_thi(context)}
+        if service._la_yeu_cau_so_lieu(normalized):
+            snapshot = service._du_lieu_hien_thi(context)
+            return {"che_do": "du_lieu", "tra_loi": (
+                "Dữ liệu hiện tại theo quyền (không phải AI; không thực hiện thao tác).\n"
+                "Đây là các số đếm và danh sách theo dõi có sẵn, không phải phân tích đầy đủ hồ sơ. "
+                "Chưa áp dụng bộ lọc thời gian, trạng thái hoặc mã trong câu hỏi. "
+                "Muốn lọc hoặc tra cứu cụ thể, hãy mở danh sách trong ứng dụng bằng tài khoản của bạn.\n\n"
+                + snapshot), "du_lieu": snapshot}
         template = service._mau_tham_khao(normalized)
         if template:
             return {"che_do": "mau_co_dinh", "tra_loi": template,

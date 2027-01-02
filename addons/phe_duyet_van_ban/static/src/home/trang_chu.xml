@@ -35,10 +35,11 @@
                                 <t t-if="this.state.traLoi.che_do === 'ai_cuc_bo'">Gợi ý từ AI cục bộ — cần đối chiếu trước khi sử dụng</t>
                                 <t t-elif="this.state.traLoi.che_do === 'du_phong'">Chế độ dự phòng — hướng dẫn cố định, không phải AI</t>
                                 <t t-elif="this.state.traLoi.che_do === 'mau_co_dinh'">Mẫu tham khảo cố định — không phải AI</t>
+                                <t t-elif="this.state.traLoi.che_do === 'du_lieu'">Dữ liệu theo quyền — không phải AI</t>
                                 <t t-else="">Hướng dẫn chức năng đã được cấu hình</t>
                             </p>
                             <div class="vb-assistant-answer" t-out="this.state.traLoi.tra_loi"/>
-                            <details class="vb-assistant-facts"><summary>Xem số liệu và việc gần đây trong quyền của tôi</summary>
+                            <details class="vb-assistant-facts"><summary>Xem số liệu và danh sách theo dõi trong quyền của tôi</summary>
                                 <div class="vb-assistant-answer" t-out="this.state.traLoi.du_lieu"/>
                             </details>
                         </t>
