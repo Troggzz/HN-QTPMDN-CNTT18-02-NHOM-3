@@ -2,6 +2,8 @@
 
 Odoo 20.0 Community · Nhóm 3 · CNTT18-02
 
+> **Mới nhất 02/01/2027 — bản ứng viên `20.0.2.5.3`, chưa nghiệm thu AI.** Bổ sung mẫu tổng kết có chỗ trống và ba bước chuẩn bị đầu ca, ghi rõ **mẫu cố định, không phải AI**; chặn thêm một số câu giả diễn và khẳng định đã thao tác. Không thay yêu cầu tóm tắt dữ liệu thật bằng mẫu trống. Odoo DB mới **84/84**, HTTP **14/14**, JavaScript **12/12**, CLI **4/4**; Chromium đạt 22 điểm giao diện và 7 điểm chat/quyền trong các lượt chạy lại riêng hoàn chỉnh. Không có điểm chất lượng AI mới; không triển khai 8069. Xem [báo cáo sửa mẫu và giới hạn](docs/mau_tham_khao_tro_ly_2027-01-02.md), [bằng chứng kiểm thử](docs/ket_qua_mau_tro_ly_2027-01-02.json). Các mục bên dưới là lịch sử các phiên bản trước.
+
 > **Cập nhật 02/01/2027 — bản ứng viên `20.0.2.5.2`, chưa nghiệm thu chất lượng AI.** Sửa nhầm yêu cầu soạn nháp với thao tác thật, giảm ngữ cảnh không liên quan nhưng giữ nguồn cho yêu cầu tóm tắt dữ liệu, chặn một số kiểu khẳng định đã thao tác. Odoo DB mới **78/78**, HTTP **14/14**, JavaScript **11/11**, CLI đánh giá **4/4**; Chromium đạt 14 điểm kiểm tra giao diện và 6 điểm kiểm tra chat/quyền. Phân luồng development từ **10/16** lên **15/16**, validation xác nhận lại **12/12**; **không phải độ chính xác nội dung hoặc held-out mới**. Tự rà AI thật ở validation chỉ **2/8** đạt đủ bốn tiêu chí, còn bịa kết quả và hướng dẫn không phù hợp. Không triển khai 8069. Xem [báo cáo chất lượng và giới hạn](docs/chat_luong_tro_ly_2027-01-02.md), [câu trả lời thật và điểm tự rà](docs/ket_qua_tro_ly_2027-01-02.json). Các số liệu dưới đây là lịch sử ngày 01/01/2027.
 
 > **Bản ứng viên 20.0.2.5.1: thêm trợ lý tiếng Việt chỉ đọc và tắt tour emoji OdooBot theo vai trò.**

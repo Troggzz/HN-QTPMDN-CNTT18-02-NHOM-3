@@ -1,5 +1,7 @@
 # Hoàn thiện và đánh giá trợ lý — 02/01/2027
 
+> Đây là báo cáo lịch sử của `20.0.2.5.2`. Xem [đợt sửa tiếp theo `20.0.2.5.3`](mau_tham_khao_tro_ly_2027-01-02.md); các điểm chất lượng dưới đây không được coi là điểm mới của phiên bản sau.
+
 ## 1. Kết luận và phạm vi
 
 **Bản ứng viên `20.0.2.5.2` chưa đạt nghiệm thu chất lượng AI, không triển khai lên Odoo chính.**

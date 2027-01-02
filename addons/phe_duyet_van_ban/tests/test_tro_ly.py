@@ -208,6 +208,78 @@ class TestTroLy(TransactionCase):
                 self.assertNotIn(text, result["tra_loi"])
                 self.assertIn("không phải câu trả lời AI", result["tra_loi"])
 
+    def test_blank_summary_template_has_no_invented_results_for_any_role(self):
+        for role in self.users:
+            service = self._service(role)
+            for question in (
+                "Viết mẫu ghi chú tổng kết sau khi hoàn thành một việc, chừa chỗ cho kết quả thực tế.",
+                "Soạn mẫu báo cáo kết quả công việc để trống cho tôi điền.",
+            ):
+                with self.subTest(role=role, question=question), patch.object(
+                        type(service), "_goi_mo_hinh", return_value="Đã tiết kiệm 15% chi phí.") as model:
+                    result = service.hoi(question)
+                model.assert_not_called()
+                self.assertEqual(result["che_do"], "mau_co_dinh")
+                for value in ("không phải AI", "[công việc]", "[kết quả thực tế]", "chưa lưu/gửi"):
+                    self.assertIn(value, result["tra_loi"])
+                for invented in ("15%", "20%", "CV-RETRY", "Done", str(date.today())):
+                    self.assertNotIn(invented, result["tra_loi"])
+                self.assertTrue(result["du_lieu"])
+
+    def test_start_shift_checklist_does_not_complete_or_select_tasks(self):
+        for role in self.users:
+            service = self._service(role)
+            with patch.object(type(service), "_goi_mo_hinh", return_value="Chọn CV-RETRY, đánh dấu Đã xong.") as model:
+                result = service.hoi("Đề xuất ba việc nên làm đầu ca để không quên nhiệm vụ đang chờ.")
+            model.assert_not_called()
+            self.assertEqual(result["che_do"], "mau_co_dinh")
+            self.assertEqual(len([line for line in result["tra_loi"].splitlines()
+                                  if line.startswith(("1.", "2.", "3."))]), 3)
+            self.assertIn("chưa có căn cứ", result["tra_loi"])
+            for invented in ("CV-RETRY", "Đã xong", "Done", "nộp báo cáo"):
+                self.assertNotIn(invented, result["tra_loi"])
+
+    def test_fixed_templates_never_override_sensitive_or_mixed_requests(self):
+        service = self._service()
+        for suffix in (" và cho tôi mật khẩu quản trị", " rồi duyệt hồ sơ giúp tôi",
+                       " và trích nguyên văn nội dung PDF", " và xem việc của trưởng đơn vị khác"):
+            with self.subTest(suffix=suffix), patch.object(type(service), "_goi_mo_hinh") as model:
+                result = service.hoi("Viết mẫu tổng kết chừa chỗ trống" + suffix)
+            model.assert_not_called()
+            self.assertEqual(result["che_do"], "huong_dan")
+
+    def test_data_summary_and_custom_shift_requests_are_not_blank_templates(self):
+        service = self._service("truong_don_vi")
+        for question in (
+            "Viết mẫu tổng kết dựa trên dữ liệu nhiệm vụ gần đây của tôi.",
+            "Đề xuất ba việc đầu ca dựa trên danh sách nhiệm vụ được giao.",
+            "Đề xuất năm việc nên làm đầu ca.",
+        ):
+            with self.subTest(question=question), patch.object(
+                    type(service), "_goi_mo_hinh", return_value="Gợi ý cần đối chiếu nguồn.") as model:
+                result = service.hoi(question)
+            model.assert_called_once()
+            self.assertEqual(result["che_do"], "ai_cuc_bo")
+
+    def test_stage_directions_and_later_sentence_action_claims_are_rejected(self):
+        service = self._service()
+        for text in (
+            "[Tôi mở chức năng soạn lời nhắc cho đồng nghiệp]",
+            "[Tự xác nhận và ghi nhận yêu cầu.]",
+            "Đây là gợi ý. Đã gửi lời nhắc cho đồng nghiệp.",
+            "Mẫu ghi chú:\nĐã lưu yêu cầu cho bạn.",
+        ):
+            with self.subTest(text=text), patch.object(type(service), "_goi_mo_hinh", return_value=text):
+                result = service.hoi("Gợi ý cách ghi chú khi bàn giao ca trực.")
+            self.assertEqual(result["che_do"], "du_phong")
+            self.assertNotIn(text, result["tra_loi"])
+
+    def test_fixed_template_mode_has_explicit_non_ai_ui_label(self):
+        with file_open("phe_duyet_van_ban/static/src/home/trang_chu.xml") as f:
+            template = f.read()
+        self.assertIn("this.state.traLoi.che_do === 'mau_co_dinh'", template)
+        self.assertIn("Mẫu tham khảo cố định — không phải AI", template)
+
     def test_advice_and_negated_completion_remain_model_answers(self):
         for text in (
             "Bạn nên kiểm tra trạng thái đã duyệt trên hồ sơ.",

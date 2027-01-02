@@ -79,6 +79,16 @@ test("fallback is preserved rather than relabeled as AI", async () => {
     assert.equal(f.component.state.dangGui, false);
 });
 
+test("fixed templates preserve their distinct mode and have an explicit non-AI label", async () => {
+    const answer = { che_do: "mau_co_dinh", tra_loi: "Mẫu tham khảo cố định (không phải AI).", du_lieu: "Số liệu" };
+    const f = fixture(async () => answer);
+    await f.component.hoiTroLy(f.event);
+    assert.equal(f.component.state.traLoi, answer);
+    const template = fs.readFileSync(new URL("static/src/home/trang_chu.xml", addon), "utf8");
+    assert.match(template, /t-elif="this.state.traLoi.che_do === 'mau_co_dinh'"/);
+    assert.match(template, /Mẫu tham khảo cố định — không phải AI/);
+});
+
 test("template escapes replies and binds proxy input without t-model", () => {
     const template = fs.readFileSync(new URL("static/src/home/trang_chu.xml", addon), "utf8");
     assert.doesNotMatch(template, /t-model=|t-raw=/);

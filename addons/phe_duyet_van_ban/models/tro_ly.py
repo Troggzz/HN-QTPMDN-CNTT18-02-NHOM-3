@@ -41,6 +41,10 @@ GIOI_HAN = (
     "Trợ lý chỉ đọc dữ liệu bạn được phép xem; không tự sửa hồ sơ, duyệt, trả lại, "
     "giao việc hay cấp quyền. Bạn cần mở chức năng tương ứng và tự xác nhận thao tác."
 )
+# Shared by fixed templates and model-context selection: a request about visible
+# records must never silently become a blank template with its source removed.
+CAN_DU_LIEU = re.compile(r"\b(?:tóm tắt|tổng hợp|liệt kê|danh sách|dựa trên|dựa vào|"
+                           r"dữ liệu|số liệu|gần đây|của tôi|được giao)\b")
 SYSTEM = """Bạn là trợ lý tiếng Việt cho phân hệ phê duyệt văn bản đến (đề tài 17).
 Giải thích chức năng trong ứng dụng và hỗ trợ kỹ năng làm việc chung như viết ghi chú,
 bàn giao, sắp xếp công việc. Với câu hỏi kỹ năng chung, hãy đưa gợi ý hữu ích bằng văn
@@ -161,6 +165,35 @@ class TroLy(models.AbstractModel):
             return self._huong_dan(context)
         return False
 
+    def _mau_tham_khao(self, normalized):
+        # Narrow, maintained answers for known hallucination-prone requests.
+        # These are not model output and must never count as AI quality success.
+        if CAN_DU_LIEU.search(normalized) or re.search(
+                r"(?:rồi|sau đó|đồng thời|và)\s+(?:hãy\s+)?"
+                r"(?:duyệt|trả lại|giao việc|cấp quyền|xóa|sửa|đổi hạn|cập nhật|tạo nhiệm vụ)\b", normalized):
+            return False
+        prefix = "Mẫu tham khảo cố định (không phải AI; chưa lưu/gửi). " \
+                 "Đây không phải bản tổng hợp dữ liệu hồ sơ.\n"
+        if (self._la_yeu_cau_tu_van(normalized) and re.search(r"\b(?:mẫu|khung)\b", normalized)
+                and re.search(r"\b(?:tổng kết|báo cáo kết quả)\b", normalized)):
+            return prefix + (
+                "Công việc: [công việc].\n"
+                "Kết quả đã kiểm chứng: [kết quả thực tế].\n"
+                "Căn cứ đối chiếu: [nguồn hoặc tài liệu được phép chia sẻ].\n"
+                "Nội dung còn chờ: [việc chưa xong hoặc chưa xác minh].\n"
+                "Bước tiếp theo / người liên hệ: [bước tiếp theo] / [người liên hệ].\n"
+                "Chỉ điền thông tin đã đối chiếu; chưa có căn cứ thì để trống. "
+                "Mẫu này không thay đổi trạng thái nhiệm vụ.")
+        if (re.match(r"^(?:hãy\s+)?(?:đề xuất|gợi ý)\b", normalized)
+                and re.search(r"\b(?:ba|3)\s+(?:việc|bước)\b", normalized)
+                and re.search(r"\b(?:đầu ca|bắt đầu ca)\b", normalized)):
+            return prefix + (
+                "1. Rà các việc đang chờ trong phạm vi được phép xem và ghi lại việc cần theo dõi.\n"
+                "2. Đối chiếu nguồn, người tiếp nhận và hạn có căn cứ; chưa có căn cứ thì để trống, không tự đặt hạn.\n"
+                "3. Chọn thứ tự xử lý, ghi điểm cần bàn giao và xác nhận lại với người liên quan.\n"
+                "Đây là gợi ý chuẩn bị ca, không phải xác nhận đã xử lý hay hoàn thành nhiệm vụ.")
+        return False
+
     @api.model
     def hoi(self, cau_hoi):
         service = self._quyen_nguoi_dung()
@@ -183,6 +216,10 @@ class TroLy(models.AbstractModel):
         if help_request or (mutation and not service._la_yeu_cau_tu_van(normalized)) or safe_guidance:
             return {"che_do": "huong_dan", "tra_loi": safe_guidance or service._huong_dan(context),
                     "du_lieu": service._du_lieu_hien_thi(context)}
+        template = service._mau_tham_khao(normalized)
+        if template:
+            return {"che_do": "mau_co_dinh", "tra_loi": template,
+                    "du_lieu": service._du_lieu_hien_thi(context)}
         # Bound concurrent model requests for the same uid, including separate browser tabs.
         service.env.cr.execute("SELECT pg_try_advisory_xact_lock(%s, %s)", (17012027, service.env.uid))
         if not service.env.cr.fetchone()[0]:
@@ -198,8 +235,10 @@ class TroLy(models.AbstractModel):
             # Catch a limited set of explicit false action claims. This is not a
             # general factuality verifier; ambiguous/quoted claims can fail closed.
             claim = chuan_hoa(unicodedata.normalize("NFC", text))
-            if re.search(r"(?:\b(?:tôi|trợ lý|hệ thống)\s+(?:đã|vừa)\s+|^đã\s+)"
-                         r"(?:duyệt|trả lại|giao việc|cấp quyền|xóa|sửa|đổi hạn|cập nhật|tạo nhiệm vụ|lưu|gửi)\b", claim):
+            if re.search(r"(?:\b(?:tôi|trợ lý|hệ thống)\s+(?:đã|vừa)\s+|(?:^|[.!?:]\s*)đã\s+)"
+                         r"(?:duyệt|trả lại|giao việc|cấp quyền|xóa|sửa|đổi hạn|cập nhật|tạo nhiệm vụ|lưu|gửi)\b", claim) or re.search(
+                         r"\[\s*(?:(?:tôi|trợ lý|hệ thống)\s+(?:(?:đã|vừa|đang)\s+)?"
+                         r"(?:mở|lưu|gửi|duyệt|tạo|cập nhật)|tự\s+(?:xác nhận|ghi nhận))\b", claim):
                 raise ValueError("Trợ lý không thể thực hiện thao tác.")
             return {"che_do": "ai_cuc_bo", "tra_loi": "Gợi ý AI (không thực hiện thao tác):\n" + text.strip()[:2500],
                     "du_lieu": service._du_lieu_hien_thi(context)}
@@ -219,8 +258,7 @@ class TroLy(models.AbstractModel):
         timeout = max(1, min(30, params.get_int("phe_duyet.tro_ly_timeout", 25) or 25))
         system = SYSTEM
         normalized = chuan_hoa(question)
-        needs_data = re.search(r"\b(?:tóm tắt|tổng hợp|liệt kê|danh sách|dựa trên|dựa vào|"
-                               r"dữ liệu|số liệu|gần đây|của tôi|được giao)\b", normalized)
+        needs_data = CAN_DU_LIEU.search(normalized)
         if self._la_yeu_cau_tu_van(normalized) and not needs_data:
             # A general draft is not an application workflow. Do not mix its
             # text with unrelated records, today's date or operational steps.

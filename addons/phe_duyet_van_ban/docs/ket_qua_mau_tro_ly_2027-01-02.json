@@ -1,0 +1,129 @@
+{
+  "generated_utc": "2027-01-02T02:35:20.917252+00:00",
+  "candidate_version": "20.0.2.5.3",
+  "base_commit": "ec532764f4e48d8659ccaa5cc48de4a4d007f5a2",
+  "scope": "Known-case regression of fixed non-AI templates and limited action-claim rejection. Not independent AI quality acceptance.",
+  "production_changed": false,
+  "new_mode": "mau_co_dinh",
+  "source_sha256": {
+    "models/tro_ly.py": "ec2c979e70723d0583c4e5eaefd4cf8abf632650682aba9eb43134b4c1b6ce5b",
+    "models/tro_ly_mail.py": "d47f5d129b4cd3b84229d1f9238327c38104cfb2a9fd6b540b540a09953d4720",
+    "static/src/home/trang_chu.js": "d10a63a8c7c3c9c0a38d3953e8b64bd6d6307d1ccd967eea813f1b84475235ac",
+    "static/src/home/trang_chu.xml": "088c31b24443ea05cb230be67e33bd946233d39db43bac99c394cffae7d45e93",
+    "static/src/css/phe_duyet.css": "bb4e567a0f952ab907e4c861a53f6880ef526513d9d111a8e2f373696ad43391"
+  },
+  "runtime_source_verified": {
+    "models/tro_ly.py": "ec2c979e70723d0583c4e5eaefd4cf8abf632650682aba9eb43134b4c1b6ce5b",
+    "static/src/home/trang_chu.xml": "088c31b24443ea05cb230be67e33bd946233d39db43bac99c394cffae7d45e93"
+  },
+  "red": {
+    "database": "test_dt17_assistant_quality_red_20270102_022416",
+    "tests": 35,
+    "failed": 4,
+    "errors": 0
+  },
+  "green": {
+    "database": "test_dt17_assistant_quality_green_20270102_022607",
+    "tests": 84,
+    "failed": 0,
+    "errors": 0,
+    "breakdown": {
+      "existing_module": 47,
+      "assistant": 35,
+      "platform": 2
+    }
+  },
+  "http": {
+    "database": "test_dt17_assistant_quality_green_20270102_022607",
+    "passed": true,
+    "checks": 14
+  },
+  "javascript": {
+    "tests": 12,
+    "failed": 0
+  },
+  "evaluation_cli": {
+    "tests": 4,
+    "failed": 0
+  },
+  "browser": {
+    "generated_utc": "2027-01-02T02:32:45.195756+00:00",
+    "database": "test_dt17_assistant_language_20270101",
+    "checks": [
+      "vanthu: live role guidance, input binding, tour disabled",
+      "vanthu: fixed non-AI template, no invented result/task: [kết quả thực tế]",
+      "vanthu: fixed non-AI template, no invented result/task: 3. Chọn thứ tự xử lý",
+      "vanthu: pending input/button lock and explicitly mocked fallback display",
+      "vanthu: explicitly simulated network error unlocks form",
+      "vanthu: real model request rendered as ai_cuc_bo",
+      "vanthu: no uncaught browser/Owl errors",
+      "nguoiduyet: live role guidance, input binding, tour disabled",
+      "nguoiduyet: fixed non-AI template, no invented result/task: [kết quả thực tế]",
+      "nguoiduyet: fixed non-AI template, no invented result/task: 3. Chọn thứ tự xử lý",
+      "nguoiduyet: real model request rendered as ai_cuc_bo",
+      "nguoiduyet: no uncaught browser/Owl errors",
+      "truongkehoach: live role guidance, input binding, tour disabled",
+      "truongkehoach: fixed non-AI template, no invented result/task: [kết quả thực tế]",
+      "truongkehoach: fixed non-AI template, no invented result/task: 3. Chọn thứ tự xử lý",
+      "truongkehoach: real model request rendered as ai_cuc_bo",
+      "truongkehoach: no uncaught browser/Owl errors",
+      "nhansu: live role guidance, input binding, tour disabled",
+      "nhansu: fixed non-AI template, no invented result/task: [kết quả thực tế]",
+      "nhansu: fixed non-AI template, no invented result/task: 3. Chọn thứ tự xử lý",
+      "nhansu: real model request rendered as ai_cuc_bo",
+      "nhansu: no uncaught browser/Owl errors"
+    ],
+    "model_smoke_modes_only": [
+      {
+        "login": "vanthu",
+        "mode": "ai_cuc_bo"
+      },
+      {
+        "login": "nguoiduyet",
+        "mode": "ai_cuc_bo"
+      },
+      {
+        "login": "truongkehoach",
+        "mode": "ai_cuc_bo"
+      },
+      {
+        "login": "nhansu",
+        "mode": "ai_cuc_bo"
+      }
+    ]
+  },
+  "chat": {
+    "generated_utc": "2027-01-02T02:33:35.659246+00:00",
+    "database": "test_dt17_assistant_language_20270101",
+    "checks": [
+      "private: browser message sent; expected bot reply count",
+      "private: start the tour does not restart emoji tour",
+      "private: real fixed template reply explicitly labeled non-AI and not saved/sent",
+      "group: browser message sent; expected bot reply count",
+      "human: browser message sent; expected bot reply count",
+      "no uncaught browser/Owl errors in three chat types",
+      "outsider: HTTP AccessError"
+    ]
+  },
+  "quality_scores": null,
+  "expert_review": null,
+  "limitations": [
+    "All cases are developer-written known regressions, not a new held-out set.",
+    "Fixed templates must not count as successful AI generation.",
+    "No new model quality score; previous 2/8 developer self-review belongs to version 20.0.2.5.2 only.",
+    "Action regex is not semantic verification and may miss false claims or reject quotations.",
+    "First concurrent browser run encountered blank pages; separate full reruns passed. Root cause not established.",
+    "HTTP14/14 passed but immediate demo restart reported address in use. A later port check found no listener and restart succeeded.",
+    "Production 8069 and old demo 8085 were not changed; extraction AI was not changed."
+  ],
+  "local_artifacts_sha256": {
+    "templates-red-20270102.log": "48472501a7703f6e113076521a76446d7b5503135444847e4c8978c2ea9f4471",
+    "templates-green-20270102.log": "027e9e7bb0e34970d08921594770b03d94a415796cd56ad712be155c23f32766",
+    "templates-http-20270102.json": "d1dfad2b300e1ff2c1a6768b2b166fa929c390661794d43d3c65eaef0b015056",
+    "templates-js-green-20270102.log": "f63ab5f0f6b379ae6e4005d51e9e1941a404d99d8df6eca92f1012c0befd3263",
+    "templates-cli-green-20270102.log": "ad77ccec2b6145e88e7120e9a4ee690113676cf55eeb78774049941469e04cb8",
+    "browser-templates.json": "2ae9ae878b30245b3052d83e5ee4a7f9d6193c376feb8f3dd6a40c3db51fe31f",
+    "browser-templates-chat.json": "da3b86adf2248f66a4d69408ac9f51e5f3ae05942237959c642bf7dda9f0cd23",
+    "templates-blank-summary.png": "1161606d8c110bb6cc7627acfce45738cd278b407a6d6674a69c4d0c4b5409cd"
+  }
+}
